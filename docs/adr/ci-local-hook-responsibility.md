@@ -17,7 +17,7 @@
   - ADR: [VRT を story と route の 2 系統で導入する](visual-regression-testing-policy.md)
 - **CI の実行時間の目標値は置かない。**
   ジョブを足した後に実行時間を測り、その値を見て required status checks の要否を判断する。
-- **required status checks は設定していない。**
+- **required status checks は、今は設定しない。**
   develop には、branch protection も ruleset も無い。
   - CI が赤いまま merge できるので、merge の前に pull request のチェックの欄を見る運用で補う。
   - 保護するブランチへの直接のコミットと push は、`lefthook.yml` の `pre-commit` と `pre-push` が止める。
