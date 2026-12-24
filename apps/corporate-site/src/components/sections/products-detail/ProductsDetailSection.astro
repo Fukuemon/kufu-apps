@@ -61,7 +61,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
 
 <ProductsHero />
 
-<section class="bg-surface-subtle" data-testid="products-section-index">
+<section class="bg-surface-subtle" data-element="取扱製品の一覧" data-testid="product-list-catalog">
   <div class="mx-auto grid w-full max-w-360 gap-8 px-5 py-14 sm:px-8 md:gap-10 md:py-20 lg:px-14">
     <div class="grid gap-4">
       <h2 class="font-serif text-heading-32 font-semibold leading-[1.45] md:text-heading-45">
@@ -108,6 +108,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     type="button"
     class="focus-ring products-backtop"
     data-products-backtop
+    data-element="「カテゴリ先頭へ」ボタン" data-kind="操作" data-testid="product-list-to-top" data-element-top
     aria-label="カテゴリ一覧の先頭へ戻る"
     hidden
   >

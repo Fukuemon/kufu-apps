@@ -17,14 +17,15 @@ export default defineConfig({
       "packages/ui/src/tokens/tokens.css",
       // スキル setup-e2e-lint から写した規則。配布元と diff で比べるため、配布元のままの書式で残す
       "e2e/lint/e2e-authoring-rule.mjs",
-      // スキル write-screen-spec から写した雛形と共通の処理。整形すると、雛形を写し直すときに配布元との差分が出る
-      "docs/screens/_common/**",
+      // スキル write-screen-spec から写した雛形。整形すると、雛形を写し直すときに配布元との差分が出る
       "docs/screens/_template/**",
+      // スキル write-screen-spec から写した撮影のヘルパー。配布元と diff で比べるため、配布元のままの書式で残す
+      "e2e/screens/helpers/**",
+      // 画面仕様書の表、座標、構成要素の定義は生成し、--check がそのまま比べる。整形すると差分になる
+      "docs/screens/*/**",
     ],
   },
   lint: {
-    // スキル write-screen-spec から写した共通の処理。配布元のまま残すので、このリポジトリの規則を掛けない
-    ignorePatterns: ["docs/screens/_common/**"],
     // constraint: plugins を書くと既定の一覧が置き換わり、挙げた plugin の correctness の規則もすべて有効になる(2026-12-25 に vp lint --print-config で確認)
     plugins: ["typescript", "unicorn", "import"],
     categories: {

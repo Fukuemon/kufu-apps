@@ -8,13 +8,14 @@ ADR: [E2E をルートの e2e/ に置いたまま、workspace の package にす
 
 ```text
 e2e/
-├── package.json          # @kufu/e2e。e2e、vrt:route:run、check、typecheck の script
-├── playwright.config.ts  # project は e2e と route-vrt
+├── package.json          # @kufu/e2e。e2e、screens:capture、vrt:route:run、check、typecheck の script
+├── playwright.config.ts  # project は e2e、screens、route-vrt
+├── screens/              # 画面仕様書の対応表と撮影
 ├── lint/                 # 書き方の規則（e2e-authoring-rule.mjs）と、oxlint に読ませる plugin.mjs
 ├── tsconfig.json
 ├── tests/
 │   ├── specs/<機能>/<振る舞い>.e2e.ts
-│   └── selectors/        # testid を持たない要素の指し方
+│   └── selectors/        # role、文言、CSS のセレクタでの指し方
 └── corporate-site/       # route の VRT（route-vrt.spec.ts）と baseline
 ```
 

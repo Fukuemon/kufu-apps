@@ -6,7 +6,7 @@ import { footerNav } from "../../content/navigation.js";
 
 <footer
   class="surface-inverse bg-surface-canvas text-text"
-  data-testid="site-footer"
+  data-element="フッター" data-testid="site-layout-footer"
 >
   <div
     class="mx-auto grid w-full max-w-360 gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_1.2fr_1fr] md:py-16 lg:px-14"
@@ -21,7 +21,11 @@ import { footerNav } from "../../content/navigation.js";
       </p>
     </div>
 
-    <nav class="grid gap-3" aria-label="フッターナビゲーション">
+    <nav
+      class="grid gap-3"
+      aria-label="フッターナビゲーション"
+      data-element="フッターのサイトマップ" data-kind="操作" data-testid="site-layout-sitemap"
+    >
       {
         footerNav.items.map((item) => (
           <a class="focus-ring footer-link" href={item.href}>
@@ -31,7 +35,7 @@ import { footerNav } from "../../content/navigation.js";
       }
     </nav>
 
-    <div class="grid gap-3">
+    <div class="grid gap-3" data-element="フッターの連絡先" data-kind="操作" data-testid="site-layout-contacts">
       <p class="text-caption leading-7 text-text-inverse-secondary">
         {companyProfile.postalCode}
       </p>

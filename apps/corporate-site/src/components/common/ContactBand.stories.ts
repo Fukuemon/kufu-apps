@@ -13,7 +13,7 @@ export const Home = {
   args: {
     title: contactPageContent.title,
     lead: contactPageContent.lead,
-    "data-testid": "home-section-contact-band",
+    "data-testid": "site-home-band",
   },
 };
 
@@ -21,6 +21,6 @@ export const Products = {
   args: {
     title: productsContactBandContent.title,
     lead: productsContactBandContent.lead,
-    "data-testid": "products-section-contact-band",
+    "data-testid": "product-list-band",
   },
 };

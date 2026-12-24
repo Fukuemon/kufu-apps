@@ -37,6 +37,13 @@ export default defineConfig({
       testMatch: "**/*.e2e.ts",
     },
     {
+      // 画面仕様の画像と座標を撮る。テストではないので、E2E の実行には含めない
+      name: "screens",
+      testDir: "./screens",
+      testMatch: "**/*.capture.ts",
+      timeout: 120_000,
+    },
+    {
       name: "route-vrt",
       testDir: "./corporate-site",
       testMatch: "route-vrt.spec.ts",

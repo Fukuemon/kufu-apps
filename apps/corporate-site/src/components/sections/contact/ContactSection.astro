@@ -8,12 +8,12 @@ import { contactInfo, contactPageContent } from "../../../content/contact.js";
 <section class="bg-surface-canvas">
   <div class="mx-auto grid w-full max-w-360 gap-8 px-5 pb-18 pt-12 sm:px-8 md:gap-10 lg:px-14">
     <div class="grid gap-4">
-      <nav class="flex gap-2 font-mono text-label tracking-[0.14em] text-text-secondary" aria-label="パンくず">
+      <nav class="flex gap-2 font-mono text-label tracking-[0.14em] text-text-secondary" aria-label="パンくず" data-element="パンくず" data-kind="操作" data-testid="contact-info-breadcrumb">
         <a class="focus-ring" href="/">{contactPageContent.breadcrumb.home}</a>
         <span>/</span>
         <span>{contactPageContent.breadcrumb.current}</span>
       </nav>
-      <h1 class="font-serif text-heading-36 font-semibold leading-tight md:text-display-57">
+      <h1 data-element="ページのタイトル" class="font-serif text-heading-36 font-semibold leading-tight md:text-display-57">
         {contactPageContent.title}
       </h1>
       <p class="max-w-190 text-body leading-[1.75] text-text-secondary">
@@ -24,11 +24,11 @@ import { contactInfo, contactPageContent } from "../../../content/contact.js";
     <div class="grid gap-7 lg:grid-cols-[22.5rem_1fr]">
       <section
         class="grid content-start gap-4 bg-surface p-6"
-        data-testid="contact-section-info"
+        data-element="連絡先" data-testid="contact-info-contacts"
       >
         <div class="grid gap-1.5">
           <p class="font-mono text-eyebrow tracking-[0.16em] text-primary">{contactPageContent.infoLabels.tel}</p>
-          <a class="focus-ring inline-flex min-h-11 items-center justify-self-start text-heading-20 font-semibold" href={contactInfo.telHref}>
+          <a class="focus-ring inline-flex min-h-11 items-center justify-self-start text-heading-20 font-semibold" href={contactInfo.telHref} data-element="電話のリンク" data-kind="操作" data-testid="contact-info-tel">
             {contactInfo.tel}
           </a>
         </div>
@@ -38,7 +38,7 @@ import { contactInfo, contactPageContent } from "../../../content/contact.js";
         </div>
         <div class="grid gap-1.5">
           <p class="font-mono text-eyebrow tracking-[0.16em] text-primary">{contactPageContent.infoLabels.email}</p>
-          <a class="focus-ring inline-flex min-h-11 items-center justify-self-start text-heading-20 font-semibold" href={contactInfo.emailHref}>
+          <a class="focus-ring inline-flex min-h-11 items-center justify-self-start text-heading-20 font-semibold" href={contactInfo.emailHref} data-element="メールのリンク" data-kind="操作" data-testid="contact-info-email">
             {contactInfo.email}
           </a>
         </div>
@@ -56,7 +56,7 @@ import { contactInfo, contactPageContent } from "../../../content/contact.js";
 
       <section
         class="grid gap-4 bg-surface p-6"
-        data-testid="contact-form-slot"
+        data-element="問い合わせフォームの枠" data-testid="contact-info-form"
         aria-label="問い合わせフォーム"
       >
         <div class="grid gap-4 md:grid-cols-2">
@@ -105,7 +105,7 @@ import { contactInfo, contactPageContent } from "../../../content/contact.js";
           <p class="text-caption text-text-secondary">
             ※ こちらはデザイン確認用のフォーム枠です。
           </p>
-          <Button type="button" variant="cta" size="cta-md">
+          <Button type="button" variant="cta" size="cta-md" data-element="「送信する」ボタン" data-kind="操作" data-testid="contact-info-form-submit">
             送信する
             <span class="font-mono" aria-hidden="true">→</span>
           </Button>

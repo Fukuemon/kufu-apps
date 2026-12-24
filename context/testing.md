@@ -114,8 +114,8 @@ Cloudflare Pages Functions か Workers を伴う feature は、ローカルの E
 ### E2E の層と locator
 
 - E2E のテストのコードは、`e2e/tests/` の `specs/`、`selectors/`、`fixtures/` の層に分け、Page Object のクラスを作らない。
-- testid を持たない要素の指し方は、ページを引数に取る関数で `selectors/` に置く。確認と手順は spec に書く。
+- role、文言、CSS のセレクタでの指し方は、ページを引数に取る関数で `selectors/` に置く。確認と手順は spec に書く。
 - locator は用途で使い分ける。
   - セクションとページのような領域の特定には、`data-testid` を使う。spec に直接書いてよい。
   - ボタン、リンク、入力欄のような操作の対象には、`getByRole` を優先する。
-- 層、testid の名前、書き方の規則の詳細は [E2E のテスト](testing/e2e.md) にある。
+- testid の形と付け方は [画面仕様書の規約](../docs/screens/rules.md#要素-id-の付け方)に、層と書き方の規則の詳細は [E2E のテスト](testing/e2e.md) にある。

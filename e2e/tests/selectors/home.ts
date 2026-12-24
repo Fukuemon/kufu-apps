@@ -28,3 +28,7 @@ export const carouselNextButton = (carousel: Locator): Locator =>
 /** カードを並べた横スクロールの領域。testid を持たないので、role=group で拾う。 */
 export const carouselTrack = (carousel: Locator): Locator =>
   carousel.getByRole("group");
+
+/** トップのカテゴリの索引のリンク。 */
+export const homeCategoryLinks = (page: Page): Locator =>
+  page.getByTestId("site-home-index").locator("a");
