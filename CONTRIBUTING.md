@@ -161,13 +161,14 @@ spec は issue の作業文書なので、issue を閉じるときに削除す�
 
 作業用のブランチは次のとおり。
 
-| ブランチ                   | 作業                       | 分岐元                     | pull request の宛先        |
-| -------------------------- | -------------------------- | -------------------------- | -------------------------- |
-| `requirement/<要求の番号>` | 要求の子のタスクをまとめる | `develop`                  | `develop`                  |
-| `feature/<issue 番号>`     | 要求の子のタスク           | `requirement/<要求の番号>` | `requirement/<要求の番号>` |
-| `feature/<issue 番号>`     | 親の要求を持たない作業     | `develop`                  | `develop`                  |
-| `fix/<issue 番号>`         | 緊急でない不具合の修正     | `develop`                  | `develop`                  |
-| `hotfix/<issue 番号>`      | 本番環境の緊急の修正       | `main`                     | `main`、次に `develop`     |
+| ブランチ                   | 作業                           | 分岐元                     | pull request の宛先        |
+| -------------------------- | ------------------------------ | -------------------------- | -------------------------- |
+| `requirement/<要求の番号>` | 要求の子のタスクをまとめる     | `develop`                  | `develop`                  |
+| `feature/<issue 番号>`     | 要求の子のタスク（検証を除く） | `requirement/<要求の番号>` | `requirement/<要求の番号>` |
+| `feature/<issue 番号>`     | 要求の検証のタスク             | `develop`                  | `develop`                  |
+| `feature/<issue 番号>`     | 親の要求を持たない作業         | `develop`                  | `develop`                  |
+| `fix/<issue 番号>`         | 緊急でない不具合の修正         | `develop`                  | `develop`                  |
+| `hotfix/<issue 番号>`      | 本番環境の緊急の修正           | `main`                     | `main`、次に `develop`     |
 
 `main` と `develop` は保護するブランチにする。  
 直接はコミットせず、pull request を通してマージする。  
@@ -214,10 +215,10 @@ gitGraph
 途中の要求の変更が `develop` に入らないので、本番環境への反映にも含まれない。
 
 1. `develop` から `requirement/<要求の番号>` を作る。
-2. 子のタスクごとに `feature/<issue 番号>` を切り、pull request で `requirement/<要求の番号>` にマージする。
+2. 検証を除く子のタスクごとに `feature/<issue 番号>` を切り、pull request で `requirement/<要求の番号>` にマージする。
 3. 最初の子のタスクをマージしたら、`requirement/<要求の番号>` から `develop` への pull request を Draft で開く。
 4. 実装と文書の子のタスクを全部マージしたら、`requirement/<要求の番号>` に最新の `develop` を取り込み、pull request を Ready にしてマージする。検証のタスクが残っていても、この手順に進む。
-5. 開発環境で、要求の受け入れの条件を確認する。
+5. 開発環境で、要求の受け入れの条件を確認する。検証のタスクの pull request は `develop` に出す。
 
 ### 本番環境への反映
 

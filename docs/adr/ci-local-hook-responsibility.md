@@ -18,9 +18,9 @@
 - **CI の実行時間の目標値は置かない。**
   ジョブを足した後に実行時間を測り、その値を見て required status checks の要否を判断する。
 - **required status checks は、今は設定しない。**
-  develop には、branch protection も ruleset も無い。
+  `main` と `develop` の ruleset が止めるのは、直接の push、force push、ブランチの削除である。
   - CI が赤いまま merge できるので、merge の前に pull request のチェックの欄を見る運用で補う。
-  - 保護するブランチへの直接のコミットと push は、`lefthook.yml` の `pre-commit` と `pre-push` が止める。
+  - 保護するブランチへの直接のコミットは `lefthook.yml` の `pre-commit` が止める。直接の push は、`pre-push` と ruleset が止める。
 - 次の 2 つは、CI のジョブの構成の対象にしない。
   - `pnpm check:specs` は、`.github/workflows/spec-residue.yml` がすでに CI で実行している。
     この workflow は、意図して pull request のチェックから外している。

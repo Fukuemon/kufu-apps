@@ -9,7 +9,7 @@
 - エビデンスの元のファイルのデフォルトの置き場は、Git で追跡しない `.ai-out/evidence` である。
 - このリポジトリは public である。pull request に上げたファイルは、誰でも開ける。
 - corporate-site は静的なサイトで、ログインと利用者のデータを持たない。画面に出るのは、公開のサイトと同じ内容である。
-- 検証環境はない。配信は Cloudflare Pages で、基盤の要求が配信の形を変える。
+- 検証環境は `develop` の preview deployment で、閲覧には Cloudflare Access のログインが要る。配信は Cloudflare Pages で、基盤の要求が配信の形を変える。
 - story の VRT の baseline を Git で管理したとき、PNG の履歴でリポジトリが大きくなった。
   - ADR: [VRT を story と route の 2 系統で導入する](visual-regression-testing-policy.md)
 - 構成とツールチェーンの要求の文書の置き場の ADR は、文書を `docs/` の下に集める。

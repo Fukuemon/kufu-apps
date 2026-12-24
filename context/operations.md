@@ -34,7 +34,7 @@ ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信�
 
 開発環境の URL は <https://develop.kufu-apps.pages.dev> である。  
 Cloudflare Pages は preview deployment の応答に `X-Robots-Tag: noindex` を付けるので、開発環境は検索の対象にならない。  
-開発環境の閲覧は、Cloudflare Access で制限する。  
+開発環境と preview の閲覧は、Cloudflare Access のログインで制限する。  
 開発環境の build と Functions には、Pages の Preview の変数と secret を使う。
 
 どの環境も、Cloudflare Pages の上で同じ build の流れを通る。  
