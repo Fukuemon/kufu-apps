@@ -61,7 +61,7 @@ ADR-0003: [corporate-site の IA を 3 route にする](../../docs/adr/0003-corp
 | お問い合わせ   | `/contact`  | 連絡先（TEL、FAX、メール）と問い合わせフォーム                                                                                                                               |
 | 全ページに共通 | なし        | ヘッダー（ナビと CTA）と、サイトマップ付きのフッター                                                                                                                         |
 
-- 画面ごとの要素、操作、幅による配置は、画面仕様書（[site-home](../../docs/screens/site-home_トップ/index.md)、[product-list](../../docs/screens/product-list_取扱製品/index.md)、[contact-info](../../docs/screens/contact-info_お問い合わせ/index.md)）にある。
+- 画面ごとの要素、操作、幅による配置は、画面仕様書（[site-home](../../docs/screens/site/site-home.md)、[product-list](../../docs/screens/product/product-list.md)、[contact-info](../../docs/screens/contact/contact-info.md)）にある。
 - 事業の内容と会社の情報は、トップの section に入れ、単独の route を作らない。直接の導線は、トップの中のアンカーで提供する。
 - トップと取扱製品の末尾には、同じ形の問い合わせの帯（暗い面）を置く。帯は、見出し、リード、`/contact` へのボタン、電話の番号と受付時間を持ち、section の外でページが並べる。
 - 取扱製品の写真のカードは、自動では動かさない。矢印とスワイプで送り、端で止める。

@@ -14,7 +14,14 @@
     "dir": "e2e"
   },
   "screens": {
-    "dir": "docs/screens"
+    "dir": "docs/screens",
+    "layout": "site-layout",
+    "title": "kufu corporate site",
+    "groups": {
+      "site": "サイト",
+      "product": "取扱製品",
+      "contact": "問い合わせ"
+    }
   },
   "design_system": {},
   "workflow": {

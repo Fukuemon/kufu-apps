@@ -75,18 +75,30 @@ pnpm check:design
 
 ## 画面仕様書を直すとき
 
-画面仕様書は `docs/screens/` にある。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、進める順はスキル write-screen-spec にある。
+画面仕様書は `docs/screens/` にあり、1 画面を 1 つの Markdown で書く。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、画面の一覧と ID の規則は [docs/screens/index.md](docs/screens/index.md) に、進める順はスキル write-screen-spec にある。
 
-画面仕様書かモックを直したときは、規約の点検を流す。CI の docs の job も、このコマンドを流す。
+画面仕様書を直したときは、画面の区画の点検と規約の点検を流す。CI の docs の job も、このコマンドを流す。
 
 ```sh
 pnpm check:screens
 ```
 
-`docs/screens/_common/` と `docs/screens/_template/` は、スキル write-screen-spec から写したファイルである。整形の対象から外している。パッケージ screens を上げた後は、次のコマンドで共通の処理を取り込む。
+`## 状態` を直して点検が失敗したときは、画面の区画を生成し直す。
 
 ```sh
-node .claude/skills/write-screen-spec/scripts/copy-screen-templates.mjs
+node .claude/skills/write-screen-spec/scripts/generate-screen-snapshots.mts
+```
+
+画面仕様書を 3 ペインの HTML で読むときは、次を実行する。`.ai-out/screens-viewer/index.html` に出力する。
+
+```sh
+node .claude/skills/write-screen-spec/scripts/build-screen-spec.mts
+```
+
+`docs/screens/rules.md` と `docs/screens/_template/` は、スキル write-screen-spec から写したファイルである。パッケージ screens を上げた後は、次のコマンドで差分を確認し、取り込む行を手で反映する。
+
+```sh
+node .claude/skills/write-screen-spec/scripts/copy-screen-templates.mts --diff
 ```
 
 ## spec を書くとき
