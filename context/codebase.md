@@ -44,7 +44,7 @@ ADR: [デザインの基準を実装にする](../docs/adr/design-source-of-trut
 Astro の app は、`content`、section、`common`、`pages` に分ける。  
 section は `components/sections/<section>/` の 1 階層に並べ、route の層を作らない。  
 IA を変えてもディレクトリを動かさずに済むよう、構造をページの構成から切り離すためである。  
-ADR: [corporate-site の sections 構成](../docs/adr/corporate-site-sections-architecture.md)
+ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
 ロジックと UI は、`content` 層、section assembly、presentation の 3 つで分ける。  
 末端のコンポーネントごとに Container を被せない。
@@ -80,7 +80,7 @@ package の間の依存の向きは次のとおり。
   - チェックはルートの `.dependency-cruiser.cjs` が行う。
 
 app の中のコンポーネントの依存は、`pages` → section の `index.ts` → `common` → `@kufu/ui` の 1 方向にする。  
-ADR: [corporate-site の sections 構成](../docs/adr/corporate-site-sections-architecture.md)
+ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
 - `pages` から section の内部のファイルを直接 import しない。各 section の `index.ts` を通す。
   - ディレクトリを指定した named import（`.../sections/hero`）で書き、`.../hero/index` や `.../hero/index.ts` は書かない。チェックを単純に保つため、形式を 1 つに固定する。

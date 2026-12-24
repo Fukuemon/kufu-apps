@@ -10,7 +10,7 @@
 | [phase1-corporate-site-only-and-cms-deferred](phase1-corporate-site-only-and-cms-deferred.md) | Phase 1 は `apps/corporate-site` だけを実装し、`apps/cms` の設計を後続へ送る                                  |
 | [astro-static-corporate-site](astro-static-corporate-site.md)                                 | コーポレートサイトを Astro の静的な生成で作り、UI を共有の package に置き、CMS を最初から作らない             |
 | [corporate-site-three-route-ia](corporate-site-three-route-ia.md)                             | corporate-site の IA を 5 ページ構成から 3 route の統合構成へ変更する                                         |
-| [corporate-site-sections-architecture](corporate-site-sections-architecture.md)               | corporate-site の component を section 単位のフラットな構成にし、公開面を index.ts と独自のチェックで固定する |
+| [corporate-site-fvsa-layers](corporate-site-fvsa-layers.md)                                   | corporate-site を fvsa の層で構成し、機能を画面ごとの単位にして、層の向きと機能の境界を oxlint の規則で止める |
 | [corporate-site-contact-form-on-worker](corporate-site-contact-form-on-worker.md)             | corporate-site の問い合わせの送信は Cloudflare Workers の Worker script で中継する                            |
 
 ## 基盤と配信
