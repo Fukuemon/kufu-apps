@@ -328,11 +328,11 @@ AI が作ったように見える型は、次の記事が挙げている。
 
 今のセクション、順、レイアウトを保つ。直すのは、文字の大きさ、装飾の量、問い合わせへの道筋、モバイルの長さである。画面ごとの構成と決めたことは、画面仕様書にある。
 
-| ページ       | 画面仕様書                                            | 1280px                                                                   | 390px                                                                   |
-| ------------ | ----------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| トップ       | [site-home](../../screens/site/site-home.md)          | [画像](../../screens/site-home_トップ/images/plan-a2-1280.webp)          | [画像](../../screens/site-home_トップ/images/plan-a2-390.webp)          |
-| 取扱製品     | [product-list](../../screens/product/product-list.md) | [画像](../../screens/product-list_取扱製品/images/plan-a2-1280.webp)     | [画像](../../screens/product-list_取扱製品/images/plan-a2-390.webp)     |
-| お問い合わせ | [contact-info](../../screens/contact/contact-info.md) | [画像](../../screens/contact-info_お問い合わせ/images/plan-a2-1280.webp) | [画像](../../screens/contact-info_お問い合わせ/images/plan-a2-390.webp) |
+| ページ       | 画面仕様書                                            | 1280px                                                       | 390px                                                       |
+| ------------ | ----------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| トップ       | [site-home](../../screens/site/site-home.md)          | [画像](../../screens/_images/site-home/plan-a2-1280.webp)    | [画像](../../screens/_images/site-home/plan-a2-390.webp)    |
+| 取扱製品     | [product-list](../../screens/product/product-list.md) | [画像](../../screens/_images/product-list/plan-a2-1280.webp) | [画像](../../screens/_images/product-list/plan-a2-390.webp) |
+| お問い合わせ | [contact-info](../../screens/contact/contact-info.md) | [画像](../../screens/_images/contact-info/plan-a2-1280.webp) | [画像](../../screens/_images/contact-info/plan-a2-390.webp) |
 
 画像は、決定 1 の案 2（日本語のラベル）で撮っている。画像と、決めた内容の違いは、次のとおり。実装は、決めた内容で組む。
 
