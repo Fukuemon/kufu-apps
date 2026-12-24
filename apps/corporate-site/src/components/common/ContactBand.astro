@@ -2,11 +2,11 @@
 import ContactCtaLink from "./ContactCtaLink.astro";
 import { contactBandContent, contactInfo } from "../../content/contact.js";
 
-export interface Props {
+export type Props = {
   title: string;
   lead: string;
   "data-testid": string;
-}
+};
 
 const { title, lead, "data-testid": testId } = Astro.props;
 ---

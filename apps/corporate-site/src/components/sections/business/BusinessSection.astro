@@ -6,9 +6,9 @@ import supplyImage from "../../../assets/corporate-products-supply.png";
 import type { ImageMetadata } from "astro";
 import { businessContent } from "../../../content/business.js";
 
-export interface Props {
+export type Props = {
   number: string;
-}
+};
 
 const { number } = Astro.props;
 const featureImages: Record<(typeof businessContent.features)[number]["id"], ImageMetadata> = {
