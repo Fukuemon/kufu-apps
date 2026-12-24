@@ -52,7 +52,9 @@ export default defineConfig({
     jsPlugins: ["./e2e/lint/plugin.mjs"],
     overrides: [
       {
-        // constraint: Storybook は story と .storybook の設定を default export で読み込む(出典: https://storybook.js.org/docs/api/csf)
+        // constraint: Storybook の story の meta と preview.ts は、default export にする(出典: https://storybook.js.org/docs/writing-stories/csf)
+        // constraint: Storybook の main.ts は、設定を default export にする(出典: https://storybook.js.org/docs/api/main-config/main-config)
+        // constraint: Storybook の test-runner.ts は、設定を default export にする(出典: https://github.com/storybookjs/test-runner/blob/next/README.md)
         // constraint: Vite、Vitest、Astro、Playwright、commitlint は、設定を default export で読み込む(2026-12-25 に各設定ファイルの形で確認)
         files: [
           "**/*.stories.{ts,tsx}",
@@ -62,7 +64,7 @@ export default defineConfig({
         rules: { "import/no-default-export": "off" },
       },
       {
-        // constraint: oxlint の JS プラグインは、plugin のオブジェクトを default export で読み込む(出典: https://oxc.rs/docs/guide/usage/linter/js-plugins.html)
+        // constraint: oxlint の JS プラグインは、plugin のオブジェクトを default export で読み込む(出典: https://oxc.rs/docs/guide/usage/linter/writing-js-plugins)
         files: ["e2e/lint/plugin.mjs"],
         rules: { "import/no-default-export": "off" },
       },
