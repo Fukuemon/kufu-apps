@@ -133,44 +133,133 @@ spec は issue の作業文書なので、issue を閉じるときに削除す�
 
 ## ブランチとリリース
 
-<!-- 次はデフォルトの運用。運用が違えば本文と図を書き換える -->
+`develop` は開発（検証）環境に、`main` は本番環境に使う。  
+`develop` へのマージは開発環境に、`main` へのマージは本番環境に反映する。  
+環境ごとの URL と確認の内容は、[context/operations.md](context/operations.md#environments) にある。
 
-ブランチは、`main`、`develop`、issue ごとの作業用のブランチにする。
+作業用のブランチは次のとおり。
 
-- `main` はリリース済みの状態を指す。`develop` は次のリリースに向けて変更を集める。
-- 作業用のブランチは `develop` から切る。名前は `feature/<issue 番号>` にし、不具合は `fix/<issue 番号>` にする。`develop` へは、pull request を通してマージする。
-- リリースは、`develop` を `main` へ pull request でマージし、`main` のコミットにタグを付ける。バージョンはセマンティック バージョニングに従う。
-- リリース後の緊急の修正は、`main` から `hotfix/<issue 番号>` を切り、`main` と `develop` の両方へマージする。
-- 保護するブランチは `main`、`develop` である。直接はコミットせず、pull request を通してマージする。直接コミットを許す場面があれば、この行の下に場面と理由を書く。
+| ブランチ                   | 作業                       | 分岐元                     | pull request の宛先        |
+| -------------------------- | -------------------------- | -------------------------- | -------------------------- |
+| `requirement/<要求の番号>` | 要求の子のタスクをまとめる | `develop`                  | `develop`                  |
+| `feature/<issue 番号>`     | 要求の子のタスク           | `requirement/<要求の番号>` | `requirement/<要求の番号>` |
+| `feature/<issue 番号>`     | 親の要求を持たない作業     | `develop`                  | `develop`                  |
+| `fix/<issue 番号>`         | 緊急でない不具合の修正     | `develop`                  | `develop`                  |
+| `hotfix/<issue 番号>`      | 本番環境の緊急の修正       | `main`                     | `main`、次に `develop`     |
 
-<!-- 次のバージョンを何から決めるか。コミットメッセージからなら release-please、変更ごとの記述からなら changesets -->
+`main` と `develop` は保護するブランチにする。  
+直接はコミットせず、pull request を通してマージする。  
+GitHub のブランチの保護で、直接の push、force push、ブランチの削除を止める。
+
+次の図は、要求の作業と不具合の修正を `develop` に集めて `main` へ反映し、その後で緊急の修正を `main` と `develop` にマージする流れを描く。
 
 ```mermaid
 gitGraph
-    commit id: "v1.0.0" tag: "v1.0.0"
+    commit id: "init"
     branch develop
     checkout develop
-    commit id: "dev-1"
-    branch "feature/12"
-    checkout "feature/12"
-    commit id: "12-1"
+    branch "requirement/1"
+    checkout "requirement/1"
+    branch "feature/2"
+    checkout "feature/2"
+    commit id: "2-1"
+    checkout "requirement/1"
+    merge "feature/2" id: "merge 2"
     checkout develop
-    branch "fix/13"
-    checkout "fix/13"
-    commit id: "13-1"
+    branch "fix/3"
+    checkout "fix/3"
+    commit id: "3-1"
     checkout develop
-    merge "fix/13" id: "PR #13"
-    checkout "feature/12"
-    commit id: "12-2"
+    merge "fix/3" id: "merge 3"
+    checkout "requirement/1"
+    merge develop id: "sync develop"
     checkout develop
-    merge "feature/12" id: "PR #12"
+    merge "requirement/1" id: "merge 1"
     checkout main
-    merge develop id: "release" tag: "v1.1.0"
+    merge develop id: "release"
+    branch "hotfix/4"
+    checkout "hotfix/4"
+    commit id: "4-1"
+    checkout main
+    merge "hotfix/4" id: "hotfix 4"
+    checkout develop
+    merge "hotfix/4" id: "back 4"
 ```
+
+### 要求の作業
+
+要求の子のタスクは、`requirement/<要求の番号>` にまとめてから `develop` にマージする。  
+途中の要求の変更が `develop` に入らないので、本番環境への反映にも含まれない。
+
+1. `develop` から `requirement/<要求の番号>` を作る。
+2. 子のタスクごとに `feature/<issue 番号>` を切り、pull request で `requirement/<要求の番号>` にマージする。
+3. 最初の子のタスクをマージしたら、`requirement/<要求の番号>` から `develop` への pull request を Draft で開く。
+4. 検証のタスクを除く子のタスクをすべてマージしたら、`develop` を `requirement/<要求の番号>` に取り込み、Draft を解除してマージする。
+5. 開発環境で、要求の受け入れの条件を確認する。
+
+### 本番環境への反映
+
+本番環境には、`develop` から `main` への pull request で反映する。
+
+1. 本番環境に反映する変更を、開発環境で確認する。
+2. `develop` から `main` への pull request を作る。本文には、反映する pull request の一覧を書き、テンプレートの `Closes #` の行は消す。
+3. CI が通ったら、オーナーがマージする。
+4. 本番環境で表示と導線を確認する。
+
+この pull request の head は `develop` なので、`develop` を削除しないように次を守る。
+
+- マージした後に、pull request の画面で `develop` を削除しない。
+- `gh pr merge` に `--delete-branch` を付けない。
+- リポジトリの設定の Automatically delete head branches は無効のままにする。
+
+### 緊急の修正
+
+1. 本番環境の不具合を起票し、`main` から `hotfix/<issue 番号>` を切る。
+2. `hotfix/<issue 番号>` から、`main` と `develop` への pull request を 1 つずつ作る。
+3. `main` への pull request をオーナーがマージし、本番環境で確認する。
+4. 続けて `develop` への pull request をマージする。
+
+`develop` へ戻さないと、開発環境と、`develop` から切る作業用のブランチに修正が入らない。  
+`develop` とコンフリクトするときは、`main` への pull request をマージした後で解消する。  
+マージの前に `hotfix/<issue 番号>` へ `develop` を取り込むと、反映していない変更が本番環境に入るためである。
+
+### マージの方法とブランチの削除
+
+次の pull request は、merge commit（Create a merge commit）でマージする。
+
+- `feature/<issue 番号>` から `requirement/<要求の番号>`
+- `requirement/<要求の番号>` から `develop`
+- `develop` から `main`
+- `hotfix/<issue 番号>` から `main` と `develop`
+
+squash か rebase でマージすると、同じ変更がブランチごとに別のコミットになり、次のマージでコンフリクトが起きやすい。
+
+作業用のブランチは、次の人がマージした後に削除する。  
+`main` と `develop` は削除しない。
+
+- `feature/<issue 番号>` と `fix/<issue 番号>`: pull request をマージした人
+- `requirement/<要求の番号>`: `develop` への pull request をマージした人
+- `hotfix/<issue 番号>`: `develop` への pull request をマージした人
 
 ## issue と pull request
 
-<!-- issue の種類とラベル、pull request との対応 -->
-
 - 作業は issue から始める。pull request は 1 つの issue に対応させる。
+  - `develop` から `main` への pull request は、対応する issue を持たない。
 - 題と本文の書き方は、スキル write-issue-pr に従う。
+- デフォルトブランチは `develop` である。GitHub が `Closes #<番号>` で issue を閉じるのは、`develop` へのマージだけである。
+  - `develop` への作業用のブランチの pull request には、`Closes #<番号>` を書く。
+  - `requirement/<要求の番号>` と `main` への pull request には、`Refs #<番号>` を書く。
+  - `requirement/<要求の番号>` にマージしたタスクの issue は、マージした人が閉じる。
+  - `requirement/<要求の番号>` から `develop` への pull request には `Refs #<要求の番号>` を書き、要求は開発環境で受け入れの条件を確認してから閉じる。
+  - 緊急の修正では、`develop` への pull request にだけ `Closes #<番号>` を書く。
+
+### 承認を記録する場所
+
+本番環境に反映する pull request は、次のとおりに承認を記録する。
+
+| 承認                         | 場所                                                | 承認する人 | 記録                                           |
+| ---------------------------- | --------------------------------------------------- | ---------- | ---------------------------------------------- |
+| 本番環境への反映             | `develop` から `main` への pull request             | オーナー   | オーナーによるマージ。承認のコメントは書かない |
+| 緊急の修正の本番環境への反映 | `hotfix/<issue 番号>` から `main` への pull request | オーナー   | オーナーによるマージ。承認のコメントは書かない |
+
+ほかの承認の場所と、承認のコメントの形は、スキル write-issue-pr に従う。
