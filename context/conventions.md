@@ -114,6 +114,7 @@ ADR: [workspace の package はソースを export し、ビルドの成果物�
     - モジュールと構文のフラグ（`true`）: `erasableSyntaxOnly`、`verbatimModuleSyntax`、`isolatedModules`、`allowImportingTsExtensions`
 - 整形と lint の設定は、ルートの `vite.config.ts` の `fmt` と `lint` に置く。ルートの `vp check` がリポジトリの全体を 1 回で確認する。
   - 型の情報を使う lint の規則には、`.astro` の frontmatter の違反を報告しないものがある。`.astro` では、`astro check` が通っても、その規則の違反が残ることがある。
+  - 値の型を追う `no-unsafe` の規則は、型の注記の無い `.mjs` には掛けない。対象のファイルは `vite.config.ts` の `overrides` にある。
   - workspace の `check` の script は、その workspace だけのチェックを持つ。`@kufu/e2e` の `check` は、`e2e/` で `pnpm check` を流しても書き方の規則が掛かるよう、`vp check` を実行する。
 - knip と dependency-cruiser は workspace の全体を見るので、ルートの設定とルートの script を正とする。
   - knip の設定はルートの `knip.json` に置き、workspace ごとの `project` と `entry` を持つ。

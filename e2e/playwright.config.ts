@@ -1,14 +1,16 @@
 import { defineConfig } from "@playwright/test";
 
-const targetContracts = {
+const targetContracts: Partial<
+  Record<string, Readonly<{ port: number; workspace: string }>>
+> = {
   "corporate-site": {
     port: 4321,
     workspace: "@kufu/corporate-site",
   },
-} as const;
+};
 
 const target = process.env["E2E_TARGET"] ?? "corporate-site";
-const targetContract = targetContracts[target as keyof typeof targetContracts];
+const targetContract = targetContracts[target];
 
 if (!targetContract) {
   throw new Error(

@@ -6,7 +6,7 @@
 
 - Storybook は、`packages/ui`（React の Vite）と `apps/corporate-site`（`@storybook-astro/framework`）に 1 つずつある。2 つを build して、gh-pages のブランチへ push している。
 - corporate-site の section は、Astro のコンポーネントである。Astro の Storybook の framework はコミュニティ製で、`@storybook/addon-vitest` が求める renderer に含まれない。
-  - ADR: [corporate-site の component を section 単位のフラットな構成にし、公開面を index.ts と独自のチェックで固定する](corporate-site-sections-architecture.md)
+  - ADR: [corporate-site を fvsa の層で構成し、機能を画面ごとの単位にして、層の向きと機能の境界を oxlint の規則で止める](corporate-site-fvsa-layers.md)
   - ADR: [VRT を story と route の 2 系統で導入する](visual-regression-testing-policy.md)
 - story の title は、`packages/ui` が `コンポーネント/Base/<名前>` と `コンポーネント/Case/<名前>` である。app は `Sections/<Section>/<Component>` か `Common/<Component>` である。story の VRT の baseline のファイル名は、story の id から決まる。
 - 運営者は、buddy の `packages/ui` と同じ形の Storybook で、トークンとコンポーネントを確認したい。
@@ -55,7 +55,7 @@
 | 選択肢                                                                                                    | 強み                                                                                         | 弱み                                                                                                                                                          |
 | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **採用:** `packages/ui` の Storybook を本体にし、corporate-site の Storybook を画面のカタログとして並べる | section を書き直さない。buddy と同じ形でトークンとコンポーネントを確認できる                 | Storybook が 2 つのままで、設定とテストの載せ方が 2 通り残る。composition が公開先で動くかは未確認である                                                      |
-| section を React に書き直し、Storybook を 1 つにする                                                      | Storybook、テスト、a11y の確認が 1 通りになる。コミュニティ製の framework への依存がなくなる | Astro のコンポーネントを書き直す。[sections の構成の ADR](corporate-site-sections-architecture.md) を変える。画面の構成を変えない、という要求の範囲から外れる |
+| section を React に書き直し、Storybook を 1 つにする                                                      | Storybook、テスト、a11y の確認が 1 通りになる。コミュニティ製の framework への依存がなくなる | Astro のコンポーネントを書き直す。[sections と層の構成を決めた ADR](corporate-site-fvsa-layers.md) を変える。画面の構成を変えない、という要求の範囲から外れる |
 | corporate-site の Storybook をやめ、画面は route の VRT と E2E で確認する                                 | Storybook が 1 つになる                                                                      | section を状態ごとに開ける場所がなくなる。section ごとの story の VRT がなくなる                                                                              |
 | カタログを Cloudflare Access で開ける人を絞って公開する                                                   | 作りかけの見た目を外に見せない                                                               | リポジトリが public なので、隠せるのは組み立てた結果だけである。設定が増える                                                                                  |
 | カタログを公開せず、CI で build だけを確認する                                                            | 公開の仕組みが要らない                                                                       | レビューする人が、手元で Storybook を起動することになる。要求の受け入れ条件を満たさない                                                                       |

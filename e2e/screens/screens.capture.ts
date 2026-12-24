@@ -12,15 +12,17 @@ import {
   findAbsentElements,
   parseElementsFromScreenMarkdown,
 } from "./helpers/capture-screen-snapshots.mts";
+import { readScreens, requireString } from "./screens-config.mts";
 import { ROOT, SCREENS, VIEWPORTS } from "./targets.mts";
 
-const harness = JSON.parse(
-  readFileSync(join(ROOT, "agent-harness.json"), "utf8"),
-) as { screens: { dir: string; snapshots_dir?: string } };
-const specsDir = join(ROOT, harness.screens.dir);
+const config = readScreens(ROOT);
+const dir = requireString(config, "dir");
+const specsDir = join(ROOT, dir);
 const snapshotsDir = join(
   ROOT,
-  harness.screens.snapshots_dir ?? `${harness.screens.dir}/_snapshots`,
+  config.has("snapshots_dir")
+    ? requireString(config, "snapshots_dir")
+    : `${dir}/_snapshots`,
 );
 
 /** 画面の幅の段階に応じた処理（IntersectionObserver など）が反映されるまで、2 フレーム待つ。 */
@@ -31,6 +33,37 @@ const nextFrames = (page: Page) =>
         requestAnimationFrame(() => requestAnimationFrame(resolve));
       }),
   );
+
+const MAX_RESIZES = 5;
+
+/**
+ * 画面の高さを、ページの高さが変わらなくなるまで伸ばし、その高さを返す。
+ *
+ * @throws ページの高さが MAX_RESIZES 回伸ばしても変わり続けるとき
+ */
+async function fitViewportToPage(
+  page: Page,
+  viewport: { width: number; height: number },
+): Promise<number> {
+  const heights = [viewport.height];
+  // constraint: 画面の高さに合わせて伸びる要素（vh の指定）があると、画面を伸ばした後にページがさらに高くなるので、測り直す
+  for (let resizes = 0; ; resizes += 1) {
+    const height = await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      return document.documentElement.scrollHeight;
+    });
+    if (height === heights.at(-1)) return height;
+    if (resizes === MAX_RESIZES) {
+      throw new Error(
+        `ページの高さが ${MAX_RESIZES} 回伸ばしても変わり続ける（幅 ${viewport.width}px、測った高さ ${[...heights, height].join(" → ")}）`,
+      );
+    }
+    heights.push(height);
+    await page.setViewportSize({ width: viewport.width, height });
+    await page.waitForLoadState("networkidle");
+    await nextFrames(page);
+  }
+}
 
 test.beforeEach(async ({ page, baseURL }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -58,14 +91,14 @@ for (const screen of SCREENS) {
         await page.goto(screen.path, { waitUntil: "networkidle" });
         await state.operate?.(page);
         await page.evaluate(() => document.fonts.ready);
-        // constraint: ページの全体を撮るために、画面の高さをページの高さまで伸ばす
-        const height = await page.evaluate(() => {
-          window.scrollTo(0, 0);
-          return document.documentElement.scrollHeight;
-        });
-        await page.setViewportSize({ width: viewport.width, height });
-        await page.waitForLoadState("networkidle");
-        await nextFrames(page);
+        const height = await fitViewportToPage(page, viewport).catch(
+          (error: unknown) => {
+            throw new Error(
+              `${screen.id} の状態 ${state.stateId}（${viewport.name}）を撮らなかった`,
+              { cause: error },
+            );
+          },
+        );
 
         const shot = await captureScreenSnapshot(page, {
           screenId: screen.id,
