@@ -2,6 +2,7 @@
   "name": "@kufu/e2e",
   "version": "0.0.1",
   "private": true,
+  "type": "module",
   "scripts": {
     "e2e": "playwright test --project=e2e",
     "vrt:route:run": "playwright test --project=route-vrt --retries=0",

@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-import { contactBandCtaLink } from "../../selectors/contact-band";
+import { contactBandCtaLink } from "../../selectors/contact-band.ts";
 import {
   productsIndexToggle,
   productsSearchBox,
   productsSearchResult,
-} from "../../selectors/products";
+} from "../../selectors/products.ts";
 
 test.describe("トップ", () => {
   test.describe("お問い合わせまでの回遊", () => {

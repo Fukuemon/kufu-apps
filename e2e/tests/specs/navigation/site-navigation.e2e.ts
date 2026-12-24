@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { footerLink } from "../../selectors/home";
+import { footerLink } from "../../selectors/home.ts";
 
 test.describe("トップ", () => {
   test.describe("ヘッダーのナビ", () => {
