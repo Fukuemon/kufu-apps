@@ -1,8 +1,0 @@
-version: 2
-
-# パッケージ screens (screens-v0.1.3) だけが読む。ほかの設定は agent-harness.json にある。
-# 画面仕様書を新しい形式に移すときに、このファイルを削除する。
-# e2e_dir の下のテストのコードの getByTestId を、pnpm check:screens が画面仕様書のモックの data-testid と照らす
-screens:
-  dir: docs/screens
-  e2e_dir: e2e/tests

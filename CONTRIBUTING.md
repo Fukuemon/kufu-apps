@@ -46,7 +46,7 @@ pnpm check
 pnpm typecheck
 ```
 
-層、testid の名前、書き方の規則の更新の手順は、[context/testing/e2e.md](context/testing/e2e.md) にある。
+testid の形と付け方は、[画面仕様書の規約](docs/screens/rules.md#要素-id-の付け方)にある。層と、書き方の規則の更新の手順は、[context/testing/e2e.md](context/testing/e2e.md) にある。
 
 ## デザインシステムを直すとき
 
@@ -75,18 +75,40 @@ pnpm check:design
 
 ## 画面仕様書を直すとき
 
-画面仕様書は `docs/screens/` にある。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、進める順はスキル write-screen-spec にある。
+画面仕様書は `docs/screens/` にあり、1 画面を 1 つの Markdown で書く。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、画面の一覧と ID の規則は [docs/screens/index.md](docs/screens/index.md) に、進める順はスキル write-screen-spec にある。
 
-画面仕様書かモックを直したときは、規約の点検を流す。CI の docs の job も、このコマンドを流す。
+画面の画像と `## 構成要素` の表は、ビルドしたサイトから生成する。画面の見た目か、`data-element`、`data-testid` などの目印を変えたときは、次を実行する。表の生成、撮影、画面の区画の生成、点検を順に行う。
+
+```sh
+pnpm screens
+```
+
+仕様書だけを直したときは、点検を実行する。生成した表と区画が最新か、仕様書と実装がずれていないかを調べる。
 
 ```sh
 pnpm check:screens
 ```
 
-`docs/screens/_common/` と `docs/screens/_template/` は、スキル write-screen-spec から写したファイルである。整形の対象から外している。パッケージ screens を上げた後は、次のコマンドで共通の処理を取り込む。
+CI の docs の job は `pnpm check:screens` を実行し、画像は撮り直さない。見た目だけの変更は CI で検出できないので、`pnpm screens` で撮り直してコミットする。  
+撮影する画面と状態は、[e2e/screens/targets.mts](e2e/screens/targets.mts) にある。  
+撮影は 4321 番のポートでサイトを配信する。このポートを使うサーバーが起動していると、そのサーバーを撮るので、先に止める。
+
+`## 状態` を直して点検が失敗したときは、画面の区画を生成し直す。
 
 ```sh
-node .claude/skills/write-screen-spec/scripts/copy-screen-templates.mjs
+node .claude/skills/write-screen-spec/scripts/generate-screen-snapshots.mts
+```
+
+画面仕様書を 3 ペインの HTML で読むときは、次を実行する。`.ai-out/screens-viewer/index.html` に出力する。
+
+```sh
+node .claude/skills/write-screen-spec/scripts/build-screen-spec.mts
+```
+
+`docs/screens/rules.md` と `docs/screens/_template/` は、スキル write-screen-spec からコピーしたファイルである。パッケージ screens を更新した後は、次のコマンドで差分を確認し、取り込む行を手動で反映する。
+
+```sh
+node .claude/skills/write-screen-spec/scripts/copy-screen-templates.mts --diff
 ```
 
 ## spec を書くとき

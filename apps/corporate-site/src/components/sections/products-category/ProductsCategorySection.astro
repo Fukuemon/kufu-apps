@@ -5,9 +5,9 @@ import SectionHeading from "../../common/SectionHeading.astro";
 import FeaturedCategoryCarousel from "./FeaturedCategoryCarousel.astro";
 import { productsCategoryContent } from "../../../content/products.js";
 
-export interface Props {
+export type Props = {
   number: string;
-}
+};
 
 const { number } = Astro.props;
 
@@ -36,7 +36,7 @@ const categoryColumns = Array.from({ length: columnCount }, (_, index) =>
   id="products"
   data-reveal
   class="products-catalog border-b border-divider bg-surface-subtle"
-  data-testid="home-section-products"
+  data-element="取扱製品カテゴリ" data-testid="site-home-categories"
 >
   <div class="mx-auto grid w-full max-w-360 gap-14 px-5 py-14 sm:px-8 md:gap-16 md:py-20 lg:px-14">
     <div class="grid gap-8">
@@ -57,7 +57,7 @@ const categoryColumns = Array.from({ length: columnCount }, (_, index) =>
       <div data-reveal class="catalog-board border border-divider bg-surface p-4 md:p-7">
         <ol
           class="grid list-none gap-7 md:grid-cols-3 md:gap-12"
-          data-testid="products-category-list"
+          data-element="カテゴリの索引" data-kind="操作" data-testid="site-home-index"
         >
           {
             categoryColumns.map((column) => (
@@ -91,7 +91,7 @@ const categoryColumns = Array.from({ length: columnCount }, (_, index) =>
       <a
         class="focus-ring products-summary-cta grid min-h-16 grid-cols-[1fr_auto] items-center gap-6 px-7 py-[1.375rem] text-label leading-normal font-medium"
         href={productsCategoryContent.summaryCta.href}
-        data-testid="home-link-products"
+        data-element="取扱製品ページへのリンク" data-kind="操作" data-testid="site-home-categories-products"
       >
         <span>{productsCategoryContent.summaryCta.text}</span>
         <span class="font-semibold">{productsCategoryContent.summaryCta.label}</span>

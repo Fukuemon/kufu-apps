@@ -1,13 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-export interface Props {
+export type Props = {
   categoryGroups: {
     title: string;
     items: { category: CollectionEntry<"productCategories"> }[];
   }[];
   makerCountById: Record<string, number>;
-}
+};
 
 const { categoryGroups, makerCountById } = Astro.props;
 ---
@@ -30,22 +30,23 @@ const { categoryGroups, makerCountById } = Astro.props;
             placeholder="カテゴリ・メーカー名で検索"
             aria-controls="products-category-groups"
             data-products-search
+            data-element="検索の入力欄" data-kind="入力" data-testid="product-list-search"
           />
         </span>
       </label>
 
-      <div class="flex items-center justify-between gap-3">
-        <p class="text-caption text-text-secondary" data-products-result aria-live="polite" hidden></p>
-        <div class="ml-auto flex gap-2">
-          <button type="button" class="focus-ring products-control-btn" data-expand-all>すべて開く</button>
-          <button type="button" class="focus-ring products-control-btn" data-collapse-all>すべて閉じる</button>
+      <div class="grid gap-2">
+        <div class="flex justify-end gap-2">
+          <button type="button" class="focus-ring products-control-btn whitespace-nowrap" data-expand-all data-element="「すべて開く」ボタン" data-kind="操作" data-testid="product-list-expand-all">すべて開く</button>
+          <button type="button" class="focus-ring products-control-btn whitespace-nowrap" data-collapse-all data-element="「すべて閉じる」ボタン" data-kind="操作" data-testid="product-list-collapse-all">すべて閉じる</button>
         </div>
+        <p class="text-caption text-text-secondary" data-products-result aria-live="polite" hidden></p>
       </div>
 
       <nav
         class="products-nav-list grid gap-4 lg:-m-1.5 lg:max-h-[calc(100vh-18rem)] lg:scroll-p-1.5 lg:overflow-y-auto lg:p-1.5"
         aria-label="取扱製品カテゴリ索引"
-        data-testid="products-category-list"
+        data-element="カテゴリの索引" data-kind="操作" data-testid="product-list-index"
         data-category-nav
       >
         {
@@ -61,6 +62,10 @@ const { categoryGroups, makerCountById } = Astro.props;
                       class="focus-ring products-nav-link grid grid-cols-[1.75rem_1fr_auto] items-center gap-2 py-1.5 hover:text-primary"
                       href={`#${category.id}`}
                       data-nav-target={category.id}
+                      data-element="索引のカテゴリへのリンク"
+                      data-kind="操作"
+                      data-testid={`product-list-index-item-${category.id}`}
+                      data-repeat={category.id}
                     >
                       <span class="font-mono text-eyebrow font-medium tracking-[0.08em] text-primary">
                         {String(category.data.order).padStart(2, "0")}

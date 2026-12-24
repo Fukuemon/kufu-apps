@@ -15,14 +15,15 @@ export default defineConfig({
       "pnpm-lock.yaml",
       // スキル setup-e2e-lint から写した規則。配布元と diff で比べるため、配布元のままの書式で残す
       "e2e/lint/e2e-authoring-rule.mjs",
-      // スキル write-screen-spec から写した雛形と共通の処理。整形すると、雛形を写し直すときに配布元との差分が出る
-      "docs/screens/_common/**",
+      // スキル write-screen-spec から写した雛形。整形すると、雛形を写し直すときに配布元との差分が出る
       "docs/screens/_template/**",
+      // スキル write-screen-spec から写した撮影のヘルパー。配布元と diff で比べるため、配布元のままの書式で残す
+      "e2e/screens/helpers/**",
+      // 画面仕様書の表、座標、構成要素の定義は生成し、--check がそのまま比べる。整形すると差分になる
+      "docs/screens/*/**",
     ],
   },
   lint: {
-    // スキル write-screen-spec から写した共通の処理。配布元のまま残すので、このリポジトリの規則を掛けない
-    ignorePatterns: ["docs/screens/_common/**"],
     // constraint: plugins を書くと既定の一覧が置き換わり、挙げた plugin の correctness の規則もすべて有効になる(2026-12-25 に vp lint --print-config で確認)
     plugins: ["typescript", "unicorn", "import"],
     categories: {
@@ -41,16 +42,35 @@ export default defineConfig({
         "error",
         { "ts-expect-error": "allow-with-description" },
       ],
+      "typescript/consistent-type-definitions": ["error", "type"],
       "typescript/consistent-type-imports": "error",
       "typescript/no-explicit-any": "error",
       "typescript/no-misused-promises": "error",
       "typescript/no-non-null-assertion": "error",
+      "typescript/consistent-type-assertions": [
+        "error",
+        { assertionStyle: "never" },
+      ],
+      "typescript/no-unsafe-enum-comparison": "error",
+      "typescript/no-unsafe-function-type": "error",
+      "typescript/no-unsafe-type-assertion": "error",
       "typescript/only-throw-error": "error",
       "typescript/switch-exhaustiveness-check": "error",
       "unicorn/no-abusive-eslint-disable": "error",
     },
     jsPlugins: ["./e2e/lint/plugin.mjs"],
     overrides: [
+      {
+        // limit: .mjs は型の注記が無いので、値の型を追う no-unsafe の規則を TypeScript と astro のファイルにだけ掛ける。直す条件: .mjs に型を付けるか TypeScript にしたとき
+        files: ["**/*.{ts,tsx,mts,cts,astro}"],
+        rules: {
+          "typescript/no-unsafe-argument": "error",
+          "typescript/no-unsafe-assignment": "error",
+          "typescript/no-unsafe-call": "error",
+          "typescript/no-unsafe-member-access": "error",
+          "typescript/no-unsafe-return": "error",
+        },
+      },
       {
         // constraint: Storybook の story の meta と preview.ts は、default export にする(出典: https://storybook.js.org/docs/writing-stories/csf)
         // constraint: Storybook の main.ts は、設定を default export にする(出典: https://storybook.js.org/docs/api/main-config/main-config)

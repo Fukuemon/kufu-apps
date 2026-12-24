@@ -6,9 +6,9 @@ import fukuuraMark from "../../assets/fukuura-mark.png";
 import { companyProfile } from "../../content/company.js";
 import { headerContactCta, headerNavItems } from "../../content/navigation.js";
 
-export interface Props {
+export type Props = {
   currentPath: string;
-}
+};
 
 const { currentPath } = Astro.props;
 const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
@@ -16,7 +16,7 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
 
 <header
   class="site-header sticky top-0 z-20 bg-surface-canvas/95 backdrop-blur"
-  data-testid="site-header"
+  data-element="ヘッダー" data-testid="site-layout-header"
 >
   <div
     class="mx-auto flex h-[4.1875rem] w-full max-w-360 items-center justify-between px-5 sm:px-8 md:h-24 lg:px-14"
@@ -49,7 +49,7 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
       aria-label="ナビゲーションを開く"
       aria-controls="site-nav-menu"
       aria-expanded="false"
-      data-testid="site-nav-toggle"
+      data-element="「ナビゲーションを開く」ボタン" data-kind="操作" data-testid="site-layout-nav-toggle"
     >
       <span class="site-nav-toggle-line" aria-hidden="true"></span>
       <span class="site-nav-toggle-line" aria-hidden="true"></span>
@@ -60,7 +60,7 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
       class="site-nav-menu"
       aria-label="サイトナビゲーション"
       data-open="false"
-      data-testid="site-nav-menu"
+      data-element="全体のナビゲーション" data-testid="site-layout-nav" data-element-top
     >
       {
         headerNavItems.map((item) => (
@@ -68,6 +68,8 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
             class:list={["focus-ring", "site-nav-link", { "site-nav-link--page": item.isPage }]}
             href={item.href}
             aria-current={isCurrent(item.href) ? "page" : undefined}
+            data-element={item.element}
+            data-kind="操作"
             data-testid={item.testId}
           >
             <span class="site-nav-label">
@@ -81,7 +83,13 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
           </a>
         ))
       }
-      <ContactCtaLink href={headerContactCta.href} size="sm" data-testid={headerContactCta.testId}>
+      <ContactCtaLink
+        href={headerContactCta.href}
+        size="sm"
+        data-element={headerContactCta.element}
+        data-kind="操作"
+        data-testid={headerContactCta.testId}
+      >
         {headerContactCta.label}{" "}
         <span class="font-mono" aria-hidden="true">→</span>
       </ContactCtaLink>

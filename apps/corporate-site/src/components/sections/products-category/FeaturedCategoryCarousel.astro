@@ -3,10 +3,10 @@ import type { CollectionEntry } from "astro:content";
 
 import FeaturedCategoryCard from "./FeaturedCategoryCard.astro";
 
-export interface Props {
+export type Props = {
   categories: CollectionEntry<"productCategories">[];
   makerCountsByCategoryId: Record<string, number>;
-}
+};
 
 const { categories, makerCountsByCategoryId } = Astro.props;
 ---
@@ -14,7 +14,7 @@ const { categories, makerCountsByCategoryId } = Astro.props;
 <div
   data-reveal
   class="featured-carousel relative min-w-0"
-  data-testid="home-products-carousel"
+  data-element="カテゴリの写真のカードの並び" data-testid="site-home-featured"
   data-featured-carousel
 >
   {/* カードのフォーカスの表示（外へ 6px）を overflow で切らないよう、p-1.5 で内側に余白を取り、-m-1.5 で位置を戻す */}
@@ -34,6 +34,10 @@ const { categories, makerCountsByCategoryId } = Astro.props;
             title={`${category.data.name}`}
             image={category.data.featuredImage}
             href={`/products#${category.id}`}
+            data-element="カテゴリの写真のカードへのリンク"
+            data-kind="操作"
+            data-testid={`site-home-featured-item-${category.id}`}
+            data-repeat={category.id}
           />
         </div>
       ))
@@ -44,6 +48,7 @@ const { categories, makerCountsByCategoryId } = Astro.props;
     type="button"
     class="focus-ring featured-carousel-arrow featured-carousel-arrow--prev"
     data-carousel-prev
+    data-element="「前のカテゴリ」ボタン" data-kind="操作" data-testid="site-home-featured-prev"
     aria-label="前のカテゴリ"
     aria-disabled="true"
     hidden
@@ -54,6 +59,7 @@ const { categories, makerCountsByCategoryId } = Astro.props;
     type="button"
     class="focus-ring featured-carousel-arrow featured-carousel-arrow--next"
     data-carousel-next
+    data-element="「次のカテゴリ」ボタン" data-kind="操作" data-testid="site-home-featured-next"
     aria-label="次のカテゴリ"
     aria-disabled="false"
     hidden

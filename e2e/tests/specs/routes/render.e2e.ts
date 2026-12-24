@@ -9,7 +9,7 @@ import {
   contactBandCtaLink,
   contactBandTelLink,
 } from "../../selectors/contact-band.ts";
-import { footerLink } from "../../selectors/home.ts";
+import { footerLink, homeCategoryLinks } from "../../selectors/home.ts";
 import {
   productsCategoryArticles,
   productsCategoryLinks,
@@ -24,14 +24,14 @@ test.describe("トップ", () => {
       await page.goto("/");
 
       await expect(page).toHaveTitle("有限会社フクウラ");
-      await expect(page.getByTestId("site-header")).toBeVisible();
-      await expect(page.getByTestId("site-footer")).toBeVisible();
-      await expect(page.getByTestId("home-section-hero")).toBeVisible();
-      await expect(page.getByTestId("home-section-business")).toBeVisible();
-      await expect(page.getByTestId("home-section-products")).toBeVisible();
-      await expect(page.getByTestId("home-section-company")).toBeVisible();
+      await expect(page.getByTestId("site-layout-header")).toBeVisible();
+      await expect(page.getByTestId("site-layout-footer")).toBeVisible();
+      await expect(page.getByTestId("site-home-hero")).toBeVisible();
+      await expect(page.getByTestId("site-home-business")).toBeVisible();
+      await expect(page.getByTestId("site-home-categories")).toBeVisible();
+      await expect(page.getByTestId("site-home-company")).toBeVisible();
       // 索引リストは18カテゴリを連番で全件並べる (画像カードはカルーセルで別掲)
-      await expect(productsCategoryLinks(page)).toHaveCount(18);
+      await expect(homeCategoryLinks(page)).toHaveCount(18);
     });
 
     test("開いた場合、見出しの上に、01 から始まるセクションの番号と和文のラベルだけが出ること", async ({
@@ -39,33 +39,33 @@ test.describe("トップ", () => {
     }) => {
       await page.goto("/");
 
-      await expect(page.getByTestId("home-section-consultation")).toContainText(
+      await expect(page.getByTestId("site-home-consultation")).toContainText(
         /01\s*ご相談内容/,
       );
-      await expect(page.getByTestId("home-section-business")).toContainText(
+      await expect(page.getByTestId("site-home-business")).toContainText(
         /02\s*事業内容/,
       );
-      await expect(page.getByTestId("home-section-products")).toContainText(
+      await expect(page.getByTestId("site-home-categories")).toContainText(
         /03\s*取扱製品・取扱メーカー/,
       );
-      const company = page.getByTestId("home-section-company");
+      const company = page.getByTestId("site-home-company");
       await expect(company).toContainText(/04\s*会社概要/);
       await expect(company).toContainText("経営理念");
       // 上の確認で描画を待ってから、外した英字のラベルが無いことを見る
-      await expect(page.getByTestId("home-section-hero")).not.toContainText(
+      await expect(page.getByTestId("site-home-hero")).not.toContainText(
         "INDUSTRIAL SUPPLY",
       );
-      await expect(page.getByTestId("home-section-hero")).not.toContainText(
+      await expect(page.getByTestId("site-home-hero")).not.toContainText(
         "SCROLL",
       );
       await expect(
-        page.getByTestId("home-section-consultation"),
+        page.getByTestId("site-home-consultation"),
       ).not.toContainText("CONSULTATION");
       await expect(company).not.toContainText("PHILOSOPHY");
-      await expect(page.getByTestId("site-nav-menu")).not.toContainText(
+      await expect(page.getByTestId("site-layout-nav")).not.toContainText(
         "BUSINESS",
       );
-      await expect(page.getByTestId("site-footer")).not.toContainText(
+      await expect(page.getByTestId("site-layout-footer")).not.toContainText(
         "SITEMAP",
       );
     });
@@ -75,7 +75,7 @@ test.describe("トップ", () => {
     }) => {
       await page.goto("/");
 
-      const band = page.getByTestId("home-section-contact-band");
+      const band = page.getByTestId("site-home-band");
       await expect(band).toBeVisible();
       await expect(band).toContainText("お問い合わせ・お見積り");
       await expect(band).toContainText("受付時間 / 平日 9:00-18:00");
@@ -99,15 +99,15 @@ test.describe("取扱製品", () => {
       await page.goto("/products");
 
       await expect(page).toHaveTitle("取扱製品 | 有限会社フクウラ");
-      await expect(page.getByTestId("products-section-index")).toBeVisible();
+      await expect(page.getByTestId("product-list-catalog")).toBeVisible();
       await expect(productsCategoryLinks(page)).toHaveCount(18);
       await expect(productsCategoryArticles(page)).toHaveCount(18);
       await expect(productsText(page, "住友重機械工業（株）")).toBeVisible();
       await expect(productsText(page, "三菱電機（株）").first()).toBeVisible();
       // 上の確認で一覧の描画を待ってから、番号の前の英字が無いことを見る
-      await expect(
-        page.getByTestId("products-section-index"),
-      ).not.toContainText("CATEGORY");
+      await expect(page.getByTestId("product-list-catalog")).not.toContainText(
+        "CATEGORY",
+      );
     });
 
     test("開いた場合、問い合わせの帯に、見出しと受付時間と、お問い合わせへのボタンと電話のリンクが出ること", async ({
@@ -115,7 +115,7 @@ test.describe("取扱製品", () => {
     }) => {
       await page.goto("/products");
 
-      const band = page.getByTestId("products-section-contact-band");
+      const band = page.getByTestId("product-list-band");
       await expect(band).toBeVisible();
       await expect(band).toContainText(
         "掲載のないメーカー・型番も確認します。",
@@ -168,12 +168,12 @@ test.describe("お問い合わせ", () => {
       await page.goto("/contact");
 
       await expect(page).toHaveTitle("お問い合わせ | 有限会社フクウラ");
-      await expect(page.getByTestId("contact-section-info")).toBeVisible();
+      await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
       await expect(contactTelLink(page)).toBeVisible();
       // FAX は操作対象ではない <p> のため、領域の内側の文言で見る
       await expect(contactFaxText(page)).toBeVisible();
       await expect(contactEmailLink(page)).toBeVisible();
-      await expect(page.getByTestId("contact-form-slot")).toBeVisible();
+      await expect(page.getByTestId("contact-info-form")).toBeVisible();
     });
 
     test.describe("モバイルの幅", () => {

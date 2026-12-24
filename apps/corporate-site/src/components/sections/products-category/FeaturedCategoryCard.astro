@@ -1,18 +1,23 @@
 ---
-export interface Props {
+export type Props = {
   category: string;
   count?: string;
   title: string;
   image?: string | undefined;
   href: string;
-}
+  "data-element"?: string;
+  "data-kind"?: "操作";
+  "data-testid"?: string;
+  "data-repeat"?: string;
+};
 
-const { category, count, title, image, href } = Astro.props;
+const { category, count, title, image, href, ...markers } = Astro.props;
 ---
 
 <a
   data-reveal
   href={href}
+  {...markers}
   class="focus-ring featured-category-card flex min-w-0 flex-col overflow-hidden border border-divider bg-surface text-text"
 >
   <div

@@ -42,7 +42,7 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 - 画像、フォント、スクリプトは、性能予算を意識して管理する。
 - コンポーネントは `components/sections/<section>/` の 1 階層に並べ、各 section の公開面は `index.ts` の再輸出だけにする。
   - 層と依存の向き、共有へ移す条件は [context/codebase.md](../../context/codebase.md#app-の中の層) にある。
-  - ADR: [corporate-site の sections 構成](../../docs/adr/corporate-site-sections-architecture.md)
+  - ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 - `src/styles/` のファイルの分け方は [context/codebase.md](../../context/codebase.md#スタイルのファイル) にある。
 - 画像は `src/assets/` に置き、Astro Image か import で扱う。
   - build の asset graph に載せ、width、height、lazy loading、形式の最適化を適用する。
@@ -61,7 +61,7 @@ ADR: [corporate-site の IA を 3 route にする](../../docs/adr/corporate-site
 | お問い合わせ   | `/contact`  | 連絡先（TEL、FAX、メール）と問い合わせフォーム                                                                                                                               |
 | 全ページに共通 | なし        | ヘッダー（ナビと CTA）と、サイトマップ付きのフッター                                                                                                                         |
 
-- 画面ごとの要素、操作、幅による配置は、画面仕様書（[site-home](../../docs/screens/site-home_トップ/index.md)、[product-list](../../docs/screens/product-list_取扱製品/index.md)、[contact-info](../../docs/screens/contact-info_お問い合わせ/index.md)）にある。
+- 画面ごとの要素、操作、幅による配置は、画面仕様書（[site-home](../../docs/screens/site/site-home.md)、[product-list](../../docs/screens/product/product-list.md)、[contact-info](../../docs/screens/contact/contact-info.md)）にある。
 - 事業の内容と会社の情報は、トップの section に入れ、単独の route を作らない。直接の導線は、トップの中のアンカーで提供する。
 - トップと取扱製品の末尾には、同じ形の問い合わせの帯（暗い面）を置く。帯は、見出し、リード、`/contact` へのボタン、電話の番号と受付時間を持ち、section の外でページが並べる。
 - 取扱製品の写真のカードは、自動では動かさない。矢印とスワイプで送り、端で止める。
@@ -157,7 +157,7 @@ flowchart TD
 
 section と、その公開面、使うページの対応は次のとおり。  
 section の名前はドメインで付けるので、ページとの対応はディレクトリから読めず、この表で表す。  
-ADR: [corporate-site の sections 構成](../../docs/adr/corporate-site-sections-architecture.md)
+ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 
 | section             | 公開面（`index.ts` が再輸出する） | 内部の presentation                                                                     | 使うページ  |
 | ------------------- | --------------------------------- | --------------------------------------------------------------------------------------- | ----------- |

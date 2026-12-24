@@ -1,14 +1,16 @@
 import { defineConfig } from "@playwright/test";
 
-const targetContracts = {
+const targetContracts: Partial<
+  Record<string, Readonly<{ port: number; workspace: string }>>
+> = {
   "corporate-site": {
     port: 4321,
     workspace: "@kufu/corporate-site",
   },
-} as const;
+};
 
 const target = process.env["E2E_TARGET"] ?? "corporate-site";
-const targetContract = targetContracts[target as keyof typeof targetContracts];
+const targetContract = targetContracts[target];
 
 if (!targetContract) {
   throw new Error(
@@ -35,6 +37,13 @@ export default defineConfig({
       name: "e2e",
       testDir: "./tests",
       testMatch: "**/*.e2e.ts",
+    },
+    {
+      // 画面仕様の画像と座標を撮る。テストではないので、E2E の実行には含めない
+      name: "screens",
+      testDir: "./screens",
+      testMatch: "**/*.capture.ts",
+      timeout: 120_000,
     },
     {
       name: "route-vrt",
