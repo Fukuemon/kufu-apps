@@ -6,6 +6,7 @@
   - 構成は、トップ `/` / 事業内容 `/services` / 取扱製品 `/products` / 会社情報 `/company` / お問い合わせ `/contact` と、共通のレイアウト G である。
   - feature doc を IA の基準としていた。
 - デザイン制作のワークフローを定めるパイロットの対象を選ぶ中で、「そもそも多ページにする必要があるか」という IA のレベルの問いが出た。
+  - ADR: [デザインの基準を実装（コードと Storybook）にし、Pencil（.pen）を廃止する](design-source-of-truth-implementation.md)
 - この問いは、机上の比較ではなく、以前の 3 段のデザインの流れで確定した design-workflow（A0 → A 発散 → import → B 収束）を実走して評価し直した。
   - 実プロト（`design/features/corporate-site/index.pen`）でデザイン方針を 16 版にわたって反復し、IA を評価した。
 - 実走の結果、事業内容と会社情報は LP 内の section で十分な密度を持てることが実プロト上で確認できた。

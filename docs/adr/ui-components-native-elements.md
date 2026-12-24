@@ -7,6 +7,7 @@
 - `packages/ui` は、shadcn の CLI で取り込んだ source を編集して持ち、primitive の基盤に Base UI を使う。
 - corporate-site は island を持たない。`apps/corporate-site/src` に `client:` は 0 件で、React のコンポーネントは、ビルドのときに静的な HTML になる。Base UI のフォーカスの管理とキーボードの操作は、ブラウザで JavaScript が動くときにだけ働く。
 - 表示だけの UI は、React のコンポーネントを `client:*` なしで静的に描く。
+  - ADR: [corporate-site は @kufu/ui のコンポーネントを静的に描画して使い、client:\* の island は操作が要るものに限る](corporate-site-island-policy.md)
 - Base UI を import するのは、`packages/ui` の 5 つ（button、input、select、separator、badge）である。corporate-site が使うのは、`Button`、`Tag`、`LinkButton`、`DefinitionRow` の 4 つである。入力のコンポーネントは、問い合わせフォームの要求が使う予定である。
 - `class-variance-authority` は、`packages/ui` の 3 つと、corporate-site の Astro のコンポーネントの 3 つが使う。`tailwind-merge` は、`cn` だけが使う。
 - 呼び出す側が、`@kufu/ui` のコンポーネントの見た目を上書きしている箇所がある。
