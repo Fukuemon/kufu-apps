@@ -83,6 +83,28 @@
   --kufu-ease: ease;
   --kufu-ease-out: ease-out;
   --kufu-ease-in-out: ease-in-out;
+  --kufu-space-2: 0.125rem;
+  --kufu-space-4: 0.25rem;
+  --kufu-space-6: 0.375rem;
+  --kufu-space-8: 0.5rem;
+  --kufu-space-10: 0.625rem;
+  --kufu-space-12: 0.75rem;
+  --kufu-space-14: 0.875rem;
+  --kufu-space-16: 1rem;
+  --kufu-space-18: 1.125rem;
+  --kufu-space-20: 1.25rem;
+  --kufu-space-24: 1.5rem;
+  --kufu-space-28: 1.75rem;
+  --kufu-space-32: 2rem;
+  --kufu-space-36: 2.25rem;
+  --kufu-space-40: 2.5rem;
+  --kufu-space-44: 2.75rem;
+  --kufu-space-48: 3rem;
+  --kufu-space-56: 3.5rem;
+  --kufu-space-64: 4rem;
+  --kufu-space-72: 4.5rem;
+  --kufu-space-80: 5rem;
+  --kufu-space-96: 6rem;
   --kufu-color-surface-canvas: var(--kufu-primitive-color-gray-50);
   --kufu-color-surface: var(--kufu-primitive-color-white);
   --kufu-color-surface-subtle: var(--kufu-primitive-color-gray-100);
@@ -144,6 +166,11 @@
   --kufu-text-watermark-140-line-height: var(--kufu-primitive-line-height-100);
   --kufu-text-watermark-120-font-size: var(--kufu-primitive-font-size-120);
   --kufu-text-watermark-120-line-height: var(--kufu-primitive-line-height-100);
+  --kufu-font-family-sans: var(--kufu-primitive-font-family-sans);
+  --kufu-font-family-serif: var(--kufu-primitive-font-family-serif);
+  --kufu-font-family-mono: var(--kufu-primitive-font-family-mono);
+  --kufu-radius-4: var(--kufu-primitive-border-radius-4);
+  --kufu-radius-8: var(--kufu-primitive-border-radius-8);
   --kufu-color-surface-subtle-hover: color-mix(in oklch, var(--kufu-color-surface-subtle), var(--kufu-color-text) 5%);
   --kufu-color-primary-hairline: color-mix(in srgb, var(--kufu-color-primary) 12%, transparent); /** 主の色の細い内側の枠 */
   --kufu-color-primary-connector: color-mix(in srgb, var(--kufu-color-primary) 35%, var(--kufu-color-border)); /** 相談の流れの、段の間の線 */
