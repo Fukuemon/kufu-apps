@@ -44,7 +44,8 @@
 
 | ADR                                                               | 決定                                                                                                                                                |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [design-tokens-three-layers](design-tokens-three-layers.md)       | トークンを、Kufu の色と DADS の値を持つプリミティブトークン、セマンティックトークン、テーマ変数の 3 つの層にし、shadcn の語彙をやめる               |
+| [design-tokens-json-source](design-tokens-json-source.md)         | トークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする                                |
+| [styling-css-modules](styling-css-modules.md)                     | 画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す                                                                              |
 | [ui-components-native-elements](ui-components-native-elements.md) | packages/ui のコンポーネントを、ネイティブの要素と clsx で書いた Base と Case にし、shadcn と Base UI を外す                                        |
 | [corporate-site-island-policy](corporate-site-island-policy.md)   | corporate-site は @kufu/ui のコンポーネントを静的に描画して使い、client:\\\* の island は操作が要るものに限る                                       |
 | [storybook-catalog](storybook-catalog.md)                         | packages/ui の Storybook をカタログの本体にし、corporate-site の Storybook を画面のカタログとして並べて公開する                                     |
