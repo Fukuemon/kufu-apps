@@ -4,10 +4,10 @@
 
 - UI を変える作業を守るテストは、要素があることと文言を見る Playwright の smoke テストしかなかった。
   opacity やカスケードによる見た目の崩れを検出できない。
-- [sections の構成の ADR](corporate-site-sections-architecture.md) の styles の組み替えでは、出力の CSS のバイトの比較と目視で代えた。
+- section の構成を変えたときの styles の組み替えでは、出力の CSS のバイトの比較と目視で代えた。
   しかし、`apps/corporate-site/src/styles/components.css` を utility と cva へ colocation で移す残りの作業では、出力の CSS の形が必ず変わり、バイトの比較が使えない。
   見た目の回帰を検出する手段が、移す作業の前提になる。
-  - ADR: [corporate-site の component を section 単位のフラットな構成にする](corporate-site-sections-architecture.md)
+  - ADR: [corporate-site を fvsa の層で構成し、ページの section を機能の単位にする](corporate-site-fvsa-layers.md)
 - デザインの基準の ADR がデザインの基準を「実装と Storybook」と定めているので、Storybook の story が見た目の回帰を確認する対象として最も自然である。
   - ADR: [デザインの基準を実装（コードと Storybook）にし、Pencil を廃止する](design-source-of-truth-implementation.md)
 - 決定のときの数は次のとおり。

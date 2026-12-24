@@ -42,7 +42,7 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 - 画像、フォント、スクリプトは、性能予算を意識して管理する。
 - コンポーネントは `components/sections/<section>/` の 1 階層に並べ、各 section の公開面は `index.ts` の再輸出だけにする。
   - 層と依存の向き、共有へ移す条件は [context/codebase.md](../../context/codebase.md#app-の中の層) にある。
-  - ADR: [corporate-site の sections 構成](../../docs/adr/corporate-site-sections-architecture.md)
+  - ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 - `src/styles/` のファイルの分け方は [context/codebase.md](../../context/codebase.md#スタイルのファイル) にある。
 - 画像は `src/assets/` に置き、Astro Image か import で扱う。
   - build の asset graph に載せ、width、height、lazy loading、形式の最適化を適用する。
@@ -157,7 +157,7 @@ flowchart TD
 
 section と、その公開面、使うページの対応は次のとおり。  
 section の名前はドメインで付けるので、ページとの対応はディレクトリから読めず、この表で表す。  
-ADR: [corporate-site の sections 構成](../../docs/adr/corporate-site-sections-architecture.md)
+ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 
 | section             | 公開面（`index.ts` が再輸出する） | 内部の presentation                                                                     | 使うページ  |
 | ------------------- | --------------------------------- | --------------------------------------------------------------------------------------- | ----------- |
