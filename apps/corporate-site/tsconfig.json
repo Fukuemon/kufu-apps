@@ -27,5 +27,5 @@
     "allowJs": true
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "scripts/__fixtures__"]
+  "exclude": ["dist", "storybook-static", "scripts/__fixtures__"]
 }
