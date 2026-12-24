@@ -22,12 +22,11 @@
 
 ## リポジトリとツールチェーン
 
-| ADR                                                                       | 決定                                                                                                      |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [documents-under-docs](documents-under-docs.md)                           | PRD、Design Doc、ADR、spec を `docs/` の下に集める                                                        |
-| [vite-plus-toolchain](vite-plus-toolchain.md)                             | 整形、lint、unit test を Vite+ で実行し、Turborepo を外す                                                 |
-| [workspace-package-contract](workspace-package-contract.md)               | workspace の package はソースを export し、ビルドの成果物、project references、packages/config を持たない |
-| [hook-path-resolution-via-ghq-root](hook-path-resolution-via-ghq-root.md) | AI エージェントの hook の PATH の解決を `$(ghq root)/<repo-path>` ベースに統一する                        |
+| ADR                                                         | 決定                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [documents-under-docs](documents-under-docs.md)             | PRD、Design Doc、ADR、spec を `docs/` の下に集める                                                        |
+| [vite-plus-toolchain](vite-plus-toolchain.md)               | 整形、lint、unit test を Vite+ で実行し、Turborepo を外す                                                 |
+| [workspace-package-contract](workspace-package-contract.md) | workspace の package はソースを export し、ビルドの成果物、project references、packages/config を持たない |
 
 ## 開発の流れと文書
 
