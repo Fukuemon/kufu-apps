@@ -1,0 +1,339 @@
+{
+  "kufu": {
+    "motion": {
+      "$type": "duration",
+      "fast": {
+        "$value": "0.2s",
+        "$description": "DADS は motion のトークンを持たないので、動きの時間と緩急は Kufu の値"
+      },
+      "medium": {
+        "$value": "0.35s"
+      },
+      "slow": {
+        "$value": "0.7s"
+      },
+      "drift": {
+        "$value": "0.9s",
+        "$description": "大きい要素の緩やかな transform"
+      },
+      "glide": {
+        "$value": "1.2s",
+        "$description": "carousel 等の移動"
+      },
+      "stagger": {
+        "$value": "0.12s",
+        "$description": "段差 delay"
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": "ease"
+    },
+    "ease-out": {
+      "$type": "cubicBezier",
+      "$value": "ease-out"
+    },
+    "ease-in-out": {
+      "$type": "cubicBezier",
+      "$value": "ease-in-out"
+    },
+    "color": {
+      "$type": "color",
+      "surface-canvas": {
+        "$value": "{kufu.primitive.color.gray-50}"
+      },
+      "surface": {
+        "$value": "{kufu.primitive.color.white}"
+      },
+      "surface-subtle": {
+        "$value": "{kufu.primitive.color.gray-100}"
+      },
+      "surface-subtle-hover": {
+        "$value": "color-mix(in oklch, {kufu.color.surface-subtle}, {kufu.color.text} 5%)"
+      },
+      "surface-media": {
+        "$value": "{kufu.primitive.color.gray-800}",
+        "$description": "写真と図を置く枠の、画像が読み込まれる前の面"
+      },
+      "overlay-panel": {
+        "$value": "color-mix(in srgb, {kufu.primitive.color.white} 90%, transparent)"
+      },
+      "overlay-photo": {
+        "$value": "color-mix(in srgb, {kufu.primitive.color.teal-900} 12%, transparent)"
+      },
+      "text": {
+        "$value": "{kufu.primitive.color.gray-900}"
+      },
+      "text-secondary": {
+        "$value": "{kufu.primitive.color.gray-600}"
+      },
+      "text-disabled": {
+        "$value": "{kufu.primitive.color.gray-500}",
+        "$description": "押せない操作の文字。読ませる文字ではなく、WCAG のコントラストの基準の対象外"
+      },
+      "text-inverse": {
+        "$value": "{kufu.primitive.color.white}"
+      },
+      "text-inverse-secondary": {
+        "$value": "{kufu.primitive.color.gray-200}",
+        "$description": "暗い面の上のリンクと補足の文字"
+      },
+      "text-ghost": {
+        "$value": "color-mix(in srgb, {kufu.primitive.color.gray-900} 5%, transparent)",
+        "$description": "ウォーターマークの数字。読ませる文字ではない"
+      },
+      "border": {
+        "$value": "{kufu.primitive.color.gray-300}",
+        "$description": "飾りの区切りの線"
+      },
+      "border-field": {
+        "$value": "{kufu.primitive.color.gray-600}",
+        "$description": "入力欄と押せるものの枠"
+      },
+      "primary": {
+        "$value": "{kufu.primitive.color.teal-600}"
+      },
+      "primary-soft": {
+        "$value": "{kufu.primitive.color.teal-300}"
+      },
+      "action-strong": {
+        "$value": "{kufu.primitive.color.gray-950}",
+        "$description": "明るい面に置く、暗い色のリンクのボタン"
+      },
+      "action-strong-hover": {
+        "$value": "{kufu.primitive.color.gray-800}"
+      },
+      "focus-outline": {
+        "$value": "{kufu.primitive.color.neutral-black}",
+        "$description": "フォーカスの表示は黒の outline と Yellow-300 の影の 2 重。黒は明るい面で、黄は暗い面で見分けられる"
+      },
+      "focus-halo": {
+        "$value": "{kufu.primitive.color.primitive-yellow-300}"
+      },
+      "danger": {
+        "$value": "{kufu.primitive.color.primitive-red-900}",
+        "$description": "エラーの文字と枠。DADS の Error-1（Red-800）は gray-50 と gray-100 の面で 4.5:1 に届かないので、Error-2（Red-900）に当てる"
+      },
+      "shadow-media": {
+        "$value": "color-mix(in srgb, {kufu.primitive.color.gray-950} 12%, transparent)",
+        "$description": "hero の写真の影"
+      },
+      "shadow-floating": {
+        "$value": "color-mix(in srgb, {kufu.primitive.color.gray-950} 14%, transparent)",
+        "$description": "画面に浮かせるボタンの影"
+      },
+      "primary-hairline": {
+        "$value": "color-mix(in srgb, {kufu.color.primary} 12%, transparent)",
+        "$description": "主の色の細い内側の枠"
+      },
+      "primary-connector": {
+        "$value": "color-mix(in srgb, {kufu.color.primary} 35%, {kufu.color.border})",
+        "$description": "相談の流れの、段の間の線"
+      },
+      "primary-tint": {
+        "$value": "color-mix(in srgb, {kufu.color.primary} 14%, transparent)",
+        "$description": "必須の印の面"
+      },
+      "text-secondary-tint": {
+        "$value": "color-mix(in srgb, {kufu.color.text-secondary} 14%, transparent)",
+        "$description": "任意の印の面"
+      },
+      "scrollbar-thumb": {
+        "$value": "color-mix(in srgb, {kufu.color.border} 80%, transparent)",
+        "$description": "スクロールできる一覧のつまみ"
+      }
+    },
+    "text": {
+      "display-57": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.57}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.140}"
+        }
+      },
+      "display-48": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.48}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.140}"
+        }
+      },
+      "heading-45": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.45}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.140}"
+        }
+      },
+      "heading-36": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.36}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.140}"
+        }
+      },
+      "heading-32": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.32}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.150}"
+        }
+      },
+      "heading-28": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.28}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.150}"
+        }
+      },
+      "heading-26": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.26}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.150}"
+        }
+      },
+      "heading-24": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.24}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.150}"
+        }
+      },
+      "heading-22": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.22}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.150}"
+        }
+      },
+      "heading-20": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.20}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.150}"
+        }
+      },
+      "heading-17": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.17}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.160}"
+        }
+      },
+      "heading-16": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.16}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.160}"
+        }
+      },
+      "body": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.16}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.170}"
+        }
+      },
+      "body-dense": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.16}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.130}"
+        }
+      },
+      "label": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.16}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.100}"
+        }
+      },
+      "caption": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.14}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.170}"
+        }
+      },
+      "eyebrow": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.12}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.140}"
+        }
+      },
+      "watermark-140": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.140}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.100}"
+        }
+      },
+      "watermark-120": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.120}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.100}"
+        }
+      }
+    }
+  }
+}

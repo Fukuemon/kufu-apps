@@ -1,0 +1,249 @@
+{
+  "kufu": {
+    "primitive": {
+      "color": {
+        "$type": "color",
+        "white": {
+          "$value": "#ffffff"
+        },
+        "gray-50": {
+          "$value": "#f7f8fa"
+        },
+        "gray-100": {
+          "$value": "#eceff3"
+        },
+        "gray-200": {
+          "$value": "#d7dee6"
+        },
+        "gray-300": {
+          "$value": "#cbd2da"
+        },
+        "gray-500": {
+          "$value": "#7c8694"
+        },
+        "gray-600": {
+          "$value": "#5b6472"
+        },
+        "gray-800": {
+          "$value": "#26323a"
+        },
+        "gray-900": {
+          "$value": "#1f2933"
+        },
+        "gray-950": {
+          "$value": "#111827"
+        },
+        "teal-300": {
+          "$value": "#7cc6b6"
+        },
+        "teal-600": {
+          "$value": "#006b6b"
+        },
+        "teal-900": {
+          "$value": "#0a3d4a"
+        },
+        "neutral-black": {
+          "$value": "#000000",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "primitive-yellow-300": {
+          "$value": "#ffd43d",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "primitive-red-900": {
+          "$value": "#ce0000",
+          "$description": "DADS の --color-semantic-error-2 が指す Red-900",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        }
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": "\"Noto Sans JP Variable\", system-ui, sans-serif"
+        },
+        "serif": {
+          "$value": "\"Noto Serif JP Variable\", \"Hiragino Mincho ProN\", serif"
+        },
+        "mono": {
+          "$value": "\"Geist Mono Variable\", ui-monospace, monospace"
+        }
+      },
+      "font-size": {
+        "12": {
+          "$value": "0.75rem",
+          "$description": "DADS の段に無い、eyebrow の 12px"
+        },
+        "14": {
+          "$value": "0.875rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "16": {
+          "$value": "1rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "17": {
+          "$value": "1.0625rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "20": {
+          "$value": "1.25rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "22": {
+          "$value": "1.375rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "24": {
+          "$value": "1.5rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "26": {
+          "$value": "1.625rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "28": {
+          "$value": "1.75rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "32": {
+          "$value": "2rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "36": {
+          "$value": "2.25rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "45": {
+          "$value": "2.8125rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "48": {
+          "$value": "3rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "57": {
+          "$value": "3.5625rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
+        "120": {
+          "$value": "7.5rem",
+          "$description": "DADS の段に無い、ウォーターマークの数字"
+        },
+        "140": {
+          "$value": "8.75rem"
+        },
+        "$type": "dimension"
+      },
+      "line-height": {
+        "100": {
+          "$value": 1
+        },
+        "130": {
+          "$value": 1.3
+        },
+        "140": {
+          "$value": 1.4
+        },
+        "150": {
+          "$value": 1.5
+        },
+        "160": {
+          "$value": 1.6
+        },
+        "170": {
+          "$value": 1.7
+        },
+        "$type": "number",
+        "$extensions": {
+          "agent-harness.design-system": {
+            "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+          }
+        }
+      },
+      "border-radius": {
+        "4": {
+          "$value": "0.25rem"
+        },
+        "8": {
+          "$value": "0.5rem"
+        },
+        "$type": "dimension",
+        "$extensions": {
+          "agent-harness.design-system": {
+            "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+          }
+        }
+      },
+      "$extensions": {
+        "agent-harness.design-system": {
+          "source": "Kufu の値と、DADS（デジタル庁デザインシステム）の @digital-go-jp/design-tokens@2.1.0 の dist/tokens.css からコピーした値を持つ。\nDADS の値: color の neutral-black、primitive-yellow-300、primitive-red-900 と、font-size の 14 から 57 と、line-height と、border-radius。ほかは Kufu の値。\nDADS の --<名前> は --kufu-primitive-<名前> にした。新しい値は、同じバージョンから同じ規則の名前で足す。\n出典: https://github.com/digital-go-jp/design-tokens",
+          "license": "MIT License\n\nCopyright (c) 2023 デジタル庁\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+        }
+      }
+    }
+  }
+}
