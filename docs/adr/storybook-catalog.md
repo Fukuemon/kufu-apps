@@ -6,7 +6,7 @@
 
 - Storybook は、`packages/ui`（React の Vite）と `apps/corporate-site`（`@storybook-astro/framework`）に 1 つずつある。2 つを build して、gh-pages のブランチへ push している。
 - corporate-site の section は、Astro のコンポーネントである。Astro の Storybook の framework はコミュニティ製で、`@storybook/addon-vitest` が求める renderer に含まれない。
-  - ADR: [corporate-site を fvsa の層で構成し、ページの section を機能の単位にする](corporate-site-fvsa-layers.md)
+  - ADR: [corporate-site を fvsa の層で構成し、section を機能の単位にして、層の向きと機能の境界を oxlint の規則で止める](corporate-site-fvsa-layers.md)
   - ADR: [VRT を story と route の 2 系統で導入する](visual-regression-testing-policy.md)
 - story の title は、`packages/ui` が `UI/<Component>`、app が `Sections/<Section>/<Component>` か `Common/<Component>` である。story の VRT の baseline のファイル名は、story の id から決まる。
 - 運営者は、buddy の `packages/ui` と同じ形の Storybook で、トークンとコンポーネントを確認したい。
