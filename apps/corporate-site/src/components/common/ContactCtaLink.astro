@@ -5,9 +5,11 @@ export interface Props {
   href: string;
   size?: "sm" | "hero" | "lg";
   "data-testid"?: string;
+  "data-element"?: string;
+  "data-kind"?: "操作";
 }
 
-const { href, size = "lg", "data-testid": testId } = Astro.props;
+const { href, size = "lg", ...markers } = Astro.props;
 
 const linkButtonSize = {
   sm: "cta-sm",
@@ -20,7 +22,7 @@ const linkButtonSize = {
   href={href}
   variant="cta"
   size={linkButtonSize[size]}
-  data-testid={testId}
+  {...markers}
 >
   <slot />
 </LinkButton>
