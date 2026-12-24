@@ -16,6 +16,7 @@ import { join } from "node:path";
 import { parse, type DefaultTreeAdapterTypes } from "parse5";
 
 import { parseElementsFromScreenMarkdown } from "./helpers/capture-screen-snapshots.mts";
+import { readScreens, requireString } from "./screens-config.mts";
 import { APP, REPEAT_PLACEHOLDER, ROOT, SCREENS } from "./targets.mts";
 
 type Element = {
@@ -93,15 +94,20 @@ function buildMap(): unknown {
       stdio: "pipe",
     });
   } catch (error) {
-    const output = error as { stdout?: Buffer; stderr?: Buffer };
-    process.stderr.write(`${String(output.stdout)}${String(output.stderr)}`);
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "stdout" in error &&
+      "stderr" in error
+    ) {
+      process.stderr.write(`${String(error.stdout)}${String(error.stderr)}`);
+    }
     throw new Error("サイトのビルドが失敗した", { cause: error });
   }
 
-  const harness = JSON.parse(
-    readFileSync(join(ROOT, "agent-harness.json"), "utf8"),
-  ) as { screens: { dir: string; layout: string } };
-  const { dir, layout: layoutId } = harness.screens;
+  const config = readScreens(ROOT);
+  const dir = requireString(config, "dir");
+  const layoutId = requireString(config, "layout");
 
   const regions = new Map<string, Region>();
   let layout: Region | undefined;

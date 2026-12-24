@@ -18,11 +18,30 @@ const VRT_STYLE = `
   * { caret-color: transparent !important; }
 `;
 
+function readViewport(vrt: unknown): { width: number; height: number } {
+  if (typeof vrt !== "object" || vrt === null || !("viewport" in vrt)) {
+    return DEFAULT_VIEWPORT;
+  }
+  const { viewport } = vrt;
+  if (viewport === undefined || viewport === null) return DEFAULT_VIEWPORT;
+  if (
+    typeof viewport === "object" &&
+    "width" in viewport &&
+    typeof viewport.width === "number" &&
+    "height" in viewport &&
+    typeof viewport.height === "number"
+  ) {
+    return { width: viewport.width, height: viewport.height };
+  }
+  throw new Error(
+    `parameters.vrt.viewport は { width: number, height: number } にする: ${JSON.stringify(viewport)}`,
+  );
+}
+
 const config: TestRunnerConfig = {
   async preVisit(page, context) {
     const story = await getStoryContext(page, context);
-    const viewport = story.parameters["vrt"]?.viewport ?? DEFAULT_VIEWPORT;
-    await page.setViewportSize(viewport);
+    await page.setViewportSize(readViewport(story.parameters["vrt"]));
 
     // reveal (IntersectionObserver) の動きを、既存実装が持つ
     // prefers-reduced-motion の分岐で止める。動きが残ると撮影の安定判定が終わらない。
