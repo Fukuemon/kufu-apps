@@ -158,19 +158,33 @@ async function render(
  * @returns `license` を持つ `$extensions` ごとの、空行、出典、空行、ライセンスの行。無ければ空
  */
 function licenseNotices(node: unknown): string[] {
-  if (typeof node !== "object" || node === null) return [];
-  const { $extensions, ...children } = node as {
-    $extensions?: Record<
-      string,
-      { source?: string; license?: string } | undefined
-    >;
-    [key: string]: unknown;
-  };
-  const own = $extensions?.["agent-harness.design-system"];
-  const lines = own?.license
-    ? ["", ...(own.source ?? "").split("\n"), "", ...own.license.split("\n")]
-    : [];
-  return [...lines, ...Object.values(children).flatMap(licenseNotices)];
+  if (!isObject(node)) return [];
+  const { $extensions, ...children } = node;
+  const own = isObject($extensions)
+    ? $extensions["agent-harness.design-system"]
+    : undefined;
+  return [
+    ...noticeLines(own),
+    ...Object.values(children).flatMap(licenseNotices),
+  ];
+}
+
+/**
+ * `agent-harness.design-system` の `$extensions` から、生成物の先頭に出す行を作る。
+ *
+ * @param extension - `$extensions` の中の値
+ * @returns 空行、出典、空行、ライセンスの行。`license` の文字列が無ければ空
+ */
+function noticeLines(extension: unknown): string[] {
+  if (!isObject(extension)) return [];
+  const { source, license } = extension;
+  if (typeof license !== "string" || !license) return [];
+  const sourceText = typeof source === "string" ? source : "";
+  return ["", ...sourceText.split("\n"), "", ...license.split("\n")];
+}
+
+function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
+  return typeof value === "object" && value !== null;
 }
 
 /**
