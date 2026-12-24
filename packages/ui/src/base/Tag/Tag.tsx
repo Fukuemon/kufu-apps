@@ -10,7 +10,7 @@ type TagTone = "default" | "required" | "optional";
 const sizeClassName: Record<TagSize, string> = {
   default:
     "h-[30px] rounded-[4px] border border-transparent px-3 py-1.5 text-caption font-medium leading-[18px]",
-  sm: "h-auto rounded-[4px] border-0 px-1.5 py-[0.0625rem] text-caption font-semibold leading-[1.4]",
+  sm: "h-auto rounded-[4px] border-0 px-1.5 py-0.5 text-caption font-semibold leading-[1.4]",
 };
 
 const toneClassName: Record<TagTone, string> = {
