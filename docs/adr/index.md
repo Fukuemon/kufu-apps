@@ -44,7 +44,7 @@
 
 | ADR                                                               | 決定                                                                                                                                                |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [design-tokens-json-source](design-tokens-json-source.md)         | トークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする                                |
+| [design-tokens-json-source](design-tokens-json-source.md)         | デザイントークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする                        |
 | [styling-css-modules](styling-css-modules.md)                     | 画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す                                                                              |
 | [ui-components-native-elements](ui-components-native-elements.md) | packages/ui のコンポーネントを、ネイティブの要素と clsx で書いた Base と Case にし、shadcn と Base UI を外す                                        |
 | [corporate-site-island-policy](corporate-site-island-policy.md)   | corporate-site は @kufu/ui のコンポーネントを静的に描画して使い、client:\\\* の island は操作が要るものに限る                                       |

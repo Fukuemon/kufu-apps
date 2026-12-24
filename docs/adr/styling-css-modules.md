@@ -4,7 +4,8 @@
 
 - `packages/ui` の React と corporate-site の Astro のコンポーネントの見た目を、コンポーネントの隣の `.module.css` に書く。Astro の `<style>` は使わない。
 - class の組み立ては、React では `clsx`、Astro では `class:list` を続ける。
-- 1 つの要素には、1 つの `.module.css` の class だけを付ける。
+- 1 つの要素に付ける class は、1 つの `.module.css` から取る。同じファイルの class は、いくつ付けてもよい。
+  - ほかに付けてよいのは、暗い面の `.surface-inverse` のような、`packages/ui` の共有の CSS の class だけにする。
 - `.module.css` のセレクタは、そのコンポーネントが描く要素だけを指す。
   - `:global()`、id、`data-testid` をセレクタに書かない。
   - 親が子の見た目を変えるときは、子の props に変種を足す。
