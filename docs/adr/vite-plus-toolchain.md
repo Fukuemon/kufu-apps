@@ -35,14 +35,13 @@
 
 - ルートのコマンドは、`pnpm check`、`pnpm typecheck`、`pnpm test`、`pnpm build` にする。
   - `pnpm check` は、ルートの `vp check` でリポジトリの全体を整形と lint で確認し、続けて `pnpm -r check` を実行する。
-  - `pnpm typecheck` は、ルートの `tsc` と `pnpm -r typecheck` を実行する。`pnpm test` と `pnpm build` は、`pnpm -r` で workspace の同じ名前の script を実行する。
+  - `pnpm typecheck`、`pnpm test`、`pnpm build` は、`pnpm -r` で workspace の同じ名前の script を実行する。
   - 整形と lint の自動の修正は、`pnpm check:fix`（`vp check --fix`）で実行する。
 - workspace は、自分に要る script だけを持つ。`check` は、その workspace だけのチェックがある workspace が持つ。
   - buddy は workspace ごとに `vp check` を実行する。このリポジトリは、ルートのスクリプトと `e2e/` も確認するために、ルートで 1 回実行する。
 - タスクのキャッシュは持たない。workspace が 3 つで、キャッシュで縮む時間が小さいためである。
   - build の時間が問題になったら、fukuemon.dev の ADR-0017 と同じく、build だけを `vp run` のキャッシュに載せる。
   - Turbo の remote cache を入れるかの判断は、対象がなくなる。
-    - ADR: [CI とローカルのフックの役割を分ける](ci-local-hook-responsibility.md)
 
 ### 3. Astro の開発サーバーと build は、Astro の CLI で実行する
 
