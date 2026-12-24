@@ -46,7 +46,7 @@ pnpm check
 pnpm typecheck
 ```
 
-層、testid の名前、書き方の規則の更新の手順は、[context/testing/e2e.md](context/testing/e2e.md) にある。
+testid の形と付け方は、[画面仕様書の規約](docs/screens/rules.md#要素-id-の付け方)にある。層と、書き方の規則の更新の手順は、[context/testing/e2e.md](context/testing/e2e.md) にある。
 
 ## デザインシステムを直すとき
 

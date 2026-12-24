@@ -8,8 +8,8 @@ export const productsCategoryLinks = (page: Page): Locator =>
   page.getByTestId("product-list-index").locator("a");
 
 /**
- * カテゴリ記事 18 件。testid の前方一致だけでは同じ接頭辞を持つ
- * `products-category-list` を拾い、role では非表示要素が除かれて件数が変わる。
+ * カテゴリ記事 18 件。testid がカテゴリごとに違うので前方一致で拾う。
+ * role では非表示要素が除かれて件数が変わる。
  */
 export const productsCategoryArticles = (page: Page): Locator =>
   page.locator('article[data-testid^="product-list-category-"]');
@@ -31,6 +31,6 @@ export const productsText = (page: Page, value: string): Locator =>
 export const productsIndexToggle = (page: Page): Locator =>
   page.getByText("カテゴリを探す", { exact: true });
 
-/** 最初の画面の「カテゴリ一覧を見る」。testid を持たないので role と文言で拾う。 */
+/** 最初の画面の「カテゴリ一覧を見る」。 */
 export const productsHeroCategoryLink = (page: Page): Locator =>
   page.getByRole("link", { name: "カテゴリ一覧を見る" });

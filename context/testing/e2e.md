@@ -1,7 +1,7 @@
 ---
 type: context
 title: E2E のテスト
-description: E2E のテストのツールでの書き方、testid の名前、lint の規則に渡す値と規則の更新の手順、流すコマンドと環境、テストデータ、待つ時間の決め方
+description: E2E のテストのツールでの書き方、testid での拾い方、lint の規則に渡す値と規則の更新の手順、流すコマンドと環境、テストデータ、待つ時間の決め方
 status: draft
 ---
 
@@ -30,14 +30,8 @@ status: draft
 
 ## Test IDs
 
-- testid は、小文字の英語と `-` で書く。先頭は、ページ（`home`、`products`、`contact`）か、共通のコンポーネント（`site`、`company`）の名前である。
-  - 今ある testid には、種類の語を挟むものと、挟まないものがある。今ある testid は改名しない。
-    - 挟むもの: `home-section-hero`、`home-link-contact`、`site-nav-products`
-    - 挟まないもの: `site-header`、`contact-form-slot`、`products-category-list`
-  - 新しく付けるときは、領域に `section`、導線のリンクに `link`、ナビの項目に `nav` を挟む。
-- 同じ要素が並ぶものは、末尾に ID を付ける。例: `products-category-<カテゴリの id>`
-- testid を付けるのは、セクションとページの領域と、ヘッダーとフッターで文言が重なる操作の対象である。
-- ほかの操作の対象（ボタン、リンク、入力欄）は、testid を付けず、role と名前で拾う。拾う関数は `e2e/tests/selectors/` に置く。
+- testid の形と付け方は、[画面仕様書の規約](../../docs/screens/rules.md#要素-id-の付け方)の「要素 ID の付け方」に従う。
+- テストは、セクションとページの領域を testid で拾う。操作の対象（ボタン、リンク、入力欄）は role と名前で拾い、拾う関数を `e2e/tests/selectors/` に置く。ヘッダーとフッターで文言が重なる操作の対象は、testid で拾う。
 - `ContactCtaLink` は、渡した `data-testid` をリンクの要素に付ける。
 
 ## Lint Rule Options
@@ -56,7 +50,7 @@ status: draft
 | 画面 ID の形                      | 渡さない。下の注を参照       |
 | 本物の backend につなぐ spec の形 | 渡さない。backend がない     |
 
-- 画面 ID の形を渡さないのは、規則が画面 ID を探すのが `widgets/` の下だけで、`widgets/` がないためである。画面仕様書の画面 ID（`site-home`、`product-list`、`contact-info`）は、testid の接頭辞（`home`、`products`、`contact`）と違う語で、テストのコードに書かない。`widgets/` を足すときに、渡すかを決める。
+- 画面 ID の形を渡さないのは、規則が画面 ID を探すのが `widgets/` の下だけで、`widgets/` がないためである。`widgets/` を足すときに、渡すかを決める。
 - 表のパスは `e2e/` からの相対パスで書いた。`vite.config.ts` は、`import.meta.dirname` から絶対パスにして渡す。相対パスで渡すと、`vp check` を流すディレクトリによって規則が `tests/` を見なくなり、違反があっても通る。
 - 規則は、ルートの `pnpm check` か、`e2e/` の `pnpm check`（`vp check`）で流す。
   - `e2e/` で `vp lint` を直接流すと、`options.typeAware is only supported in the root config` で設定の読み込みが止まる。`vp check` は止まらない。

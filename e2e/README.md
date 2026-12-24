@@ -14,7 +14,7 @@ e2e/
 ├── tsconfig.json
 ├── tests/
 │   ├── specs/<機能>/<振る舞い>.e2e.ts
-│   └── selectors/        # testid を持たない要素の指し方
+│   └── selectors/        # role、文言、CSS のセレクタでの指し方
 └── corporate-site/       # route の VRT（route-vrt.spec.ts）と baseline
 ```
 
