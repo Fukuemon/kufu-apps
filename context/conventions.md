@@ -72,7 +72,8 @@ title は物理的な配置から機械的に決め、story を作るときに�
 ## Documents
 
 feature の Design Doc は、対象のコードと同じディレクトリの `DesignDoc.md` に置く。コードがまだないときは `docs/design/features/<feature>/DesignDoc.md` に置き、コードができたら隣へ移す。  
-掲載する内容の一次情報は `docs/design/features/<feature>/reference/` に置く。
+掲載する内容の一次情報は `docs/design/features/<feature>/reference/` に置く。  
+置き換えた ADR は削除せず、Status を「ADR-NNNN に置換」にして残す。
 
 ### デザインの制作物
 
