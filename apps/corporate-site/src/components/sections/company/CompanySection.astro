@@ -20,7 +20,7 @@ const mapSrc = `https://maps.google.com/maps?q=${mapQuery}&z=16&hl=ja&output=emb
   id="company"
   data-reveal
   class="border-b border-divider bg-surface-canvas"
-  data-testid="home-section-company"
+  data-element="会社概要" data-testid="site-home-company"
 >
   <div class="mx-auto grid w-full max-w-360 gap-8 px-5 py-14 sm:px-8 md:gap-10 md:py-20 lg:px-14">
     <div class="grid gap-10">
@@ -102,7 +102,7 @@ const mapSrc = `https://maps.google.com/maps?q=${mapQuery}&z=16&hl=ja&output=emb
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen
-            data-testid="company-access-map"
+            data-element="アクセスの地図" data-testid="site-home-access-map"
           ></iframe>
           <p class="text-body leading-7 text-text">{companyProfile.address}</p>
           <p class="font-mono text-caption leading-7 tracking-[0.12em] text-text-secondary">

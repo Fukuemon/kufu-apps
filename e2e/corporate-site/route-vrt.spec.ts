@@ -66,7 +66,7 @@ for (const route of routes) {
             {
               fullPage: true,
               // 通信を落としても iframe の枠は残るため合わせて隠す。
-              mask: [page.getByTestId("company-access-map")],
+              mask: [page.getByTestId("site-home-access-map")],
               // 知覚できる差は 1 ピクセルも許さない。threshold だけ 0.02 にしたのは、
               // products desktop の 1 箇所で ±1/255 のアンチエイリアスの揺れが出たため
               // (経緯は spec の「route VRT の flake 観測」)。

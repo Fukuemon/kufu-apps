@@ -15,9 +15,9 @@ test.describe("トップ", () => {
       await page.goto("/");
 
       await test.step("トップの取扱製品の導線から取扱製品を開く", async () => {
-        await page.getByTestId("home-link-products").click();
+        await page.getByTestId("site-home-categories-products").click();
         await expect(page).toHaveURL("/products");
-        await expect(page.getByTestId("products-section-index")).toBeVisible();
+        await expect(page.getByTestId("product-list-catalog")).toBeVisible();
       });
 
       await test.step("メーカーの名前で検索すると、条件が URL に残る", async () => {
@@ -39,9 +39,9 @@ test.describe("トップ", () => {
       });
 
       await test.step("取扱製品の問い合わせの導線からお問い合わせを開く", async () => {
-        await page.getByTestId("products-link-contact").click();
+        await page.getByTestId("product-list-hero-contact").click();
         await expect(page).toHaveURL("/contact");
-        await expect(page.getByTestId("contact-section-info")).toBeVisible();
+        await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
       });
     });
 
@@ -54,14 +54,14 @@ test.describe("トップ", () => {
         await page.goto("/");
 
         await test.step("トップの取扱製品の導線から取扱製品を開く", async () => {
-          await page.getByTestId("home-link-products").click();
+          await page.getByTestId("site-home-categories-products").click();
           await expect(page).toHaveURL("/products");
           // 一覧が描画されてから、閉じていることを見る
           await expect(
-            page.getByTestId("products-category-drive-reducers"),
+            page.getByTestId("product-list-category-drive-reducers"),
           ).toBeVisible();
           await expect(
-            page.getByTestId("products-maker-list-drive-reducers"),
+            page.getByTestId("product-list-makers-drive-reducers"),
           ).toBeHidden();
         });
 
@@ -75,7 +75,7 @@ test.describe("トップ", () => {
 
         await test.step("当たったカテゴリのメーカーの一覧が開いている", async () => {
           await expect(
-            page.getByTestId("products-maker-list-drive-reducers"),
+            page.getByTestId("product-list-makers-drive-reducers"),
           ).toBeVisible();
         });
       });
@@ -86,10 +86,10 @@ test.describe("トップ", () => {
     }) => {
       await page.goto("/");
 
-      await page.getByTestId("home-link-contact").click();
+      await page.getByTestId("site-home-hero-contact").click();
 
       await expect(page).toHaveURL("/contact");
-      await expect(page.getByTestId("contact-section-info")).toBeVisible();
+      await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
     });
 
     test("トップの末尾の問い合わせの帯のボタンを押した場合、お問い合わせが開くこと", async ({
@@ -97,12 +97,10 @@ test.describe("トップ", () => {
     }) => {
       await page.goto("/");
 
-      await contactBandCtaLink(
-        page.getByTestId("home-section-contact-band"),
-      ).click();
+      await contactBandCtaLink(page.getByTestId("site-home-band")).click();
 
       await expect(page).toHaveURL("/contact");
-      await expect(page.getByTestId("contact-section-info")).toBeVisible();
+      await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
     });
   });
 });

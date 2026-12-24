@@ -6,27 +6,27 @@ import productsImage from "../../../assets/corporate-products-supply.png";
 import { productsHeroContent } from "../../../content/products.js";
 ---
 
-<section class="relative overflow-hidden bg-surface-canvas">
+<section class="relative overflow-hidden bg-surface-canvas" data-element="最初の画面">
   <div class="relative z-1 mx-auto grid w-full max-w-360 gap-10 px-5 py-12 sm:px-8 md:gap-16 md:py-16 lg:px-14">
     <div class="grid gap-10 lg:min-h-[28rem] lg:grid-cols-[38.125rem_1fr] lg:items-center">
       <div data-reveal class="grid gap-5">
-        <nav class="flex gap-2 font-mono text-label tracking-[0.12em] text-text-secondary" aria-label="パンくず">
+        <nav class="flex gap-2 font-mono text-label tracking-[0.12em] text-text-secondary" aria-label="パンくず" data-element="パンくず" data-kind="操作" data-testid="product-list-breadcrumb">
           <a class="focus-ring" href="/">{productsHeroContent.breadcrumb.home}</a>
           <span>/</span>
           <span class="text-primary">{productsHeroContent.breadcrumb.current}</span>
         </nav>
-        <h1 class="max-w-152 font-serif text-heading-36 font-semibold leading-[1.22] md:text-display-48">
+        <h1 data-element="ページのタイトル" class="max-w-152 font-serif text-heading-36 font-semibold leading-[1.22] md:text-display-48">
           {productsHeroContent.title}
         </h1>
         <p class="max-w-148 text-body leading-[1.85] text-text-secondary">
           {productsHeroContent.lead}
         </p>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <ContactCtaLink href={productsHeroContent.primaryCta.href} size="lg" data-testid="products-link-contact">
+          <ContactCtaLink href={productsHeroContent.primaryCta.href} size="lg" data-element="製品について相談するリンク" data-kind="操作" data-testid="product-list-hero-contact">
             {productsHeroContent.primaryCta.label}{" "}
             <span class="font-mono" aria-hidden="true">→</span>
           </ContactCtaLink>
-          <a class="focus-ring text-label font-medium" href={productsHeroContent.secondaryCta.href}>
+          <a class="focus-ring text-label font-medium" href={productsHeroContent.secondaryCta.href} data-element="カテゴリ一覧を見るリンク" data-kind="操作" data-testid="product-list-hero-index">
             {productsHeroContent.secondaryCta.label}
           </a>
         </div>

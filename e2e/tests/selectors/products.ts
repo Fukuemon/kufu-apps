@@ -5,14 +5,14 @@ import type { Locator, Page } from "@playwright/test";
  * DOM 上のアンカー数を数えるため、role ではなく CSS で拾う。
  */
 export const productsCategoryLinks = (page: Page): Locator =>
-  page.getByTestId("products-category-list").locator("a");
+  page.getByTestId("product-list-index").locator("a");
 
 /**
  * カテゴリ記事 18 件。testid の前方一致だけでは同じ接頭辞を持つ
  * `products-category-list` を拾い、role では非表示要素が除かれて件数が変わる。
  */
 export const productsCategoryArticles = (page: Page): Locator =>
-  page.locator('article[data-testid^="products-category-"]');
+  page.locator('article[data-testid^="product-list-category-"]');
 
 export const productsSearchBox = (page: Page): Locator =>
   page.getByRole("searchbox", { name: "カテゴリ・メーカー名で検索" });
