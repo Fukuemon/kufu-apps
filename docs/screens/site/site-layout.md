@@ -21,7 +21,13 @@ viewports: [desktop, mobile]
 
 === "初期表示"
 
-    未撮影
+    === "desktop"
+
+        ![初期表示（desktop）](../_snapshots/site-layout/initial.desktop.marked.png)
+
+    === "mobile"
+
+        ![初期表示（mobile）](../_snapshots/site-layout/initial.mobile.marked.png)
 
 <!-- screens:snapshots:end -->
 
@@ -31,19 +37,21 @@ viewports: [desktop, mobile]
 
 ## 構成要素
 
-| 番号 | 構成要素                       | 種別 | 要素 ID（data-testid） |
-| ---- | ------------------------------ | ---- | ---------------------- |
-| 1    | ヘッダー                       | 表示 | `site-header`          |
-| 1-1  | 「ナビゲーションを開く」ボタン | 操作 | `site-nav-toggle`      |
-| 2    | 全体のナビゲーション           | 表示 | `site-nav-menu`        |
-| 2-1  | トップのページへのリンク       | 操作 | `site-nav-home`        |
-| 2-2  | 事業内容のセクションへのリンク | 操作 | `site-nav-business`    |
-| 2-3  | 取扱製品のページへのリンク     | 操作 | `site-nav-products`    |
-| 2-4  | 会社概要のセクションへのリンク | 操作 | `site-nav-company`     |
-| 2-5  | お問い合わせのページへのリンク | 操作 | `site-nav-contact`     |
-| 3    | フッター                       | 表示 | `site-footer`          |
-| 3-1  | フッターのサイトマップ         | 操作 |                        |
-| 3-2  | フッターの連絡先               | 操作 |                        |
+<!-- screens:elements:start（生成。直すときはコードの構成要素の定義を直し、generate-screen-elements.mts を流す） -->
+| 番号 | 構成要素 | 種別 | 要素 ID（data-testid） |
+| --- | --- | --- | --- |
+| 1 | ヘッダー | 表示 | `site-layout-header` |
+| 1-1 | 「ナビゲーションを開く」ボタン | 操作 | `site-layout-nav-toggle` |
+| 2 | 全体のナビゲーション | 表示 | `site-layout-nav` |
+| 2-1 | トップのページへのリンク | 操作 | `site-layout-nav-home` |
+| 2-2 | 事業内容のセクションへのリンク | 操作 | `site-layout-nav-business` |
+| 2-3 | 取扱製品のページへのリンク | 操作 | `site-layout-nav-products` |
+| 2-4 | 会社概要のセクションへのリンク | 操作 | `site-layout-nav-company` |
+| 2-5 | お問い合わせのページへのリンク | 操作 | `site-layout-nav-contact` |
+| 3 | フッター | 表示 | `site-layout-footer` |
+| 3-1 | フッターのサイトマップ | 操作 | `site-layout-sitemap` |
+| 3-2 | フッターの連絡先 | 操作 | `site-layout-contacts` |
+<!-- screens:elements:end -->
 
 ## 構成要素の詳細
 

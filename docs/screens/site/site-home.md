@@ -63,7 +63,13 @@ Kufu が何をする会社かを伝え、取扱製品とお問い合わせへ進
 
 === "初期表示"
 
-    未撮影
+    === "desktop"
+
+        ![初期表示（desktop）](../_snapshots/site-home/initial.desktop.marked.png)
+
+    === "mobile"
+
+        ![初期表示（mobile）](../_snapshots/site-home/initial.mobile.marked.png)
 
 <!-- screens:snapshots:end -->
 
@@ -75,29 +81,33 @@ Kufu が何をする会社かを伝え、取扱製品とお問い合わせへ進
 
 ## 構成要素
 
-| 番号 | 構成要素                                     | 種別 | 要素 ID（data-testid）      |
-| ---- | -------------------------------------------- | ---- | --------------------------- |
-| 1    | 最初の画面                                   | 表示 | `home-section-hero`         |
-| 1-1  | ページのタイトル                             | 表示 |                             |
-| 1-2  | 最初の画面のお見積り・お問い合わせへのリンク | 操作 | `home-link-contact`         |
-| 1-3  | 取扱製品を見るリンク                         | 操作 |                             |
-| 1-4  | 3 本の柱                                     | 表示 |                             |
-| 2    | 相談の内容                                   | 表示 | `home-section-consultation` |
-| 2-1  | 相談から納品まで                             | 表示 |                             |
-| 3    | 事業の紹介                                   | 表示 | `home-section-business`     |
-| 3-1  | 別作と小規模工事の事例                       | 表示 |                             |
-| 4    | 取扱製品カテゴリ                             | 表示 | `home-section-products`     |
-| 4-1  | カテゴリの写真のカードの並び                 | 表示 | `home-products-carousel`    |
-| 4-2  | カテゴリの写真のカードへのリンク             | 操作 |                             |
-| 4-3  | 「前のカテゴリ」ボタン                       | 操作 |                             |
-| 4-4  | 「次のカテゴリ」ボタン                       | 操作 |                             |
-| 4-5  | カテゴリの索引                               | 操作 | `products-category-list`    |
-| 4-6  | 取扱製品ページへのリンク                     | 操作 | `home-link-products`        |
-| 5    | 会社概要                                     | 表示 | `home-section-company`      |
-| 5-1  | アクセスの地図                               | 表示 | `company-access-map`        |
-| 6    | 問い合わせの帯                               | 表示 | `home-section-contact-band` |
-| 6-1  | 帯のお見積り・お問い合わせへのリンク         | 操作 |                             |
-| 6-2  | 帯の電話のリンク                             | 操作 |                             |
+<!-- screens:elements:start（生成。直すときはコードの構成要素の定義を直し、generate-screen-elements.mts を流す） -->
+共通レイアウト（ヘッダー、全体のナビゲーション、フッター）は [site-layout 共通レイアウト](site-layout.md) に書き、この表から省く。
+
+| 番号 | 構成要素 | 種別 | 要素 ID（data-testid） |
+| --- | --- | --- | --- |
+| 1 | 最初の画面 | 表示 | `site-home-hero` |
+| 1-1 | ページのタイトル | 表示 |  |
+| 1-2 | 最初の画面のお見積り・お問い合わせへのリンク | 操作 | `site-home-hero-contact` |
+| 1-3 | 取扱製品を見るリンク | 操作 | `site-home-hero-products` |
+| 1-4 | 3 本の柱 | 表示 |  |
+| 2 | 相談の内容 | 表示 | `site-home-consultation` |
+| 2-1 | 相談から納品まで | 表示 |  |
+| 3 | 事業の紹介 | 表示 | `site-home-business` |
+| 3-1 | 別作と小規模工事の事例 | 表示 |  |
+| 4 | 取扱製品カテゴリ | 表示 | `site-home-categories` |
+| 4-1 | カテゴリの写真のカードの並び | 表示 | `site-home-featured` |
+| 4-2 | カテゴリの写真のカードへのリンク | 操作 | `site-home-featured-item-{categoryId}` |
+| 4-3 | 「前のカテゴリ」ボタン | 操作 | `site-home-featured-prev` |
+| 4-4 | 「次のカテゴリ」ボタン | 操作 | `site-home-featured-next` |
+| 4-5 | カテゴリの索引 | 操作 | `site-home-index` |
+| 4-6 | 取扱製品ページへのリンク | 操作 | `site-home-categories-products` |
+| 5 | 会社概要 | 表示 | `site-home-company` |
+| 5-1 | アクセスの地図 | 表示 | `site-home-access-map` |
+| 6 | 問い合わせの帯 | 表示 | `site-home-band` |
+| 6-1 | 帯のお見積り・お問い合わせへのリンク | 操作 | `site-home-band-contact` |
+| 6-2 | 帯の電話のリンク | 操作 | `site-home-band-tel` |
+<!-- screens:elements:end -->
 
 ## 構成要素の詳細
 

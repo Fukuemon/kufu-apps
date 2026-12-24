@@ -54,7 +54,13 @@ viewports: [desktop, mobile]
 
 === "初期表示"
 
-    未撮影
+    === "desktop"
+
+        ![初期表示（desktop）](../_snapshots/contact-info/initial.desktop.marked.png)
+
+    === "mobile"
+
+        ![初期表示（mobile）](../_snapshots/contact-info/initial.mobile.marked.png)
 
 <!-- screens:snapshots:end -->
 
@@ -65,15 +71,19 @@ viewports: [desktop, mobile]
 
 ## 構成要素
 
-| 番号 | 構成要素               | 種別 | 要素 ID（data-testid） |
-| ---- | ---------------------- | ---- | ---------------------- |
-| 1    | パンくず               | 操作 |                        |
-| 2    | ページのタイトル       | 表示 |                        |
-| 3    | 連絡先                 | 表示 | `contact-section-info` |
-| 3-1  | 電話のリンク           | 操作 |                        |
-| 3-2  | メールのリンク         | 操作 |                        |
-| 4    | 問い合わせフォームの枠 | 表示 | `contact-form-slot`    |
-| 4-1  | 「送信する」ボタン     | 操作 |                        |
+<!-- screens:elements:start（生成。直すときはコードの構成要素の定義を直し、generate-screen-elements.mts を流す） -->
+共通レイアウト（ヘッダー、全体のナビゲーション、フッター）は [site-layout 共通レイアウト](../site/site-layout.md) に書き、この表から省く。
+
+| 番号 | 構成要素 | 種別 | 要素 ID（data-testid） |
+| --- | --- | --- | --- |
+| 1 | パンくず | 操作 | `contact-info-breadcrumb` |
+| 2 | ページのタイトル | 表示 |  |
+| 3 | 連絡先 | 表示 | `contact-info-contacts` |
+| 3-1 | 電話のリンク | 操作 | `contact-info-tel` |
+| 3-2 | メールのリンク | 操作 | `contact-info-email` |
+| 4 | 問い合わせフォームの枠 | 表示 | `contact-info-form` |
+| 4-1 | 「送信する」ボタン | 操作 | `contact-info-form-submit` |
+<!-- screens:elements:end -->
 
 ## 構成要素の詳細
 

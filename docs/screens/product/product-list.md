@@ -56,11 +56,23 @@ viewports: [desktop, mobile]
 
 === "初期表示"
 
-    未撮影
+    === "desktop"
+
+        ![初期表示（desktop）](../_snapshots/product-list/initial.desktop.marked.png)
+
+    === "mobile"
+
+        ![初期表示（mobile）](../_snapshots/product-list/initial.mobile.marked.png)
 
 === "検索の結果が 0 件"
 
-    未撮影
+    === "desktop"
+
+        ![検索の結果が 0 件（desktop）](../_snapshots/product-list/empty.desktop.marked.png)
+
+    === "mobile"
+
+        ![検索の結果が 0 件（mobile）](../_snapshots/product-list/empty.mobile.marked.png)
 
 <!-- screens:snapshots:end -->
 
@@ -78,26 +90,30 @@ viewports: [desktop, mobile]
 
 ## 構成要素
 
-| 番号 | 構成要素                             | 種別 | 要素 ID（data-testid）             |
-| ---- | ------------------------------------ | ---- | ---------------------------------- |
-| 1    | 最初の画面                           | 表示 |                                    |
-| 1-1  | パンくず                             | 操作 |                                    |
-| 1-2  | ページのタイトル                     | 表示 |                                    |
-| 1-3  | 製品について相談するリンク           | 操作 | `products-link-contact`            |
-| 1-4  | カテゴリ一覧を見るリンク             | 操作 |                                    |
-| 2    | 取扱製品の一覧                       | 表示 | `products-section-index`           |
-| 2-1  | カテゴリの索引                       | 操作 | `products-category-list`           |
-| 2-2  | 検索の入力欄                         | 入力 |                                    |
-| 2-3  | 「すべて開く」ボタン                 | 操作 |                                    |
-| 2-4  | 「すべて閉じる」ボタン               | 操作 |                                    |
-| 2-5  | 索引のカテゴリへのリンク             | 操作 |                                    |
-| 2-6  | カテゴリの見出し                     | 操作 |                                    |
-| 2-7  | メーカーの一覧                       | 表示 | `products-maker-list-{categoryId}` |
-| 2-8  | カテゴリとメーカーが無いことの文     | 表示 |                                    |
-| 3    | 問い合わせの帯                       | 表示 | `products-section-contact-band`    |
-| 3-1  | 帯のお見積り・お問い合わせへのリンク | 操作 |                                    |
-| 3-2  | 帯の電話のリンク                     | 操作 |                                    |
-| 4    | 「カテゴリ先頭へ」ボタン             | 操作 |                                    |
+<!-- screens:elements:start（生成。直すときはコードの構成要素の定義を直し、generate-screen-elements.mts を流す） -->
+共通レイアウト（ヘッダー、全体のナビゲーション、フッター）は [site-layout 共通レイアウト](../site/site-layout.md) に書き、この表から省く。
+
+| 番号 | 構成要素 | 種別 | 要素 ID（data-testid） |
+| --- | --- | --- | --- |
+| 1 | 最初の画面 | 表示 |  |
+| 1-1 | パンくず | 操作 | `product-list-breadcrumb` |
+| 1-2 | ページのタイトル | 表示 |  |
+| 1-3 | 製品について相談するリンク | 操作 | `product-list-hero-contact` |
+| 1-4 | カテゴリ一覧を見るリンク | 操作 | `product-list-hero-index` |
+| 2 | 取扱製品の一覧 | 表示 | `product-list-catalog` |
+| 2-1 | 検索の入力欄 | 入力 | `product-list-search` |
+| 2-2 | 「すべて開く」ボタン | 操作 | `product-list-expand-all` |
+| 2-3 | 「すべて閉じる」ボタン | 操作 | `product-list-collapse-all` |
+| 2-4 | カテゴリの索引 | 操作 | `product-list-index` |
+| 2-5 | 索引のカテゴリへのリンク | 操作 | `product-list-index-item-{categoryId}` |
+| 2-6 | カテゴリとメーカーが無いことの文 | 表示 |  |
+| 2-7 | カテゴリの見出し | 操作 | `product-list-heading-{categoryId}` |
+| 2-8 | メーカーの一覧 | 表示 | `product-list-makers-{categoryId}` |
+| 3 | 「カテゴリ先頭へ」ボタン | 操作 | `product-list-to-top` |
+| 4 | 問い合わせの帯 | 表示 | `product-list-band` |
+| 4-1 | 帯のお見積り・お問い合わせへのリンク | 操作 | `product-list-band-contact` |
+| 4-2 | 帯の電話のリンク | 操作 | `product-list-band-tel` |
+<!-- screens:elements:end -->
 
 ## 構成要素の詳細
 
