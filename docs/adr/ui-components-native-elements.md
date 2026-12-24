@@ -111,5 +111,5 @@
 - class の上書きと、セレクタでの上書きを、`Tag`、`Button`、`LinkButton` の変種に置き換える。
 - shadcn と Base UI を前提にした文書を直す。
   - 対象は、`context/` の 5 つの文書（codebase、conventions、domain、tech-stack、testing）と、corporate-site の Design Doc である。
-  - 以前の island の ADR は、決定が shadcn と Radix の primitive を名指ししている。island の方針を、新しい ADR に書き直して置き換える。
+  - 以前の island の ADR では、決定が shadcn と Radix の primitive を名指ししている。island の方針を、新しい ADR に書き直して置き換える。
 - `Select` は、Base UI の独自の選択肢の一覧から、ネイティブの `select` に替わり、見た目が変わる。ブラウザごとに違う部分も残る。

@@ -91,7 +91,7 @@ kufu-apps のデザインシステムを、デジタル庁デザインシステ�
 - `fonts.css` は、今と同じく document の head から読む。
 - `./tokens.css` と `./styles.css`（shadcn の層を含む全量の entry）の export を消す。
 
-この決定は、shadcn の語彙の 2 層にする以前の決定を置き換える。
+この決定は、shadcn の語彙で 2 層にする以前の決定を置き換える。
 
 ## Considered Options
 

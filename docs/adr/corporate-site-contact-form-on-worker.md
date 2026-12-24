@@ -6,7 +6,7 @@
   - ADR: [Phase 1 は `apps/corporate-site` だけを実装し、`apps/cms` の設計を後続へ送る](phase1-corporate-site-only-and-cms-deferred.md)
 - 配信を Cloudflare Pages から Workers static assets へ移し、`/api/contact` を同じ Worker の Worker script で処理すると、配信と基盤の ADR で決めた。
   - ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](infra-monorepo-workers-terraform-wrangler.md)
-- 以前の決定は、送信の実行基盤を Pages Functions にした。この ADR は、その判断をすべて写し、実行基盤だけを Worker script に替えて置き換える。
+- 以前の決定では、送信の実行基盤を Pages Functions にした。この ADR は、その判断をすべて引き継ぎ、実行基盤だけを Worker script に替えて置き換える。
 - 情報設計で、お問い合わせのページ（`/contact`）に問い合わせフォームを置くと決めた。送信の方式は、情報設計の範囲の外に残した。
 - フォームの送信には、入力の検証、スパムの判定、メールの通知を行うサーバーの処理が要る。静的な配信だけの前提では、その置き場が決まっていなかった。
 - 既存の方針は、ブラウザから第三者の API を直接呼ぶ構成を標準にせず、必要なら Workers を中継点にすると定める。シークレットを client の bundle に含めないとも定める。
