@@ -4,17 +4,17 @@ import {
   contactEmailLink,
   contactFaxText,
   contactTelLink,
-} from "../../selectors/contact";
+} from "../../selectors/contact.ts";
 import {
   contactBandCtaLink,
   contactBandTelLink,
-} from "../../selectors/contact-band";
-import { footerLink } from "../../selectors/home";
+} from "../../selectors/contact-band.ts";
+import { footerLink } from "../../selectors/home.ts";
 import {
   productsCategoryArticles,
   productsCategoryLinks,
   productsText,
-} from "../../selectors/products";
+} from "../../selectors/products.ts";
 
 test.describe("トップ", () => {
   test.describe("表示", () => {

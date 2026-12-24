@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-import { contactEmailLink, contactTelLink } from "../../selectors/contact";
-import { carouselArrowIncludingHidden } from "../../selectors/home";
+import { contactEmailLink, contactTelLink } from "../../selectors/contact.ts";
+import { carouselArrowIncludingHidden } from "../../selectors/home.ts";
 import {
   productsCategoryArticles,
   productsText,
-} from "../../selectors/products";
+} from "../../selectors/products.ts";
 
 test.describe("トップ", () => {
   test.describe("JavaScript を使わない表示", () => {

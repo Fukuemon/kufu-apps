@@ -1,13 +1,8 @@
-# ADR-0031: E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる
-
-## Status
-
-承認
+# E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる
 
 ## Context
 
-- ADR-0030 は、play と E2E の役割、ページ単位の Page Object、locator の使い分け、E2E が受け持つジャーニーを決めた。
-  - ADR-0030: [play テストと E2E の役割を分け、Page Object と locator の規約を定める](0030-ui-test-structure-policy.md)
+- 以前の ADR は、play と E2E の役割、ページ単位の Page Object、locator の使い分け、E2E が受け持つジャーニーを決めた。
 - E2E は、`e2e/corporate-site/smoke.spec.ts` の 5 件と、3 つの route の Page Object のクラスである。3 本のジャーニーは、まだ書いていない。
 - agent-harness のパッケージ e2e を `apm.yml` に入れた。パッケージのスキル write-e2e-test は、テストのコードを次の層に分ける。テスト用のクラスは作らず、ページを引数に取る関数を並べる。
 
@@ -27,8 +22,8 @@
 
 ## Decision
 
-ADR-0030 の 4 つの判断のうち、Page Object の判断を変える。ほかの 3 つは、変えずに引き継ぐ。  
-この決定は、ADR-0030 を置き換える。
+以前の ADR の 4 つの判断のうち、Page Object の判断を変える。ほかの 3 つは、変えずに引き継ぐ。  
+この決定は、ページ単位の Page Object を入れる以前の決定を置き換える。
 
 ### 1. play テストの対象は packages/ui に限る
 
@@ -55,6 +50,7 @@ ADR-0030 の 4 つの判断のうち、Page Object の判断を変える。ほ�
 ### 3. locator は用途で使い分け、testid を持たない指し方を selectors/ に置く
 
 - セクションやページの領域は、`data-testid` で拾う。spec に直接書いてよい。
+  - 領域は role では一意に決まらず、role で取得するとかえって不安定になるためである。
 - 領域の中の操作の対象（ボタン、リンク、入力欄）は、role と名前で拾う。拾う関数は `selectors/` に置く。
 - ヘッダーとフッターで文言が重なる操作の対象は、`data-testid` で拾う。
 - 表示の内容の確認に使う文言と、DOM の件数を数える指し方も、`selectors/` に置く。

@@ -5,7 +5,7 @@ import {
   productsIndexToggle,
   productsSearchBox,
   productsSearchResult,
-} from "../../selectors/products";
+} from "../../selectors/products.ts";
 
 test.describe("取扱製品", () => {
   test.describe("モバイルの幅の索引と一覧の開閉", () => {

@@ -13,8 +13,8 @@ type ButtonVariant = "default" | "cta";
 type ButtonSize = "default" | "cta-sm" | "cta-md" | "cta-lg" | "cta-hero";
 
 type ButtonStyleOptions = {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+  variant?: ButtonVariant | undefined;
+  size?: ButtonSize | undefined;
 };
 
 const variantClassName: Record<ButtonVariant, string> = {
