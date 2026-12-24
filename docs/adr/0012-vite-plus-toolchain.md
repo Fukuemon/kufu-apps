@@ -70,6 +70,7 @@
 ### 6. app の最初の scaffold は、公式の create のコマンドを優先する
 
 ADR-0011 の scaffold の判断を、変えずに引き継ぐ。
+公式の scaffold から始めると、不要な差分と設定の抜けを減らせる。手で構成すると、公式の scaffold が前提にする標準の設定を取りこぼしやすい。
 
 - `apps/corporate-site` の初期の scaffold は、`pnpm create astro@latest apps/corporate-site` を正とする。
 - React の app の初期の scaffold は、`pnpm create vite ... --template react-ts` を正とする。
