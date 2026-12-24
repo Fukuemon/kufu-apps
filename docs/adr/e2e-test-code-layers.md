@@ -1,13 +1,8 @@
-# ADR-0031: E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる
-
-## Status
-
-承認
+# E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる
 
 ## Context
 
-- ADR-0030 は、play と E2E の役割、ページ単位の Page Object、locator の使い分け、E2E が受け持つジャーニーを決めた。
-  - ADR-0030: [play テストと E2E の役割を分け、Page Object と locator の規約を定める](0030-ui-test-structure-policy.md)
+- 以前の ADR は、play と E2E の役割、ページ単位の Page Object、locator の使い分け、E2E が受け持つジャーニーを決めた。
 - E2E は、`e2e/corporate-site/smoke.spec.ts` の 5 件と、3 つの route の Page Object のクラスである。3 本のジャーニーは、まだ書いていない。
 - agent-harness のパッケージ e2e を `apm.yml` に入れた。パッケージのスキル write-e2e-test は、テストのコードを次の層に分ける。テスト用のクラスは作らず、ページを引数に取る関数を並べる。
 
@@ -27,8 +22,8 @@
 
 ## Decision
 
-ADR-0030 の 4 つの判断のうち、Page Object の判断を変える。ほかの 3 つは、変えずに引き継ぐ。  
-この決定は、ADR-0030 を置き換える。
+以前の ADR の 4 つの判断のうち、Page Object の判断を変える。ほかの 3 つは、変えずに引き継ぐ。  
+この決定は、ページ単位の Page Object を入れる以前の決定を置き換える。
 
 ### 1. play テストの対象は packages/ui に限る
 

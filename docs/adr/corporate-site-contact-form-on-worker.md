@@ -1,17 +1,12 @@
-# ADR-0006: corporate-site の問い合わせの送信は Cloudflare Workers の Worker script で中継する
-
-## Status
-
-承認
+# corporate-site の問い合わせの送信は Cloudflare Workers の Worker script で中継する
 
 ## Context
 
 - `apps/corporate-site` は Astro の静的な生成（`output: "static"`）で、動的なサーバーの処理は持たない。
-  - ADR-0001: [Phase 1 は `apps/corporate-site` だけを実装し、`apps/cms` の設計を後続へ送る](0001-phase1-corporate-site-only-and-cms-deferred.md)
-- 配信を Cloudflare Pages から Workers static assets へ移し、`/api/contact` を同じ Worker の Worker script で処理すると、ADR-0008 で決めた。
-  - ADR-0008: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](0008-infra-monorepo-workers-terraform-wrangler.md)
-- ADR-0005 は、送信の実行基盤を Pages Functions にした。この ADR は、ADR-0005 の判断をすべて写し、実行基盤だけを Worker script に替えて、ADR-0005 を置き換える。
-  - ADR-0005: [corporate-site の問い合わせの送信は Cloudflare Pages Functions（Workers）で中継する](0005-corporate-site-contact-form-backend.md)
+  - ADR: [Phase 1 は `apps/corporate-site` だけを実装し、`apps/cms` の設計を後続へ送る](phase1-corporate-site-only-and-cms-deferred.md)
+- 配信を Cloudflare Pages から Workers static assets へ移し、`/api/contact` を同じ Worker の Worker script で処理すると、配信と基盤の ADR で決めた。
+  - ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](infra-monorepo-workers-terraform-wrangler.md)
+- 以前の決定は、送信の実行基盤を Pages Functions にした。この ADR は、その判断をすべて写し、実行基盤だけを Worker script に替えて置き換える。
 - 情報設計で、お問い合わせのページ（`/contact`）に問い合わせフォームを置くと決めた。送信の方式は、情報設計の範囲の外に残した。
 - フォームの送信には、入力の検証、スパムの判定、メールの通知を行うサーバーの処理が要る。静的な配信だけの前提では、その置き場が決まっていなかった。
 - 既存の方針は、ブラウザから第三者の API を直接呼ぶ構成を標準にせず、必要なら Workers を中継点にすると定める。シークレットを client の bundle に含めないとも定める。
@@ -24,7 +19,7 @@
 corporate-site の問い合わせの送信を、**Cloudflare Workers の Worker script で中継**して作る。
 
 1. **送信の流れ**: フォーム（React の island）から、同じオリジンの `/api/contact`（静的なアセットを配る Worker と同じ Worker の Worker script）へ HTTP の POST を送る。ブラウザから第三者の API を直接呼ばない。
-   - ADR-0025: [corporate-site は @kufu/ui のコンポーネントを静的に描画して使い、client:\* の island は操作が要るものに限る](0025-corporate-site-island-policy.md)
+   - ADR: [corporate-site は @kufu/ui のコンポーネントを静的に描画して使い、client:\* の island は操作が要るものに限る](corporate-site-island-policy.md)
 2. **配信の構成**: 静的な生成（`output: "static"`）を保ち、送信の endpoint だけを Worker script で処理する。Node.js の常駐するサーバーと専用の VM は、引き続き持たない。
 3. **検証**: Workers が入力をサーバーの側で検証し直し、client を信頼しない。スパムの対策として、Cloudflare Turnstile の token の `siteverify` での検証と、honeypot の判定を行う。
 4. **通知**: 検証を通った後、Workers が Resend の HTTP API でメールを通知する。

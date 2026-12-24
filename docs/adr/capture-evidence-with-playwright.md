@@ -1,8 +1,4 @@
-# ADR-0036: エビデンスを、Playwright の録画と字幕で撮る
-
-## Status
-
-承認
+# エビデンスを、Playwright の録画と字幕で撮る
 
 ## Context
 
@@ -17,9 +13,9 @@
 - スキルのディレクトリは apm が配置し、Git で追跡しない。
 - agent-harness は private のリポジトリで、このリポジトリは public である。
 - 撮影の仕組みは、Playwright 1.64 以上が要る。
-  - ADR-0034: [Playwright を 1.64.1 に上げる](0034-playwright-upgrade.md)
+  - ADR: [Playwright を 1.64.1 に上げる](playwright-upgrade.md)
 - E2E は、workspace の package にする。
-  - ADR-0033: [E2E をルートの e2e/ に置いたまま、workspace の package にする](0033-e2e-workspace-at-root.md)
+  - ADR: [E2E をルートの e2e/ に置いたまま、workspace の package にする](e2e-workspace-at-root.md)
 
 ## Decision
 

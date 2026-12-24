@@ -1,23 +1,18 @@
-# ADR-0008: infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する
-
-## Status
-
-承認
+# infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する
 
 ## Context
 
-- ADR-0007 は、Cloudflare の infra code を Terraform で管理し、その置き場を別のリポジトリ `kufu-infra` にすると決めた。
-  - ADR-0007: [Terraform の infra code は kufu-apps と別のリポジトリで管理する](0007-terraform-infra-repository-boundary.md)
+- 以前の決定は、Cloudflare の infra code を Terraform で管理し、その置き場を別のリポジトリ `kufu-infra` にすると決めた。
 - `kufu-infra` には、決定から 6 か月たっても `.tf` ファイルが 1 つもない。
   最終コミットは 2026-05-08 にある。
   分離のコスト（別リポジトリの維持、基盤への取り決めの同期）だけを払い、利益を受け取っていない。
 - Cloudflare の設定はすべて Dashboard 上にあり、コードで管理していない。
   `wrangler` の設定ファイルも、リポジトリにない。
-  この状態は、ADR-0007 が Dashboard の運用の欠点として退けたものと同じになる。
-- ADR-0007 の判断が誤っていたのではない。
+  この状態は、以前の決定が Dashboard の運用の欠点として退けたものと同じになる。
+- 以前の決定が誤っていたのではない。
   別リポジトリの運用は、そこへ書き込む頻度と担当があって初めて機能する。
   その前提が満たされなかった。
-- ADR-0007 は、monorepo に同居させる案の弱みに「Terraform の apply の権限や Cloudflare の credential が app の開発の導線に近づく」を挙げた。
+- 以前の決定は、monorepo に同居させる案の弱みに「Terraform の apply の権限や Cloudflare の credential が app の開発の導線に近づく」を挙げた。
   この懸念は集約した後も残るので、管轄の分け方をこの懸念への対処と合わせる必要がある。
 - Cloudflare は、リソースごとにツールを使い分けることを認めている。
   一方で、同じリソースを複数のツールから管理しないことを要件にしている。
@@ -51,10 +46,10 @@
 
 ### 1. infra code を Kufu Monorepo へ集約する
 
-- **Cloudflare の infra code を Kufu Monorepo へ集約する。** ADR-0007 をこの ADR で置き換える。
+- **Cloudflare の infra code を Kufu Monorepo へ集約する。** 別のリポジトリに置く以前の決定を、この ADR で置き換える。
 - 基盤への取り決めは、app のリポジトリから infra のリポジトリへの受け渡しではなく、同じリポジトリの中の規約として残す。
 - `kufu-infra` は、削除せずにアーカイブする。
-  ADR-0007 のコピーと初期の検討の履歴を残して、判断の経緯を追えるようにする。
+  以前の決定の ADR のコピーと初期の検討の履歴を残して、判断の経緯を追えるようにする。
   read-only にして、誤って書き込みが再開されるのを防ぐ。
 - `kufu-infra` の PRD と DesignDoc には、このリポジトリのどの文書にもない内容が 2 点ある。
   実装のときに、この 2 点を [context/operations.md](../../context/operations.md) に書き写す。
@@ -218,7 +213,7 @@ Version URL（version ごとの URL）は使わない。
 - Previews には Wrangler 4.135.0 以上が要る。
 - Preview の URL は、Preview 用の custom domain に出す。
   Cloudflare は、custom domain にワイルドカードの DNS record と証明書を作る。
-  本番のサブドメインとワイルドカードがぶつからないよう、専用のホスト名（`previews.<ドメイン>`）にし、ADR-0009 の割り当ての表に載せる。
+  本番のサブドメインとワイルドカードがぶつからないよう、専用のホスト名（`previews.<ドメイン>`）にし、[サブドメインの ADR](subdomains-and-workers.md) の割り当ての表に載せる。
   - 出典: [Cloudflare: Previews の Custom domains](https://developers.cloudflare.com/workers/previews/custom-domains/)
 - 実装のときに、次の 2 つを確認して決め、context/operations.md に書く。
   - custom domain の Preview を公開のままにするか。Preview の URL は誰でも開け、Cloudflare は custom domain の Preview に `X-Robots-Tag: noindex` を付けない。Cloudflare Access で閉じるか、`noindex` を返すかを決める。
@@ -261,7 +256,7 @@ deploy より強い権限を使う操作は、2 と 4 に限る。
 
 ### 10. monorepo に同居する欠点に、1 つずつ対処する
 
-ADR-0007 が monorepo に同居する欠点として挙げた点は、集約した後も消えない。
+以前の決定が monorepo に同居する欠点として挙げた点は、集約した後も消えない。
 
 - UI の変更と本番の infra の変更が同じ差分に並ぶ。
   - Terraform を `infra/` に限り、差分の場所で見分けられるようにする。日常の deploy は Terraform を通らないので、UI の変更の pull request に infra の差分は入らない。
@@ -332,8 +327,8 @@ custom domain は同時に 2 つの宛先へ張れないので、手順 2 と 3 
 | 選択肢                                                                                                                                    | 強み                                                                                                                                                         | 弱み                                                                                                                                                                                                 |
 | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **採用:** monorepo の `infra/` に集約し、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する | 1 つの pull request で app と infra の変更を揃えられる。管轄の原則が例外なく当てはまる。apply の権限を通常の CI から外せる。Terraform state に機密が入らない | 管理するツールが 2 つになる。権限の分離をリポジトリの境界ではなく、ディレクトリと workflow の組み合わせで行う。稼働中のサイトの切り替えで、サイトが落ちる時間が出る                                  |
-| 別リポジトリのまま Terraform を書き始める（ADR-0007 を保つ）                                                                              | 決定を変えずに済む。apply の権限と credential を app の開発の導線から切り離す狙いを、設計どおりに実現できる                                                  | 着手されなかった原因に対処していない。同じ構造なら同じ結果になる見込みが高い。同期のコストを払い続ける                                                                                               |
-| Terraform を使わず Dashboard で運用する                                                                                                   | 追加の学習と state の運用が要らない。今からの変更が最も小さい                                                                                                | ADR-0007 が挙げた欠点（変更の履歴、review、再現性、環境の差分の管理が弱く、secret と binding の運用が属人化する）がそのまま当たる                                                                    |
+| 別リポジトリのまま Terraform を書き始める（以前の決定を保つ）                                                                             | 決定を変えずに済む。apply の権限と credential を app の開発の導線から切り離す狙いを、設計どおりに実現できる                                                  | 着手されなかった原因に対処していない。同じ構造なら同じ結果になる見込みが高い。同期のコストを払い続ける                                                                                               |
+| Terraform を使わず Dashboard で運用する                                                                                                   | 追加の学習と state の運用が要らない。今からの変更が最も小さい                                                                                                | 以前の決定が挙げた欠点（変更の履歴、review、再現性、環境の差分の管理が弱く、secret と binding の運用が属人化する）がそのまま当たる                                                                   |
 | すべてを Terraform で管理する（`cloudflare_workers_script` を使う）                                                                       | 管理するツールが 1 つに揃う。すべての変更が `terraform plan` の差分に出る                                                                                    | deploy のたびに apply するので、apply の権限が日常の CI に降りる。Worker の binding と secret を Terraform が持ち、state が機密になる                                                                |
 | Cloudflare Pages を続ける                                                                                                                 | 稼働中のサイトを触らず、サイトが落ちない                                                                                                                     | Pages project を丸ごと Wrangler へ渡すか、Terraform に持たせて `ignore_changes` で管理の外の範囲を作るしかない。運用者が手で作る初回の手順が残る。Cloudflare が新規を Workers へ勧める向きと逆に進む |
 | 3 層の module の構成を採る                                                                                                                | Terraform の一般的なベストプラクティスに沿う。app や provider が増えても構成を変えずに広げられる                                                             | Cloudflare が module を避けるよう定める。括り出す重複がなく、薄いラッパーにしかならない                                                                                                              |
@@ -353,7 +348,7 @@ Early Hints は、Workers でも `Link` header で出せる。
 - 1 つの pull request で app の変更と infra の変更を揃えられる。
 - 基盤への取り決めと実体が同じリポジトリに置かれ、同期を忘れて食い違うことがなくなる。
 - コードで管理していなかった Cloudflare のリソースが、初めてコードの管理に入る。
-- Cloudflare の credential が 2 系統に分かれ、ADR-0007 が挙げた credential の懸念に直接に対処できる。
+- Cloudflare の credential が 2 系統に分かれ、以前の決定が挙げた credential の懸念に直接に対処できる。
 - Terraform state に機密が入らないので、state backend を守る要件が下がる。
 - bootstrap が Terraform から始まり、運用者が手で作る手順がない。
 - 将来 `/api/*` を足すときは、同じ Worker にハンドラを足すだけで済む。
@@ -369,7 +364,7 @@ Early Hints は、Workers でも `Link` header で出せる。
 - 稼働中のサイトの切り替えで、custom domain を付け替える間だけサイトが落ちる。落ちる時間の長さは見積もっていない。
 - Pages の GitHub 連携を外す作業が、切り替えと同時になる。
 - 初回の deploy の後に `terraform plan` が空になることを、まだ確認していない。実装の最初に確認する。
-- 実装した後に、ADR-0007 と Pages を前提に書いた文書を直す。
+- 実装した後に、以前の決定と Pages を前提に書いた文書を直す。
   - [context/operations.md](../../context/operations.md): 基盤への取り決めの位置づけ、管轄の表、bootstrap の順序、state と secret の扱い
   - [context/codebase.md](../../context/codebase.md): `infra/` のディレクトリの境界
   - [context/tech-stack.md](../../context/tech-stack.md): root の script の `infra:plan` と `infra:apply`
