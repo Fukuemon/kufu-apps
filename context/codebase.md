@@ -26,7 +26,7 @@ app や feature の中で閉じる UI と utility は、その中に置く。
 移す条件は [Placement Rules](#placement-rules) にある。
 
 デザインシステムの資産は、資産の種類ごとに置き場と移す条件を決める。  
-ADR: [トークンの 3 つの層](../docs/adr/design-tokens-three-layers.md)
+ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)
 
 | 資産の種類                     | 置き場                              | 移す条件                                   |
 | ------------------------------ | ----------------------------------- | ------------------------------------------ |
@@ -157,7 +157,7 @@ ADR: [corporate-site の island の方針](../docs/adr/corporate-site-island-pol
   - セマンティックトークンは `semantic.css` に置く。色の接頭辞は `--kufu-color-` である。
   - 文字のスタイルの大きさと行高も、`semantic.css` に `--kufu-text-<名前>-font-size` と `--kufu-text-<名前>-line-height` で置く。プリミティブトークンを参照し、`theme.css` のテーマ変数と、`packages/ui` の外の CSS（`components.css` など）から読む。外の CSS はプリミティブトークンを読めないためである。
   - テーマ変数は `theme.css` に置く。
-- 層の分け方は ADR: [デザイントークンの 3 つの層](../docs/adr/design-tokens-three-layers.md)にある。
+- 層の分け方は ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)にある。
 
 ### 新しいコンポーネント
 
@@ -225,7 +225,7 @@ content 層の方式は、内容の性質で選ぶ。
 - トークンを Tailwind の utility へ写す `@theme` は、`@kufu/ui/theme.css` だけに置く。app の entry がこれを import する。
 - デザインシステムの規則として app をまたいで働かせる要素の base のスタイル（例: 見出しの折り返し）と、動きを減らす設定の止め方は、`@kufu/ui/theme.css` に置く。app に固有の要素の base のスタイルは、app の `base.css` に置く。
 - corporate-site は、app の Tailwind v4 の entry `src/styles/globals.css` を持つ。
-  - ADR: [トークンの 3 つの層](../docs/adr/design-tokens-three-layers.md)
+  - ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)
 - Tailwind の走査は Vite plugin の module graph に任せ、app のソースへの `@source` を app に置かない。
   - `packages/ui` のソースの走査は、`@kufu/ui/theme.css`（実体は `packages/ui/src/tokens/theme.css`）が `@source "../base"` で指す。app の entry に書かない。
 - app の `src/styles/` は役割で分け、`globals.css` は `@import` だけの entry にする。

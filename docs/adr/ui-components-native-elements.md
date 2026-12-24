@@ -82,6 +82,8 @@
 | `./theme.css` | `src/tokens/theme.css` | Tailwind CSS の entry を持つ app  |
 | `./fonts.css` | `src/tokens/fonts.css` | document の head で書体を読む app |
 
+- Tailwind CSS を外すときに、`./theme.css` を、トークンと共有の CSS をまとめた `./global.css` に替える。エントリの数は 3 つのままにする。
+  - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](styling-css-modules.md)
 - ワイルドカードのエントリ（`./components/*`、`./hooks/*`、`./lib/*`）と、`./components`、`./hooks`、`./lib`、`./lib/utils` を消す。
 - `package.json` の `imports`（`#components/*` など）を消し、相対パスで import する。
 
