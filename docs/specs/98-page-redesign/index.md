@@ -183,7 +183,7 @@ issue 98 の受け入れ条件のとおりである。この spec の時点で�
 - 整えた案は、ページの構成の決定（3 つの route）と、section を 1 階層に並べる決定を保つ。置き換える ADR はない。
   - ADR: [corporate-site の IA を 3 route にする](../../adr/corporate-site-three-route-ia.md)
   - ADR: [corporate-site の sections 構成](../../adr/corporate-site-sections-architecture.md)
-- 変わる決定は、決定 1 の「以前の Kufu の見た目の ADR」と、決定 3 の 4 の「Design Doc のページの構成」である。
+- 変わる決定は、決定 1 の以前の Kufu の見た目の ADR と、決定 3 の 4 の Design Doc のページの構成である。
 - `styles/components.css` は、この要求では消さない。`context/codebase.md` は、utility へ移して減らすと決めている。整えた案で要らなくなるクラス（方眼、目盛、霧の背景、SCROLL）だけを消す。
 - testid は改名しない。`context/testing/e2e.md` の、今ある testid は改名しない決定に従う。
 - 尋ねたのは、問い合わせの帯を `components/common/` に置き、`ProductsDetailSection` の中の帯をページに出す直しである。取扱製品のページが、1 つの section から 2 つの要素を並べる形に変わる。推奨は、行う。トップの末尾に帯を置くために要る。

@@ -12,7 +12,7 @@
 - 検証環境はない。配信は Cloudflare Pages で、基盤の要求が配信の形を変える。
 - story の VRT の baseline を Git で管理したとき、PNG の履歴でリポジトリが大きくなった。
   - ADR: [VRT を story と route の 2 系統で導入する](visual-regression-testing-policy.md)
-- 構成とツールチェーンの要求の「文書の置き場の ADR」は、文書を `docs/` の下に集める。
+- 構成とツールチェーンの要求の文書の置き場の ADR は、文書を `docs/` の下に集める。
   - ADR: [PRD、Design Doc、ADR、spec を `docs/` の下に集める](documents-under-docs.md)
 - buddy は、検証の設計とシナリオを `docs/verification/<要求の番号>-<主題>/` に置く。
   - 出典: [buddy の docs/verification](https://github.com/Fukuemon/buddy/tree/c53390a6e64f4ef39d468dedd529425ae4aca0e5/docs/verification)
