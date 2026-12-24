@@ -71,17 +71,17 @@ status: draft
 2. 配布元のテストを `e2e/lint/` に写し、import の 3 行を替える。RuleTester は、ルートの依存の `vite-plus/lint/plugins-dev` から読む。
 
    ```sh
-   cp .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.test.mjs e2e/lint/
-   perl -0pi -e "s/^import tsParser.*\n//m; s/from 'eslint'/from 'vite-plus\/lint\/plugins-dev'/; s/languageOptions: \{ parser: tsParser, ecmaVersion: 2022, sourceType: 'module' \}/eslintCompat: true, cwd: process.cwd(), languageOptions: { sourceType: 'module' }/" e2e/lint/e2e-authoring-rule.test.mjs
+   cp .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.test.mts e2e/lint/
+   perl -0pi -e "s/^import tsParser.*\n//m; s/from 'eslint'/from 'vite-plus\/lint\/plugins-dev'/; s/languageOptions: \{ parser: tsParser, ecmaVersion: 2022, sourceType: 'module' \}/eslintCompat: true, cwd: process.cwd(), languageOptions: { sourceType: 'module' }/" e2e/lint/e2e-authoring-rule.test.mts
    ```
 
 3. `e2e/` でテストを流し、`fail 0` を確認する。
 
    ```sh
-   (cd e2e && node --test lint/e2e-authoring-rule.test.mjs)
+   (cd e2e && node --test lint/e2e-authoring-rule.test.mts)
    ```
 
-4. 写したテストを `rm e2e/lint/e2e-authoring-rule.test.mjs` で消す。テストはコミットしない。
+4. 写したテストを `rm e2e/lint/e2e-authoring-rule.test.mts` で消す。テストはコミットしない。
 5. `e2e/tests/specs/` の下に、`page.locator(".row")` と `page.waitForTimeout(1000)` を書いた spec を一時的に置く。ルートの `pnpm check` と、`e2e/` の `pnpm check` の両方が、終了コード 1 で失敗することを確認してから消す。
 
 ## Running Tests
