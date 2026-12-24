@@ -7,7 +7,7 @@ const targetContracts = {
   },
 } as const;
 
-const target = process.env.E2E_TARGET ?? "corporate-site";
+const target = process.env["E2E_TARGET"] ?? "corporate-site";
 const targetContract = targetContracts[target as keyof typeof targetContracts];
 
 if (!targetContract) {
@@ -16,14 +16,14 @@ if (!targetContract) {
   );
 }
 
-const port = Number(process.env.E2E_PORT ?? String(targetContract.port));
-const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`;
+const port = Number(process.env["E2E_PORT"] ?? String(targetContract.port));
+const baseURL = process.env["E2E_BASE_URL"] ?? `http://127.0.0.1:${port}`;
 const webServerCommand = `pnpm --filter ${targetContract.workspace} run e2e:serve`;
 
 export default defineConfig({
   timeout: 30_000,
   fullyParallel: true,
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env["CI"] ? 2 : 0,
   // CI のログにテストごとの所要時間を出す。待つ時間を決めるときに集める（context/testing/e2e.md）
   reporter: "list",
   use: {
@@ -49,12 +49,10 @@ export default defineConfig({
         "{snapshotDir}/{testFileDir}/{testFileName}-snapshots/{arg}{-snapshotSuffix}{ext}",
     },
   ],
-  webServer: webServerCommand
-    ? {
-        command: webServerCommand,
-        url: baseURL,
-        reuseExistingServer: !process.env.CI,
-        timeout: 120_000,
-      }
-    : undefined,
+  webServer: {
+    command: webServerCommand,
+    url: baseURL,
+    reuseExistingServer: !process.env["CI"],
+    timeout: 120_000,
+  },
 });

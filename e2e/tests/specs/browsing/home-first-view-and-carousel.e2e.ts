@@ -5,7 +5,7 @@ import {
   carouselNextButton,
   carouselPrevButton,
   carouselTrack,
-} from "../../selectors/home";
+} from "../../selectors/home.ts";
 
 /**
  * トップを開き、カルーセルを画面に入れて返す。

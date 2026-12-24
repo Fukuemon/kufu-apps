@@ -3,4 +3,4 @@
 [tools]
 node = "24"
 uv = "0.12"
-"pipx:apm-cli" = "0.35.0"
+"pipx:apm-cli" = "0.37.0"

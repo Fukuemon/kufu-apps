@@ -10,8 +10,8 @@ status: draft
 ## Test Tool
 
 - テストのツールは Playwright（`@playwright/test`）である。バージョンは `e2e/package.json` にある。
-- E2E のテストのディレクトリは、`context/project.yml` の `e2e.dir`（`e2e`）にある。テストのコードは `e2e/tests/` の層に置く。
-  - ADR-0028: [E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる](../../docs/adr/0028-e2e-test-code-layers.md)
+- E2E のテストのディレクトリは、`agent-harness.json` の `e2e.dir`（`e2e`）にある。テストのコードは `e2e/tests/` の層に置く。
+  - ADR: [E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる](../../docs/adr/e2e-test-code-layers.md)
 - テストのコードの書き方は、スキル write-e2e-test に従う。スキルの語は、Playwright の次の API に当たる。
 
 | スキルの語                               | Playwright の API                                 |
@@ -43,7 +43,7 @@ status: draft
 ## Lint Rule Options
 
 - テストの書き方の規則は、`e2e/lint/e2e-authoring-rule.mjs` にある。スキル setup-e2e-lint の規則を、変えずに写したものである。ESLint は入れず、oxlint の JS プラグインとして流す。
-  - ADR-0029: [テストの書き方の規則を、ESLint を入れずに oxlint の JS プラグインで流す](../../docs/adr/0029-oxlint-js-plugin-for-e2e-authoring-rule.md)
+  - ADR: [テストの書き方の規則を、ESLint を入れずに oxlint の JS プラグインで流す](../../docs/adr/oxlint-js-plugin-for-e2e-authoring-rule.md)
 - 規則は `e2e/lint/plugin.mjs` で JS プラグインにし、ルートの `vite.config.ts` の `lint.jsPlugins` で読む。`lint.overrides` で、`e2e/tests/` の下のファイルにだけ掛ける。
 - `e2e/` のファイルには、ほかのファイルと同じ oxlint の組み込みの規則（`correctness` と型を使う規則）も掛かる。
 - 規則に渡す値は、次のとおり。
@@ -71,17 +71,17 @@ status: draft
 2. 配布元のテストを `e2e/lint/` に写し、import の 3 行を替える。RuleTester は、ルートの依存の `vite-plus/lint/plugins-dev` から読む。
 
    ```sh
-   cp .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.test.mjs e2e/lint/
-   perl -0pi -e "s/^import tsParser.*\n//m; s/from 'eslint'/from 'vite-plus\/lint\/plugins-dev'/; s/languageOptions: \{ parser: tsParser, ecmaVersion: 2022, sourceType: 'module' \}/eslintCompat: true, cwd: process.cwd(), languageOptions: { sourceType: 'module' }/" e2e/lint/e2e-authoring-rule.test.mjs
+   cp .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.test.mts e2e/lint/
+   perl -0pi -e "s/^import tsParser.*\n//m; s/from 'eslint'/from 'vite-plus\/lint\/plugins-dev'/; s/languageOptions: \{ parser: tsParser, ecmaVersion: 2022, sourceType: 'module' \}/eslintCompat: true, cwd: process.cwd(), languageOptions: { sourceType: 'module' }/" e2e/lint/e2e-authoring-rule.test.mts
    ```
 
 3. `e2e/` でテストを流し、`fail 0` を確認する。
 
    ```sh
-   (cd e2e && node --test lint/e2e-authoring-rule.test.mjs)
+   (cd e2e && node --test lint/e2e-authoring-rule.test.mts)
    ```
 
-4. 写したテストを `rm e2e/lint/e2e-authoring-rule.test.mjs` で消す。テストはコミットしない。
+4. 写したテストを `rm e2e/lint/e2e-authoring-rule.test.mts` で消す。テストはコミットしない。
 5. `e2e/tests/specs/` の下に、`page.locator(".row")` と `page.waitForTimeout(1000)` を書いた spec を一時的に置く。ルートの `pnpm check` と、`e2e/` の `pnpm check` の両方が、終了コード 1 で失敗することを確認してから消す。
 
 ## Running Tests

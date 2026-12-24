@@ -9,20 +9,19 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT_YML="$ROOT/context/project.yml"
+CONFIG="$ROOT/agent-harness.json"
 
 # docs.spec (例: `docs/specs`) を取り出す
 resolve_specs_dir() {
   local value=""
-  if [ -f "$PROJECT_YML" ]; then
-    value="$(sed -n '/^docs:/,/^[^[:space:]#]/s/^[[:space:]]*spec:[[:space:]]*\([^#]*\).*/\1/p' "$PROJECT_YML" | head -1)"
-    value="${value%%<*}"                                  # <issue-id> 以降を落とす
-    value="$(printf '%s' "$value" | tr -d '"'"'"' ' | sed 's:/*$::')"
+  if [ -f "$CONFIG" ]; then
+    command -v jq >/dev/null || { echo "jq が必要です (agent-harness.json を読むため)" >&2; return 2; }
+    value="$(jq -r '.docs.spec // empty' "$CONFIG")" || { echo "agent-harness.json を読めません" >&2; return 2; }
   fi
   printf '%s' "${value:-docs/specs}"
 }
 
-SPECS_REL="$(resolve_specs_dir)"
+SPECS_REL="$(resolve_specs_dir)" || exit 2
 SPECS_DIR="$ROOT/$SPECS_REL"
 
 # docs/specs/ 自体が無いのは、closeout がすべて完了した (または spec をまだ 1 つも
