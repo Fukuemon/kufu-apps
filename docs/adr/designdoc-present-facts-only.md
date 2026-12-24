@@ -25,13 +25,14 @@
     - 開発者、GitHub、docs の workflow は載せない。
     - 記法は `C4Context` をやめ、素直な flowchart にする。
   - L2（Container）は、実在する実行単位とデータの流れだけを載せる。
-    - `apps/corporate-site`、`packages/ui`、`packages/config`、`e2e`、外部のサービスを載せる。
+    - `apps/corporate-site`、`packages/ui`、`e2e`、外部のサービスを載せる。
     - 未実装の `apps/cms`（点線）と、文書の群のノードは載せない。
     - cms は Future Work 節で、docs は「詳細の所在」節で扱う。
-- **図に載せるのは、リポジトリに実装のコードがある実行単位と、確定した配信先だけにする。**
+- **図に載せるのは、リポジトリに実装のコードがある実行単位と、今の配信先だけにする。**
   仕様が決まっていても、未実装のものは Future Work 節で扱う。
   - この基準により、問い合わせの backend は L1 と L2 から外し、Future Work 節で扱う。
-  - Cloudflare Pages と CDN は、確定した配信先として図に残す。
+  - 今の配信先の Cloudflare Pages と CDN は、図に残す。
+  - 配信は Workers static assets に移すと決めていて、移したら図を直す。
     - ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](infra-monorepo-workers-terraform-wrangler.md)
   - 実装が進んだら、そのときに図へ足す。
 
