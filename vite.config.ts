@@ -42,6 +42,7 @@ export default defineConfig({
         "error",
         { "ts-expect-error": "allow-with-description" },
       ],
+      "typescript/consistent-type-definitions": ["error", "type"],
       "typescript/consistent-type-imports": "error",
       "typescript/no-explicit-any": "error",
       "typescript/no-misused-promises": "error",

@@ -1,13 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-export interface Props {
+export type Props = {
   categoryGroups: {
     title: string;
     items: { category: CollectionEntry<"productCategories"> }[];
   }[];
   makerCountById: Record<string, number>;
-}
+};
 
 const { categoryGroups, makerCountById } = Astro.props;
 ---

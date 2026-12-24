@@ -2,9 +2,9 @@
 import SectionHeading from "../../common/SectionHeading.astro";
 import { consultationContent } from "../../../content/consultation.js";
 
-export interface Props {
+export type Props = {
   number: string;
-}
+};
 
 const { number } = Astro.props;
 ---

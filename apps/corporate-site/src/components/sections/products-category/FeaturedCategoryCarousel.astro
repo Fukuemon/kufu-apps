@@ -3,10 +3,10 @@ import type { CollectionEntry } from "astro:content";
 
 import FeaturedCategoryCard from "./FeaturedCategoryCard.astro";
 
-export interface Props {
+export type Props = {
   categories: CollectionEntry<"productCategories">[];
   makerCountsByCategoryId: Record<string, number>;
-}
+};
 
 const { categories, makerCountsByCategoryId } = Astro.props;
 ---

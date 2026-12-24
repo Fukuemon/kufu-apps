@@ -1,5 +1,5 @@
 ---
-export interface Props {
+export type Props = {
   category: string;
   count?: string;
   title: string;
@@ -9,7 +9,7 @@ export interface Props {
   "data-kind"?: "操作";
   "data-testid"?: string;
   "data-repeat"?: string;
-}
+};
 
 const { category, count, title, image, href, ...markers } = Astro.props;
 ---
