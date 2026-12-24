@@ -156,13 +156,13 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     items.forEach((item) => {
       const details = item.querySelector<HTMLDetailsElement>("details");
       const makers = Array.from(item.querySelectorAll<HTMLElement>("[data-maker]"));
-      const nameMatch = normalize(item.dataset.categoryName ?? "").includes(query);
+      const nameMatch = normalize(item.dataset['categoryName'] ?? "").includes(query);
 
       let makerMatch = false;
       makers.forEach((maker) => {
         const hit =
           query === "" || nameMatch ||
-          normalize(maker.dataset.maker ?? "").includes(query);
+          normalize(maker.dataset['maker'] ?? "").includes(query);
         maker.hidden = !hit;
         if (hit && query !== "") {
           makerMatch = true;
@@ -187,7 +187,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     });
 
     navLinks.forEach((link) => {
-      const target = link.dataset.navTarget ?? "";
+      const target = link.dataset['navTarget'] ?? "";
       const item = document.getElementById(target);
       link.classList.toggle("is-dimmed", Boolean(item?.hidden));
     });
@@ -270,7 +270,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
           navLinks.forEach((link) =>
             link.classList.toggle(
               "is-active",
-              link.dataset.navTarget === id,
+              link.dataset['navTarget'] === id,
             ),
           );
         });
