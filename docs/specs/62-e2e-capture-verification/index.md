@@ -48,7 +48,7 @@ issue 62 の受け入れ条件を使う。
 - 案 A の別のバージョン: 最新の 1.65.0 にする。手元で確認していない。
 - 案 B: E2E だけ 1.64.1 にし、VRT は 1.59.1 のままにする。
 - 案 C: 上げない。受け入れ条件 2 を満たせない。
-- 比較と試行の結果は、[Playwright のバージョンの ADR](../../adr/playwright-upgrade.md) にある。撮影の試行の結果は、[撮影の手段の ADR](../../adr/capture-evidence-with-playwright.md) にある。
+- 2026-11-11 の手元の確認では、1.64.1 で `smoke.spec.ts` の 5 件が通った。撮影の試行の結果は、[撮影の手段の ADR](../../adr/capture-evidence-with-playwright.md) にある。
 
 ### 論点 2: ページ単位の Page Object を、パッケージ e2e の層に置き換えるか
 

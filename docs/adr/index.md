@@ -57,7 +57,6 @@
 | [e2e-test-code-layers](e2e-test-code-layers.md)                                       | E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる |
 | [oxlint-js-plugin-for-e2e-authoring-rule](oxlint-js-plugin-for-e2e-authoring-rule.md) | テストの書き方の規則を、ESLint を入れずに oxlint の JS プラグインで流す |
 | [e2e-workspace-at-root](e2e-workspace-at-root.md)                                     | E2E をルートの e2e/ に置いたまま、workspace の package にする           |
-| [playwright-upgrade](playwright-upgrade.md)                                           | Playwright を 1.64.1 に上げる                                           |
 | [verification-scenarios-and-evidence](verification-scenarios-and-evidence.md)         | 検証のシナリオを文書として置き、エビデンスを pull request に載せる      |
 | [capture-evidence-with-playwright](capture-evidence-with-playwright.md)               | エビデンスを、Playwright の録画と字幕で撮る                             |
 
