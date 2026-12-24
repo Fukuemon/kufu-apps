@@ -28,7 +28,7 @@
     - `apps/corporate-site`、`packages/ui`、`packages/config`、`e2e`、外部のサービスを載せる。
     - 未実装の `apps/cms`（点線）と、文書の群のノードは載せない。
     - cms は Future Work 節で、docs は「詳細の所在」節で扱う。
-- **図に載せるのは、リポジトリに実装のコードがある実行単位と、確定した配信先だけにする。**
+- **図に載せるのは、リポジトリに実装のコードがある実行単位と、今の配信先だけにする。**
   仕様が決まっていても、未実装のものは Future Work 節で扱う。
   - この基準により、問い合わせの backend は L1 と L2 から外し、Future Work 節で扱う。
   - 今の配信先の Cloudflare Pages と CDN は、図に残す。
