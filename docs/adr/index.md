@@ -22,12 +22,11 @@
 
 ## リポジトリとツールチェーン
 
-| ADR                                                                       | 決定                                                                                                      |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [documents-under-docs](documents-under-docs.md)                           | PRD、Design Doc、ADR、spec を `docs/` の下に集める                                                        |
-| [vite-plus-toolchain](vite-plus-toolchain.md)                             | 整形、lint、unit test を Vite+ で実行し、Turborepo を外す                                                 |
-| [workspace-package-contract](workspace-package-contract.md)               | workspace の package はソースを export し、ビルドの成果物、project references、packages/config を持たない |
-| [hook-path-resolution-via-ghq-root](hook-path-resolution-via-ghq-root.md) | AI エージェントの hook の PATH の解決を `$(ghq root)/<repo-path>` ベースに統一する                        |
+| ADR                                                         | 決定                                                                                                      |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [documents-under-docs](documents-under-docs.md)             | PRD、Design Doc、ADR、spec を `docs/` の下に集める                                                        |
+| [vite-plus-toolchain](vite-plus-toolchain.md)               | 整形、lint、unit test を Vite+ で実行し、Turborepo を外す                                                 |
+| [workspace-package-contract](workspace-package-contract.md) | workspace の package はソースを export し、ビルドの成果物、project references、packages/config を持たない |
 
 ## 開発の流れと文書
 
@@ -44,7 +43,8 @@
 
 | ADR                                                               | 決定                                                                                                                                                |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [design-tokens-three-layers](design-tokens-three-layers.md)       | トークンを、Kufu の色と DADS の値を持つプリミティブトークン、セマンティックトークン、テーマ変数の 3 つの層にし、shadcn の語彙をやめる               |
+| [design-tokens-json-source](design-tokens-json-source.md)         | デザイントークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする                        |
+| [styling-css-modules](styling-css-modules.md)                     | 画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す                                                                              |
 | [ui-components-native-elements](ui-components-native-elements.md) | packages/ui のコンポーネントを、ネイティブの要素と clsx で書いた Base と Case にし、shadcn と Base UI を外す                                        |
 | [corporate-site-island-policy](corporate-site-island-policy.md)   | corporate-site は @kufu/ui のコンポーネントを静的に描画して使い、client:\\\* の island は操作が要るものに限る                                       |
 | [storybook-catalog](storybook-catalog.md)                         | packages/ui の Storybook をカタログの本体にし、corporate-site の Storybook を画面のカタログとして並べて公開する                                     |
@@ -58,7 +58,6 @@
 | [e2e-test-code-layers](e2e-test-code-layers.md)                                       | E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる |
 | [oxlint-js-plugin-for-e2e-authoring-rule](oxlint-js-plugin-for-e2e-authoring-rule.md) | テストの書き方の規則を、ESLint を入れずに oxlint の JS プラグインで流す |
 | [e2e-workspace-at-root](e2e-workspace-at-root.md)                                     | E2E をルートの e2e/ に置いたまま、workspace の package にする           |
-| [playwright-upgrade](playwright-upgrade.md)                                           | Playwright を 1.64.1 に上げる                                           |
 | [verification-scenarios-and-evidence](verification-scenarios-and-evidence.md)         | 検証のシナリオを文書として置き、エビデンスを pull request に載せる      |
 | [capture-evidence-with-playwright](capture-evidence-with-playwright.md)               | エビデンスを、Playwright の録画と字幕で撮る                             |
 

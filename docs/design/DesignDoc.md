@@ -47,7 +47,7 @@ ADR: [コーポレートサイトを Astro の静的な生成で作る](../adr/a
   - ADR: [Phase 1 は corporate-site だけを実装する](../adr/phase1-corporate-site-only-and-cms-deferred.md)
 - UI はコーポレートサイトの中に置くことを第一の原則にし、複数の利用者がはっきりしたものを `packages/ui` へ移す。
   - デザイントークンは、最初から `packages/ui` を基準にする。
-  - ADR: [トークンの 3 つの層](../adr/design-tokens-three-layers.md)
+  - ADR: [デザイントークンの持ち方](../adr/design-tokens-json-source.md)
 - 整形と lint の設定はルートの `vite.config.ts` に置く。
   - ADR: [整形、lint、unit test を Vite+ で実行し、Turborepo を外す](../adr/vite-plus-toolchain.md)
 - pnpm workspace を使い、workspace のタスクは `pnpm -r` で束ねる。
@@ -89,7 +89,7 @@ app の中の Storybook で、section のコンポーネントをレビューす
 
 デザイントークン、フォント、共有のスタイルシートの基準と、再利用がはっきりした共有の UI の primitive を置く。  
 Storybook で共有のカタログを提供する。  
-ADR: [トークンの 3 つの層](../adr/design-tokens-three-layers.md)
+ADR: [デザイントークンの持ち方](../adr/design-tokens-json-source.md)
 
 - 持たないもの: ページの section、業務の文言を持つコンポーネント、app のデータの形に依存するコンポーネント
 - 置いてよいものの規則は [context/codebase.md](../../context/codebase.md#app-の中の層) にある。

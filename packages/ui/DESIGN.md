@@ -5,7 +5,7 @@ Kufu の画面を作る人とコーディングエージェントが、画面と
 出典と、構成を決めた理由の ADR は次のとおり。
 
 - 出典: [デジタル庁デザインシステム](https://design.digital.go.jp/dads/)
-- ADR: [トークンを、Kufu の色と DADS の値を持つプリミティブトークン、セマンティックトークン、テーマ変数の 3 つの層にし、shadcn の語彙をやめる](../../docs/adr/design-tokens-three-layers.md)
+- ADR: [デザイントークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする](../../docs/adr/design-tokens-json-source.md)
 - ADR: [packages/ui のコンポーネントを、ネイティブの要素と clsx で書いた Base と Case にし、shadcn と Base UI を外す](../../docs/adr/ui-components-native-elements.md)
 - ADR: [packages/ui の Storybook をカタログの本体にし、corporate-site の Storybook を画面のカタログとして並べて公開する](../../docs/adr/storybook-catalog.md)
 - ADR: [Kufu の色、書体、ロゴ、装飾の語彙を残し、状態の色、フォーカス、文字の最小の大きさ、押せる領域を DADS に合わせ、見出しの上のラベルを日本語だけにする](../../docs/adr/kufu-identity-japanese-labels.md)
