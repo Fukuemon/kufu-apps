@@ -199,7 +199,7 @@ ADR: [corporate-site の sections 構成](../../docs/adr/corporate-site-sections
 トークンの値、名前、使う場面は、デザインシステムが持つ。この文書には写さない。
 
 - 規則: [デザインシステムの文書](../../packages/ui/DESIGN.md)。色、文字、余白、角丸、動きの使う場面は、[トークンの文書](../../packages/ui/design/tokens.md) にある。
-- 値: `packages/ui/src/tokens/` の `primitive.css`、`semantic.css`、`theme.css`。暗い面の参照先は `surface-inverse.css` に、font-face の登録は `fonts.css` にある。
+- 値: `packages/ui/src/tokens/` の `primitive.json`、`semantic.json`、`theme.css`。CSS の変数は、JSON から生成する `tokens.css` にある。暗い面の参照先は `surface-inverse.css` に、font-face の登録は `fonts.css` にある。
 - コンポーネントの使い方: [コンポーネントの文書](../../packages/ui/design/components.md)
 - 層の分け方
   - ADR: [デザイントークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする](../../docs/adr/design-tokens-json-source.md)

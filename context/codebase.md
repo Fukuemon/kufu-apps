@@ -149,14 +149,16 @@ ADR: [corporate-site の island の方針](../docs/adr/corporate-site-island-pol
 
 ## Placement Rules
 
-### デザインシステムの文書と 3 つの層
+### デザインシステムの文書とトークン
 
 - デザインシステムの文書は `packages/ui/DESIGN.md` と、`packages/ui/design/` の `tokens.md`、`components.md`、`catalog.md` に置く。
-- トークンの 3 つの層は `packages/ui/src/tokens/` に置く。暗い面（`.surface-inverse`）のセマンティックトークンは、同じディレクトリの `surface-inverse.css` に置く。
-  - プリミティブトークンは `primitive.css` に置く。接頭辞は `--kufu-primitive-` である。
-  - セマンティックトークンは `semantic.css` に置く。色の接頭辞は `--kufu-color-` である。
-  - 文字のスタイルの大きさと行高も、`semantic.css` に `--kufu-text-<名前>-font-size` と `--kufu-text-<名前>-line-height` で置く。プリミティブトークンを参照し、`theme.css` のテーマ変数と、`packages/ui` の外の CSS（`components.css` など）から読む。外の CSS はプリミティブトークンを読めないためである。
-  - テーマ変数は `theme.css` に置く。
+- トークンは `packages/ui/src/tokens/` に置く。
+  - プリミティブトークンは `primitive.json` に置く。接頭辞は `--kufu-primitive-` である。
+  - セマンティックトークンは `semantic.json` に置く。色の接頭辞は `--kufu-color-`、余白は `--kufu-space-`、書体は `--kufu-font-family-`、角丸は `--kufu-radius-` である。
+  - 文字のスタイルの大きさと行高も、`semantic.json` に置き、`--kufu-text-<名前>-font-size` と `--kufu-text-<名前>-line-height` にする。プリミティブトークンを参照し、`theme.css` のテーマ変数と、`packages/ui` の外の CSS（`components.css` など）から読む。外の CSS はプリミティブトークンを読めないためである。
+  - 2 つの JSON から `tokens.css` を生成してコミットする。手で直さない。
+  - 暗い面（`.surface-inverse`）のセマンティックトークンは、手で書く `surface-inverse.css` に置く。
+  - Tailwind CSS が残る間のテーマ変数は `theme.css` に置く。
 - 層の分け方は ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)にある。
 
 ### 新しいコンポーネント
@@ -234,7 +236,7 @@ content 層の方式は、内容の性質で選ぶ。
   - `animations.css` は、`@keyframes` を持つ。
   - `utilities.css` は、`@utility` の拡張が要るときに足す。使う前に空のファイルを作らない。
 - 分けるときはファイルを動かすだけにし、`@layer` で包まない。素のセレクタの CSS を `@layer components` に入れると、Tailwind の utility との優先順位が変わり、表示が崩れる。
-- motion の duration と easing のトークンは `packages/ui/src/tokens/primitive.css` に置く。
+- motion の duration と easing のトークンは `packages/ui/src/tokens/semantic.json` に置く。
 - site 固有の演出の keyframes は app の `src/styles/animations.css` に置く。複数の app での再利用が明確になったら `@kufu/ui` へ移す。
 
 ### Edge API
