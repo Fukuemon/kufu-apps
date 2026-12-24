@@ -77,7 +77,7 @@ pnpm check:design
 
 画面仕様書は `docs/screens/` にあり、1 画面を 1 つの Markdown で書く。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、画面の一覧と ID の規則は [docs/screens/index.md](docs/screens/index.md) に、進める順はスキル write-screen-spec にある。
 
-画面仕様書を直したときは、画面の区画の点検と規約の点検を流す。CI の docs の job も、このコマンドを流す。
+画面仕様書を直したときは、画面の区画の点検と規約の点検を実行する。CI の docs の job もこのコマンドを実行する。
 
 ```sh
 pnpm check:screens
@@ -95,7 +95,7 @@ node .claude/skills/write-screen-spec/scripts/generate-screen-snapshots.mts
 node .claude/skills/write-screen-spec/scripts/build-screen-spec.mts
 ```
 
-`docs/screens/rules.md` と `docs/screens/_template/` は、スキル write-screen-spec から写したファイルである。パッケージ screens を上げた後は、次のコマンドで差分を確認し、取り込む行を手で反映する。
+`docs/screens/rules.md` と `docs/screens/_template/` は、スキル write-screen-spec からコピーしたファイルである。パッケージ screens を更新した後は、次のコマンドで差分を確認し、取り込む行を手動で反映する。
 
 ```sh
 node .claude/skills/write-screen-spec/scripts/copy-screen-templates.mts --diff
