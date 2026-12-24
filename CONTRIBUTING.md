@@ -77,11 +77,21 @@ pnpm check:design
 
 画面仕様書は `docs/screens/` にあり、1 画面を 1 つの Markdown で書く。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、画面の一覧と ID の規則は [docs/screens/index.md](docs/screens/index.md) に、進める順はスキル write-screen-spec にある。
 
-画面仕様書を直したときは、画面の区画の点検と規約の点検を実行する。CI の docs の job もこのコマンドを実行する。
+画面の画像と `## 構成要素` の表は、ビルドしたサイトから生成する。画面の見た目か、`data-element`、`data-testid` などの目印を変えたときは、次を実行する。表の生成、撮影、画面の区画の生成、点検を順に行う。
+
+```sh
+pnpm screens
+```
+
+仕様書だけを直したときは、点検を実行する。生成した表と区画が最新か、仕様書と実装がずれていないかを調べる。
 
 ```sh
 pnpm check:screens
 ```
+
+CI の docs の job は `pnpm check:screens` を実行し、画像は撮り直さない。見た目だけの変更は CI で検出できないので、`pnpm screens` で撮り直してコミットする。  
+撮影する画面と状態は、[e2e/screens/targets.mts](e2e/screens/targets.mts) にある。  
+撮影は 4321 番のポートでサイトを配信する。このポートを使うサーバーが起動していると、そのサーバーを撮るので、先に止める。
 
 `## 状態` を直して点検が失敗したときは、画面の区画を生成し直す。
 

@@ -81,8 +81,9 @@ status: draft
 ## Running Tests
 
 - E2E は、ルートの `pnpm e2e` で流す。`@kufu/e2e` の `e2e` の script を呼び、Playwright の project `e2e` を流す。
-- Playwright の設定は `e2e/playwright.config.ts` にあり、project は 2 つある。
+- Playwright の設定は `e2e/playwright.config.ts` にあり、project は次のとおり。
   - `e2e`: `tests/` の下の `.e2e.ts`。
+  - `screens`: 画面仕様書の撮影（`screens/screens.capture.ts`）。テストではないので E2E の実行に含めない。`pnpm screens` で流す（[CONTRIBUTING.md](../../CONTRIBUTING.md#画面仕様書を直すとき)）。
   - `route-vrt`: route の VRT（`corporate-site/route-vrt.spec.ts`）。`pnpm vrt:route` で流す（[テスト](../testing.md#vrt)）。baseline のファイル名に project の名前を入れない形を、`snapshotPathTemplate` で渡す。
 - 向ける先は、corporate-site を `build` して `preview` で配信した `http://127.0.0.1:4321` である。Playwright が、`e2e:serve` の script で起動する。
   - `e2e:serve` は、`preview` に `--ignore-lock` を付けて前面で動かす。付けないと、コーディングエージェントの中で流したときに、Playwright の `webServer` が「exited early」で失敗する（[技術スタック](../tech-stack.md#upgrade-checks)）。
