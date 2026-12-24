@@ -194,7 +194,7 @@ gitGraph
 1. `develop` から `requirement/<要求の番号>` を作る。
 2. 子のタスクごとに `feature/<issue 番号>` を切り、pull request で `requirement/<要求の番号>` にマージする。
 3. 最初の子のタスクをマージしたら、`requirement/<要求の番号>` から `develop` への pull request を Draft で開く。
-4. 検証のタスクを除く子のタスクをすべてマージしたら、`develop` を `requirement/<要求の番号>` に取り込み、Draft を解除してマージする。
+4. 実装と文書の子のタスクを全部マージしたら、`requirement/<要求の番号>` に最新の `develop` を取り込み、pull request を Ready にしてマージする。検証のタスクが残っていても、この手順に進む。
 5. 開発環境で、要求の受け入れの条件を確認する。
 
 ### 本番環境への反映
@@ -219,20 +219,19 @@ gitGraph
 3. `main` への pull request をオーナーがマージし、本番環境で確認する。
 4. 続けて `develop` への pull request をマージする。
 
-`develop` へ戻さないと、開発環境と、`develop` から切る作業用のブランチに修正が入らない。  
+手順 4 を忘れると、修正は本番環境だけに残り、`develop` で進めている作業は直る前のコードのままになる。  
 `develop` とコンフリクトするときは、`main` への pull request をマージした後で解消する。  
 マージの前に `hotfix/<issue 番号>` へ `develop` を取り込むと、反映していない変更が本番環境に入るためである。
 
 ### マージの方法とブランチの削除
 
-次の pull request は、merge commit（Create a merge commit）でマージする。
+長く残るブランチの間でコミットを共有するため、次の pull request では GitHub の **Create a merge commit** を選ぶ。  
+ほかの方法を選ぶと、マージ先に新しいコミットが作られ、後で同じ箇所を取り込むときに衝突しやすい。
 
 - `feature/<issue 番号>` から `requirement/<要求の番号>`
 - `requirement/<要求の番号>` から `develop`
 - `develop` から `main`
 - `hotfix/<issue 番号>` から `main` と `develop`
-
-squash か rebase でマージすると、同じ変更がブランチごとに別のコミットになり、次のマージでコンフリクトが起きやすい。
 
 作業用のブランチは、次の人がマージした後に削除する。  
 `main` と `develop` は削除しない。
