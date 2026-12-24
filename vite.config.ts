@@ -23,15 +23,51 @@ export default defineConfig({
   lint: {
     // スキル write-screen-spec から写した共通の処理。配布元のまま残すので、このリポジトリの規則を掛けない
     ignorePatterns: ["docs/screens/_common/**"],
-    plugins: ["typescript"],
+    // constraint: plugins を書くと既定の一覧が置き換わり、挙げた plugin の correctness の規則もすべて有効になる(2026-12-25 に vp lint --print-config で確認)
+    plugins: ["typescript", "unicorn", "import"],
     categories: {
       correctness: "error",
     },
     rules: {
+      "eslint/eqeqeq": "error",
+      "eslint/max-classes-per-file": ["error", 0],
+      "eslint/max-depth": ["error", 4],
+      "eslint/no-param-reassign": "error",
       "eslint/no-unused-vars": "error",
+      "import/no-cycle": "error",
+      "import/no-default-export": "error",
+      "import/no-mutable-exports": "error",
+      "typescript/ban-ts-comment": [
+        "error",
+        { "ts-expect-error": "allow-with-description" },
+      ],
+      "typescript/consistent-type-imports": "error",
+      "typescript/no-explicit-any": "error",
+      "typescript/no-misused-promises": "error",
+      "typescript/no-non-null-assertion": "error",
+      "typescript/only-throw-error": "error",
+      "typescript/switch-exhaustiveness-check": "error",
+      "unicorn/no-abusive-eslint-disable": "error",
     },
     jsPlugins: ["./e2e/lint/plugin.mjs"],
     overrides: [
+      {
+        // constraint: Storybook の story の meta と preview.ts は、default export にする(出典: https://storybook.js.org/docs/writing-stories/csf)
+        // constraint: Storybook の main.ts は、設定を default export にする(出典: https://storybook.js.org/docs/api/main-config/main-config)
+        // constraint: Storybook の test-runner.ts は、設定を default export にする(出典: https://github.com/storybookjs/test-runner/blob/next/README.md)
+        // constraint: Vite、Vitest、Astro、Playwright、commitlint は、設定を default export で読み込む(2026-12-25 に各設定ファイルの形で確認)
+        files: [
+          "**/*.stories.{ts,tsx}",
+          "**/.storybook/{main,preview,test-runner}.ts",
+          "**/{astro,commitlint,playwright,vite,vitest}.config.{ts,mjs}",
+        ],
+        rules: { "import/no-default-export": "off" },
+      },
+      {
+        // constraint: oxlint の JS プラグインは、plugin のオブジェクトを default export で読み込む(出典: https://oxc.rs/docs/guide/usage/linter/writing-js-plugins)
+        files: ["e2e/lint/plugin.mjs"],
+        rules: { "import/no-default-export": "off" },
+      },
       {
         // テストの書き方の規則（docs/adr/oxlint-js-plugin-for-e2e-authoring-rule.md）。options は、vp check を流す場所に依らないよう絶対パスで渡す
         files: ["e2e/tests/**"],
