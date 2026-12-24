@@ -12,15 +12,17 @@ import {
   findAbsentElements,
   parseElementsFromScreenMarkdown,
 } from "./helpers/capture-screen-snapshots.mts";
+import { readScreens, requireString } from "./screens-config.mts";
 import { ROOT, SCREENS, VIEWPORTS } from "./targets.mts";
 
-const harness = JSON.parse(
-  readFileSync(join(ROOT, "agent-harness.json"), "utf8"),
-) as { screens: { dir: string; snapshots_dir?: string } };
-const specsDir = join(ROOT, harness.screens.dir);
+const config = readScreens(ROOT);
+const dir = requireString(config, "dir");
+const specsDir = join(ROOT, dir);
 const snapshotsDir = join(
   ROOT,
-  harness.screens.snapshots_dir ?? `${harness.screens.dir}/_snapshots`,
+  config.has("snapshots_dir")
+    ? requireString(config, "snapshots_dir")
+    : `${dir}/_snapshots`,
 );
 
 /** 画面の幅の段階に応じた処理（IntersectionObserver など）が反映されるまで、2 フレーム待つ。 */

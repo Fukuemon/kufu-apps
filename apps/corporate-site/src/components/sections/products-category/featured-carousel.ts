@@ -37,7 +37,9 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
 
   // 送り先にするカードの左の端の位置。末尾の位置を超えるものは末尾の位置にまとめる
   const stops = () => {
-    const items = [...track.children] as HTMLElement[];
+    const items = [...track.children].filter(
+      (child) => child instanceof HTMLElement,
+    );
     const origin = items[0]?.offsetLeft ?? 0;
     const max = maxScroll();
     return [
