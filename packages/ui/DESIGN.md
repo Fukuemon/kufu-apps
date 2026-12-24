@@ -11,7 +11,7 @@ Kufu の画面を作る人とコーディングエージェントが、画面と
 - ADR-0028: [Kufu の色、書体、ロゴ、装飾の語彙を残し、状態の色、フォーカス、文字の最小の大きさ、押せる領域を DADS に合わせ、見出しの上のラベルを日本語だけにする](../../docs/adr/0028-kufu-identity-japanese-labels.md)
 
 トークンとコンポーネントの見た目は、カタログ（Storybook）で見る。ローカルでは `pnpm storybook:ui` で開く。  
-カタログは GitHub Pages に公開している。公開先の URL は、配信の基盤が決まった後に `context/project.yml` の `design_system.catalog_url` に書く。
+カタログは GitHub Pages に公開している。公開先の URL は、配信の基盤が決まった後に `agent-harness.json` の `design_system.catalog_url` に書く。
 
 ## 話題ごとの文書
 

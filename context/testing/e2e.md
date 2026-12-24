@@ -10,7 +10,7 @@ status: draft
 ## Test Tool
 
 - テストのツールは Playwright（`@playwright/test`）である。バージョンは `e2e/package.json` にある。
-- E2E のテストのディレクトリは、`context/project.yml` の `e2e.dir`（`e2e`）にある。テストのコードは `e2e/tests/` の層に置く。
+- E2E のテストのディレクトリは、`agent-harness.json` の `e2e.dir`（`e2e`）にある。テストのコードは `e2e/tests/` の層に置く。
   - ADR-0031: [E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる](../../docs/adr/0031-e2e-test-code-layers.md)
 - テストのコードの書き方は、スキル write-e2e-test に従う。スキルの語は、Playwright の次の API に当たる。
 
@@ -71,17 +71,17 @@ status: draft
 2. 配布元のテストを `e2e/lint/` に写し、import の 3 行を替える。RuleTester は、ルートの依存の `vite-plus/lint/plugins-dev` から読む。
 
    ```sh
-   cp .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.test.mjs e2e/lint/
-   perl -0pi -e "s/^import tsParser.*\n//m; s/from 'eslint'/from 'vite-plus\/lint\/plugins-dev'/; s/languageOptions: \{ parser: tsParser, ecmaVersion: 2022, sourceType: 'module' \}/eslintCompat: true, cwd: process.cwd(), languageOptions: { sourceType: 'module' }/" e2e/lint/e2e-authoring-rule.test.mjs
+   cp .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.test.mts e2e/lint/
+   perl -0pi -e "s/^import tsParser.*\n//m; s/from 'eslint'/from 'vite-plus\/lint\/plugins-dev'/; s/languageOptions: \{ parser: tsParser, ecmaVersion: 2022, sourceType: 'module' \}/eslintCompat: true, cwd: process.cwd(), languageOptions: { sourceType: 'module' }/" e2e/lint/e2e-authoring-rule.test.mts
    ```
 
 3. `e2e/` でテストを流し、`fail 0` を確認する。
 
    ```sh
-   (cd e2e && node --test lint/e2e-authoring-rule.test.mjs)
+   (cd e2e && node --test lint/e2e-authoring-rule.test.mts)
    ```
 
-4. 写したテストを `rm e2e/lint/e2e-authoring-rule.test.mjs` で消す。テストはコミットしない。
+4. 写したテストを `rm e2e/lint/e2e-authoring-rule.test.mts` で消す。テストはコミットしない。
 5. `e2e/tests/specs/` の下に、`page.locator(".row")` と `page.waitForTimeout(1000)` を書いた spec を一時的に置く。ルートの `pnpm check` と、`e2e/` の `pnpm check` の両方が、終了コード 1 で失敗することを確認してから消す。
 
 ## Running Tests

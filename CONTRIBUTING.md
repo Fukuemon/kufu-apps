@@ -28,13 +28,13 @@ apm lifecycle trust
 
 ```sh
 pnpm exec textlint <直した Markdown>
-node .claude/hooks/docs/hooks/check-history.mjs
-node .claude/hooks/docs/hooks/check-links.mjs
+node .claude/hooks/docs/hooks/check-history.mts
+node .claude/hooks/docs/hooks/check-links.mts
 ```
 
 既存の文書には textlint の指摘が残っている。直した文書だけに掛け、CI も pull request で変えた Markdown だけを見る。
 
-`verified_commit` の後に実装が変わった文書は、`node .claude/hooks/docs/hooks/list-drift.mjs` で一覧する。実装と読み比べてから `verified_commit` を進める。
+`verified_commit` の後に実装が変わった文書は、`node .claude/hooks/docs/hooks/list-drift.mts` で一覧する。実装と読み比べてから `verified_commit` を進める。
 
 ## E2E のテストを直すとき
 
@@ -96,7 +96,7 @@ spec の節の構成と書き方は、スキル write-design-docs が持つ。�
 ### 名前
 
 - ディレクトリ名は `docs/specs/<issue 番号>-<slug>/` にする。slug は英小文字、数字、ハイフンで書く。
-- 最初に読む文書は `index.md` にする。開発プロセスの宣言を置くときは、同じディレクトリの `process.yml` に書く。
+- 最初に読む文書は `index.md` にする。
 - issue の番号がない一時の下書きだけ、`docs/specs/draft-<yyyymmdd>-<slug>/` に置く。番号がついたら、正式な名前に改める。
 
 ### 必須の確認
