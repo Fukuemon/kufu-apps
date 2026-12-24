@@ -46,12 +46,30 @@ export default defineConfig({
       "typescript/no-explicit-any": "error",
       "typescript/no-misused-promises": "error",
       "typescript/no-non-null-assertion": "error",
+      "typescript/consistent-type-assertions": [
+        "error",
+        { assertionStyle: "never" },
+      ],
+      "typescript/no-unsafe-enum-comparison": "error",
+      "typescript/no-unsafe-function-type": "error",
+      "typescript/no-unsafe-type-assertion": "error",
       "typescript/only-throw-error": "error",
       "typescript/switch-exhaustiveness-check": "error",
       "unicorn/no-abusive-eslint-disable": "error",
     },
     jsPlugins: ["./e2e/lint/plugin.mjs"],
     overrides: [
+      {
+        // limit: .mjs は型の注記が無いので、値の型を追う no-unsafe の規則を TypeScript と astro のファイルにだけ掛ける。直す条件: .mjs に型を付けるか TypeScript にしたとき
+        files: ["**/*.{ts,tsx,mts,cts,astro}"],
+        rules: {
+          "typescript/no-unsafe-argument": "error",
+          "typescript/no-unsafe-assignment": "error",
+          "typescript/no-unsafe-call": "error",
+          "typescript/no-unsafe-member-access": "error",
+          "typescript/no-unsafe-return": "error",
+        },
+      },
       {
         // constraint: Storybook の story の meta と preview.ts は、default export にする(出典: https://storybook.js.org/docs/writing-stories/csf)
         // constraint: Storybook の main.ts は、設定を default export にする(出典: https://storybook.js.org/docs/api/main-config/main-config)
