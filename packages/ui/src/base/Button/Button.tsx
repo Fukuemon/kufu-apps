@@ -25,7 +25,7 @@ const variantClassName: Record<ButtonVariant, string> = {
 // cta- の大きさのうち、リンクで使う 3 つは hover で全体を薄くする。md は送信のボタンで使い、hover で変えない
 const sizeClassName: Record<ButtonSize, string> = {
   default:
-    "h-12 gap-2.5 rounded-8 border-transparent px-[22px] text-label leading-5 font-medium",
+    "h-12 gap-2.5 rounded-8 border-transparent px-5 text-label leading-5 font-medium",
   "cta-sm":
     "h-auto min-h-11 gap-2 rounded-4 border-transparent px-5 text-label font-semibold hover:opacity-90",
   "cta-md":

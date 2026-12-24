@@ -201,6 +201,6 @@ pull request では、[PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLAT
 
 - knip と dependency-cruiser は、誤検出を避けるため、生成されたファイルとルートが管理する設定ファイルをルートの設定で除外する。
 - トークンの直接の記述のチェック（`check-raw-values.mjs`）は、サイズと余白の arbitrary value を対象にしない。文字の大きさの arbitrary value は、`check-utilities.mjs` の `TEXT-MIN-SIZE` が止める。
-- `space-*` は CSS のトークンを持たず、Tailwind の標準のスケール（4px のグリッド）への写像として扱う。トークンの記述のチェックの対象にしない。
+- `space-*` のような余白のユーティリティは、Tailwind の標準のスケール（4px のグリッド）で書く。CSS を直に書くときの余白のトークンは `--kufu-space-*` である。余白は、トークンの記述のチェックの対象にしない。
   - 余白の段は [トークンの文書](../packages/ui/design/tokens.md#レイアウト角丸影動き) の「レイアウト、角丸、影、動き」にある。
   - ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)

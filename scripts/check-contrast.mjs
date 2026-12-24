@@ -16,12 +16,9 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { isAbsolute, join, resolve } from "node:path";
 
-// プリミティブトークンの CSS を先に、セマンティックトークンの CSS を後に並べる。同じ名前は後の値が勝つ
+// tokens.css は、JSON から生成したプリミティブトークンとセマンティックトークンを持つ
 // 暗い面（.surface-inverse）は、surface-inverse.css を足して --root .surface-inverse で流す。CONTRIBUTING.md の「デザインシステムを直すとき」にコマンドがある
-const SOURCES = [
-  "./packages/ui/src/tokens/primitive.css",
-  "./packages/ui/src/tokens/semantic.css",
-];
+const SOURCES = ["./packages/ui/src/tokens/tokens.css"];
 // セマンティックトークンの接頭辞。組の名前に付けて CSS の変数の名前にする
 const PREFIX = "--kufu-color-";
 // --root を渡したときは、暗い面に載る組だけを確かめる。暗い面の中に明るい面を置かず（tokens.md の「テーマ」）、暗い面の文字の色は primary-soft である

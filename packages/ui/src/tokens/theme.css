@@ -4,7 +4,8 @@
  * 使う側の CSS は `@import "tailwindcss";` の後にこのファイルを読み込む。
  */
 
-@import "./semantic.css";
+@import "./tokens.css";
+@import "./surface-inverse.css";
 
 /* 使う側の Tailwind に、packages/ui のコンポーネントが使うクラスを生成させる */
 @source "../base";

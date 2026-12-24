@@ -13,6 +13,8 @@ export default defineConfig({
       "apm.yml",
       "apm.lock.yaml",
       "pnpm-lock.yaml",
+      // constraint: scripts/build-tokens-css.mts が書き出す。整形すると、--check が JSON との食い違いとして失敗する
+      "packages/ui/src/tokens/tokens.css",
       // スキル setup-e2e-lint から写した規則。配布元と diff で比べるため、配布元のままの書式で残す
       "e2e/lint/e2e-authoring-rule.mjs",
       // スキル write-screen-spec から写した雛形。整形すると、雛形を写し直すときに配布元との差分が出る

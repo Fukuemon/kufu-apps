@@ -52,20 +52,32 @@ testid の形と付け方は、[画面仕様書の規約](docs/screens/rules.md#
 
 トークン、コンポーネント、デザインシステムの文書、カタログのページは、同じ変更で直す。書き方の規則は、スキル write-design-system と [DESIGN.md](packages/ui/DESIGN.md) にある。
 
-文書は `packages/ui/DESIGN.md` と `packages/ui/design/` にある。トークンの 3 つの層は `packages/ui/src/tokens/` にある。
+文書は `packages/ui/DESIGN.md` と `packages/ui/design/` にある。
 
-トークンの 3 つの層と、暗い面（`.surface-inverse`）のファイル `surface-inverse.css` は、`packages/ui/src/tokens/` にある。
+トークンは `packages/ui/src/tokens/` にある。
 
-コントラスト、色の値、原則に反するユーティリティのチェックは、次のコマンドで流す。`pnpm check` と CI も、このコマンドを流す。
+- `primitive.json` と `semantic.json`: プリミティブトークンとセマンティックトークンの値。値はここで直す。
+- `tokens.css`: 2 つの JSON から生成する CSS。手で直さない。
+- `surface-inverse.css`: 暗い面（`.surface-inverse`）のセマンティックトークン。手で書く。
+- `theme.css`: Tailwind CSS のテーマ変数。手で書く。
+
+JSON を直したら、次のコマンドで `tokens.css` を作り直し、JSON と同じコミットに入れる。
+
+```sh
+pnpm build:tokens
+```
+
+生成した CSS と JSON の食い違い、コントラスト、色の値、原則に反するユーティリティのチェックは、次のコマンドで流す。`pnpm check` と CI も、このコマンドを流す。
 
 ```sh
 pnpm check:design
 ```
 
-`check:design` は、次の 4 つを順に流す。
+`check:design` は、次を順に流す。
 
+- `pnpm build:tokens --check`: `tokens.css` が JSON から生成した内容と一致するか
 - `node scripts/check-contrast.mjs`: 通常の面のセマンティックトークンの組のコントラスト
-- `node scripts/check-contrast.mjs --root .surface-inverse <3 つのファイル>`: 暗い面の組のコントラスト
+- `node scripts/check-contrast.mjs --root .surface-inverse <tokens.css と surface-inverse.css>`: 暗い面の組のコントラスト
 - `node scripts/check-raw-values.mjs`: corporate-site と `packages/ui` のコードの、色の値とプリミティブトークンの名前
 - `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`: コードの、原則に反するユーティリティ。今の規則は `TEXT-MIN-SIZE`、`FOCUS-ONE`、`MOTION-REDUCE`
 
