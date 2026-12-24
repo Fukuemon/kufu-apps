@@ -5,9 +5,9 @@ import SectionHeading from "../../common/SectionHeading.astro";
 import FeaturedCategoryCarousel from "./FeaturedCategoryCarousel.astro";
 import { productsCategoryContent } from "../../../content/products.js";
 
-export interface Props {
+export type Props = {
   number: string;
-}
+};
 
 const { number } = Astro.props;
 

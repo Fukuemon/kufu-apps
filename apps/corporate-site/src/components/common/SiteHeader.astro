@@ -6,9 +6,9 @@ import fukuuraMark from "../../assets/fukuura-mark.png";
 import { companyProfile } from "../../content/company.js";
 import { headerContactCta, headerNavItems } from "../../content/navigation.js";
 
-export interface Props {
+export type Props = {
   currentPath: string;
-}
+};
 
 const { currentPath } = Astro.props;
 const isCurrent = (href: string) => !href.includes("#") && currentPath === href;

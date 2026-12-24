@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-export interface Props {
+export type Props = {
   categoryGroups: {
     eyebrow: string;
     title: string;
@@ -10,7 +10,7 @@ export interface Props {
       makers: CollectionEntry<"categoryMakers">;
     }[];
   }[];
-}
+};
 
 const { categoryGroups } = Astro.props;
 ---
