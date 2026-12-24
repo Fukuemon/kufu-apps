@@ -202,7 +202,7 @@ ADR: [corporate-site の sections 構成](../../docs/adr/corporate-site-sections
 - 値: `packages/ui/src/tokens/` の `primitive.css`、`semantic.css`、`theme.css`。暗い面の参照先は `surface-inverse.css` に、font-face の登録は `fonts.css` にある。
 - コンポーネントの使い方: [コンポーネントの文書](../../packages/ui/design/components.md)
 - 層の分け方
-  - ADR: [トークンを、Kufu の色と DADS の値を持つプリミティブトークン、セマンティックトークン、テーマ変数の 3 つの層にし、shadcn の語彙をやめる](../../docs/adr/design-tokens-three-layers.md)
+  - ADR: [デザイントークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする](../../docs/adr/design-tokens-json-source.md)
 
 ### トーンとマナー
 
