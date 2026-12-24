@@ -1,8 +1,4 @@
-# ADR-0001: Phase 1 は `apps/corporate-site` だけを実装し、`apps/cms` の設計を後続へ送る
-
-## Status
-
-承認
+# Phase 1 は `apps/corporate-site` だけを実装し、`apps/cms` の設計を後続へ送る
 
 ## Context
 
