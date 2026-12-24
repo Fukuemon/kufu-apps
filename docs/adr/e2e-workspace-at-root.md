@@ -7,8 +7,7 @@
   - Playwright は、baseline の置き場をテストのファイルの場所から決める。
   - baseline のファイル名には、Playwright の project の名前が入る。
   - ADR: [VRT を story と route の 2 系統で導入する](visual-regression-testing-policy.md)
-- buddy は、E2E を `packages/e2e` に置く。構成とツールチェーンの要求の文書の置き場の ADR は、`e2e/` をルートに残し、置き場は E2E のテストの設計で決めるとしている。
-  - ADR: [PRD、Design Doc、ADR、spec を `docs/` の下に集める](documents-under-docs.md)
+- buddy は、E2E を `packages/e2e` に置く。
 - 同じ要求のツールチェーンの ADR は、workspace が自分に要る script だけを持ち、ルートが `pnpm -r` で束ねると決めた。`pnpm typecheck` は、ルートの `tsc` と `pnpm -r typecheck` を実行する。`pnpm test` は、ブラウザのない CI の job で流れる。
   - ADR: [整形、lint、unit test を Vite+ で実行し、Turborepo を外す](vite-plus-toolchain.md)
 - このリポジトリの `packages/` は、app が import する共有のものを置く場所である。E2E は、どの app からも import されない。
