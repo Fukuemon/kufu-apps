@@ -98,13 +98,13 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
     const close = () => {
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "ナビゲーションを開く");
-      menu.dataset['open'] = "false";
+      menu.dataset["open"] = "false";
     };
 
     const open = () => {
       toggle.setAttribute("aria-expanded", "true");
       toggle.setAttribute("aria-label", "ナビゲーションを閉じる");
-      menu.dataset['open'] = "true";
+      menu.dataset["open"] = "true";
     };
 
     toggle.addEventListener("click", () => {
