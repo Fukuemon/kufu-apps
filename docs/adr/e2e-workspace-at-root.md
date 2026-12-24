@@ -25,9 +25,7 @@
 - `@kufu/e2e` は、`e2e`、`vrt:route:run`、`check`、`typecheck` の script を持つ。`test` の script は持たない。
   - ルートの `pnpm test` は、ブラウザのない job で workspace の `test` を流す。E2E が入ると、その job が失敗する。
   - ルートの `pnpm e2e` と `pnpm vrt:route` は、この workspace の script を呼ぶ。
-- 型のチェックは、`@kufu/e2e` の `typecheck` で行い、ルートの `tsc` は持たない。
-  - ツールチェーンの ADR の「`pnpm typecheck` は、ルートの `tsc` と `pnpm -r typecheck` を実行する」のうち、ルートの `tsc` をやめる。運営者がツールチェーンの ADR の決定を変えるものとして認めた。
-- buddy と同じ `packages/e2e` にはしない。
+- 型のチェックは、`@kufu/e2e` の `typecheck` で行い、ルートの `tsc` は持たない。- buddy と同じ `packages/e2e` にはしない。
   - `packages/` の意味（app が import する共有のもの）を変えない。
   - route の VRT の baseline、CI の artifact のパス、文書のパスを変えずに済む。
 
