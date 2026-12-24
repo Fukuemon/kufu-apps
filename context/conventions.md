@@ -98,8 +98,22 @@ ADR: [デザインの基準を実装にする](../docs/adr/design-source-of-trut
 ADR: [workspace の package はソースを export し、ビルドの成果物、project references、packages/config を持たない](../docs/adr/workspace-package-contract.md)
 
 - `tsconfig.json` と Vitest の設定のファイルは、各 workspace が自分で持ち、ほかの workspace の設定を `extends` も import もしない。
-  - 共通の値（`target`、`strict`、`skipLibCheck`、`noEmit`）を変えるときは、全ての workspace の `tsconfig.json` を直す。
+  - 共通の値を変えるときは、全ての workspace の `tsconfig.json` を直す。共通の値は次のとおり。
+    - `target`、`strict`、`skipLibCheck`、`noEmit`
+    - `true` にする型の確認のフラグ
+      - `noUncheckedIndexedAccess`
+      - `exactOptionalPropertyTypes`
+      - `noImplicitOverride`
+      - `noImplicitReturns`
+      - `noFallthroughCasesInSwitch`
+      - `noPropertyAccessFromIndexSignature`
+      - `noUnusedLocals`
+      - `noUnusedParameters`
+      - `noUncheckedSideEffectImports`
+    - `false` にするフラグ: `allowUnreachableCode`、`allowUnusedLabels`
+    - モジュールと構文のフラグ（`true`）: `erasableSyntaxOnly`、`verbatimModuleSyntax`、`isolatedModules`、`allowImportingTsExtensions`
 - 整形と lint の設定は、ルートの `vite.config.ts` の `fmt` と `lint` に置く。ルートの `vp check` がリポジトリの全体を 1 回で確認する。
+  - 型の情報を使う lint の規則には、`.astro` の frontmatter の違反を報告しないものがある。`.astro` では、`astro check` が通っても、その規則の違反が残ることがある。
   - workspace の `check` の script は、その workspace だけのチェックを持つ。`@kufu/e2e` の `check` は、`e2e/` で `pnpm check` を流しても書き方の規則が掛かるよう、`vp check` を実行する。
 - knip と dependency-cruiser は workspace の全体を見るので、ルートの設定とルートの script を正とする。
   - knip の設定はルートの `knip.json` に置き、workspace ごとの `project` と `entry` を持つ。

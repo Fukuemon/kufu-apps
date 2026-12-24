@@ -37,9 +37,9 @@
 .products-nav,
 #products-category-groups,
 .hero-media,
-[data-testid="contact-section-info"],
-[data-testid="contact-form-slot"],
-[data-testid="company-access-map"] {
+[data-testid="contact-info-contacts"],
+[data-testid="contact-info-form"],
+[data-testid="site-home-access-map"] {
   border-radius: var(--radius-4);
 }
 

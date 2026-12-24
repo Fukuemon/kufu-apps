@@ -23,5 +23,11 @@
     "allowImportingTsExtensions": true,
     "skipLibCheck": true
   },
-  "include": ["playwright.config.ts", "tests/**/*.ts", "corporate-site/**/*.ts"]
+  "include": [
+    "playwright.config.ts",
+    "tests/**/*.ts",
+    "corporate-site/**/*.ts",
+    "screens/**/*.ts",
+    "screens/**/*.mts"
+  ]
 }

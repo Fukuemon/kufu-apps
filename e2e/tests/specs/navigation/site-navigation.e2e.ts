@@ -12,13 +12,13 @@ test.describe("トップ", () => {
     }) => {
       await page.goto("/");
 
-      await page.getByTestId("site-nav-products").click();
+      await page.getByTestId("site-layout-nav-products").click();
       await expect(page).toHaveURL("/products");
-      await expect(page.getByTestId("products-section-index")).toBeVisible();
+      await expect(page.getByTestId("product-list-catalog")).toBeVisible();
 
-      await page.getByTestId("site-nav-contact").click();
+      await page.getByTestId("site-layout-nav-contact").click();
       await expect(page).toHaveURL("/contact");
-      await expect(page.getByTestId("contact-section-info")).toBeVisible();
+      await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
     });
   });
 
@@ -29,7 +29,7 @@ test.describe("トップ", () => {
       await footerLink(page, "取扱製品").click();
 
       await expect(page).toHaveURL("/products");
-      await expect(page.getByTestId("products-section-index")).toBeVisible();
+      await expect(page.getByTestId("product-list-catalog")).toBeVisible();
     });
 
     test("お問い合わせ・お見積りを押した場合、お問い合わせが開くこと", async ({
@@ -40,7 +40,7 @@ test.describe("トップ", () => {
       await footerLink(page, "お問い合わせ・お見積り").click();
 
       await expect(page).toHaveURL("/contact");
-      await expect(page.getByTestId("contact-section-info")).toBeVisible();
+      await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
     });
   });
 
@@ -50,8 +50,8 @@ test.describe("トップ", () => {
     test("開閉のボタンを 2 回押した場合、1 回目で開き、2 回目で閉じること", async ({
       page,
     }) => {
-      const navToggle = page.getByTestId("site-nav-toggle");
-      const navMenu = page.getByTestId("site-nav-menu");
+      const navToggle = page.getByTestId("site-layout-nav-toggle");
+      const navMenu = page.getByTestId("site-layout-nav");
 
       await page.goto("/");
       await expect(navToggle).toHaveAttribute("aria-expanded", "false");
@@ -69,23 +69,23 @@ test.describe("トップ", () => {
     test("開いたナビで取扱製品とお問い合わせを順に押した場合、それぞれの画面が開き、ナビが閉じていること", async ({
       page,
     }) => {
-      const navToggle = page.getByTestId("site-nav-toggle");
-      const navMenu = page.getByTestId("site-nav-menu");
+      const navToggle = page.getByTestId("site-layout-nav-toggle");
+      const navMenu = page.getByTestId("site-layout-nav");
 
       await page.goto("/");
 
       await navToggle.click();
       await expect(navMenu).toHaveAttribute("data-open", "true");
-      await page.getByTestId("site-nav-products").click();
+      await page.getByTestId("site-layout-nav-products").click();
       await expect(page).toHaveURL("/products");
-      await expect(page.getByTestId("products-section-index")).toBeVisible();
+      await expect(page.getByTestId("product-list-catalog")).toBeVisible();
       await expect(navMenu).toHaveAttribute("data-open", "false");
 
       await navToggle.click();
       await expect(navMenu).toHaveAttribute("data-open", "true");
-      await page.getByTestId("site-nav-contact").click();
+      await page.getByTestId("site-layout-nav-contact").click();
       await expect(page).toHaveURL("/contact");
-      await expect(page.getByTestId("contact-section-info")).toBeVisible();
+      await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
       await expect(navMenu).toHaveAttribute("data-open", "false");
     });
   });
@@ -100,12 +100,12 @@ test.describe("取扱製品", () => {
     }) => {
       await page.goto("/products");
 
-      const companyLink = page.getByTestId("site-nav-company");
+      const companyLink = page.getByTestId("site-layout-nav-company");
       await expect(companyLink).toHaveText("会社概要");
       await companyLink.click();
 
       await expect(page).toHaveURL("/#company");
-      await expect(page.getByTestId("home-section-company")).toBeInViewport();
+      await expect(page.getByTestId("site-home-company")).toBeInViewport();
     });
   });
 });

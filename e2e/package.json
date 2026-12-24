@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "e2e": "playwright test --project=e2e",
+    "screens:capture": "playwright test --project=screens",
     "vrt:route:run": "playwright test --project=route-vrt --retries=0",
     "check": "vp check",
     "typecheck": "tsc -p tsconfig.json --noEmit"
@@ -12,6 +13,7 @@
   "devDependencies": {
     "@playwright/test": "1.59.1",
     "@types/node": "^25.6.2",
+    "parse5": "^8.1.1",
     "typescript": "^6.0.3"
   }
 }

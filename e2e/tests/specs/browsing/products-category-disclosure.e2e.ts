@@ -17,14 +17,14 @@ test.describe("取扱製品", () => {
       await page.goto("/products");
 
       await expect(
-        page.getByTestId("products-category-drive-reducers"),
+        page.getByTestId("product-list-category-drive-reducers"),
       ).toBeVisible();
-      await expect(page.getByTestId("products-category-list")).toBeHidden();
+      await expect(page.getByTestId("product-list-index")).toBeHidden();
       await expect(
-        page.getByTestId("products-maker-list-drive-reducers"),
+        page.getByTestId("product-list-makers-drive-reducers"),
       ).toBeHidden();
       await expect(
-        page.getByTestId("products-maker-list-materials-bolts"),
+        page.getByTestId("product-list-makers-materials-bolts"),
       ).toBeHidden();
     });
 
@@ -39,7 +39,7 @@ test.describe("取扱製品", () => {
         "件のカテゴリが一致",
       );
       await expect(
-        page.getByTestId("products-maker-list-drive-reducers"),
+        page.getByTestId("product-list-makers-drive-reducers"),
       ).toBeVisible();
     });
 
@@ -49,14 +49,14 @@ test.describe("取扱製品", () => {
       await page.goto("/products#fans-blowers-industrial");
 
       await expect(
-        page.getByTestId("products-maker-list-fans-blowers-industrial"),
+        page.getByTestId("product-list-makers-fans-blowers-industrial"),
       ).toBeVisible();
       await expect(
-        page.getByTestId("products-category-fans-blowers-industrial"),
+        page.getByTestId("product-list-category-fans-blowers-industrial"),
       ).toBeInViewport();
-      await expect(page.getByTestId("products-category-list")).toBeHidden();
+      await expect(page.getByTestId("product-list-index")).toBeHidden();
       await expect(
-        page.getByTestId("products-maker-list-drive-reducers"),
+        page.getByTestId("product-list-makers-drive-reducers"),
       ).toBeHidden();
     });
 
@@ -69,23 +69,23 @@ test.describe("取扱製品", () => {
 
       await expect(page).toHaveURL((url) => url.hash === "#products-nav");
       await expect(productsIndexToggle(page)).toBeInViewport();
-      await expect(page.getByTestId("products-category-list")).toBeHidden();
+      await expect(page.getByTestId("product-list-index")).toBeHidden();
 
       await page.reload();
 
       await expect(productsIndexToggle(page)).toBeInViewport();
-      await expect(page.getByTestId("products-category-list")).toBeHidden();
+      await expect(page.getByTestId("product-list-index")).toBeHidden();
     });
 
     test("閉じて始めた後にデスクトップの幅へ広げた場合、カテゴリの索引が出ること", async ({
       page,
     }) => {
       await page.goto("/products");
-      await expect(page.getByTestId("products-category-list")).toBeHidden();
+      await expect(page.getByTestId("product-list-index")).toBeHidden();
 
       await page.setViewportSize({ width: 1280, height: 800 });
 
-      await expect(page.getByTestId("products-category-list")).toBeVisible();
+      await expect(page.getByTestId("product-list-index")).toBeVisible();
     });
   });
 
@@ -97,12 +97,12 @@ test.describe("取扱製品", () => {
     }) => {
       await page.goto("/products");
 
-      await expect(page.getByTestId("products-category-list")).toBeVisible();
+      await expect(page.getByTestId("product-list-index")).toBeVisible();
       await expect(
-        page.getByTestId("products-maker-list-drive-reducers"),
+        page.getByTestId("product-list-makers-drive-reducers"),
       ).toBeVisible();
       await expect(
-        page.getByTestId("products-maker-list-materials-bolts"),
+        page.getByTestId("product-list-makers-materials-bolts"),
       ).toBeVisible();
     });
 

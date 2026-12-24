@@ -14,7 +14,7 @@ import {
  */
 const openCarousel = async (page: Page): Promise<Locator> => {
   await page.goto("/");
-  const carousel = page.getByTestId("home-products-carousel");
+  const carousel = page.getByTestId("site-home-featured");
   await carousel.scrollIntoViewIfNeeded();
   await expect(carousel).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
   return carousel;
@@ -30,7 +30,7 @@ test.describe("トップ", () => {
     }) => {
       await page.goto("/");
 
-      await expect(page.getByTestId("home-link-contact")).toBeInViewport({
+      await expect(page.getByTestId("site-home-hero-contact")).toBeInViewport({
         ratio: 1,
       });
     });
@@ -223,10 +223,10 @@ test.describe("トップ", () => {
 
       await expect(page).toHaveURL("/products#drive-reducers");
       await expect(
-        page.getByTestId("products-category-drive-reducers"),
+        page.getByTestId("product-list-category-drive-reducers"),
       ).toBeInViewport();
       await expect(
-        page.getByTestId("products-maker-list-drive-reducers"),
+        page.getByTestId("product-list-makers-drive-reducers"),
       ).toBeVisible();
     });
 
