@@ -10,7 +10,7 @@ status: draft
 ## Test Tool
 
 - テストのツールは Playwright（`@playwright/test`）である。バージョンは `e2e/package.json` にある。
-- E2E のテストのディレクトリは、`context/project.yml` の `e2e.dir`（`e2e`）にある。テストのコードは `e2e/tests/` の層に置く。
+- E2E のテストのディレクトリは、`agent-harness.json` の `e2e.dir`（`e2e`）にある。テストのコードは `e2e/tests/` の層に置く。
   - ADR-0031: [E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる](../../docs/adr/0031-e2e-test-code-layers.md)
 - テストのコードの書き方は、スキル write-e2e-test に従う。スキルの語は、Playwright の次の API に当たる。
 

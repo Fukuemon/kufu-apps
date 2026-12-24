@@ -28,13 +28,13 @@ apm lifecycle trust
 
 ```sh
 pnpm exec textlint <直した Markdown>
-node .claude/hooks/docs/hooks/check-history.mjs
-node .claude/hooks/docs/hooks/check-links.mjs
+node .claude/hooks/docs/hooks/check-history.mts
+node .claude/hooks/docs/hooks/check-links.mts
 ```
 
 既存の文書には textlint の指摘が残っている。直した文書だけに掛け、CI も pull request で変えた Markdown だけを見る。
 
-`verified_commit` の後に実装が変わった文書は、`node .claude/hooks/docs/hooks/list-drift.mjs` で一覧する。実装と読み比べてから `verified_commit` を進める。
+`verified_commit` の後に実装が変わった文書は、`node .claude/hooks/docs/hooks/list-drift.mts` で一覧する。実装と読み比べてから `verified_commit` を進める。
 
 ## E2E のテストを直すとき
 

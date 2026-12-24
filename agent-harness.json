@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Fukuemon/agent-harness/main/schemas/agent-harness.schema.json",
+  "ports": {
+    "issues": "github",
+    "change_requests": "github",
+    "ci": "github"
+  },
+  "docs": {
+    "design": "docs/design",
+    "adr": "docs/adr",
+    "spec": "docs/specs"
+  },
+  "e2e": {
+    "dir": "e2e"
+  },
+  "screens": {
+    "dir": "docs/screens"
+  },
+  "design_system": {},
+  "workflow": {
+    "presets": {
+      "feature": {
+        "tasks": ["design", "impl", "verify", "docs"],
+        "review": ["requirements", "design", "integration"]
+      },
+      "screen": {
+        "tasks": ["design", "impl", "verify"],
+        "review": ["requirements", "design", "integration"]
+      },
+      "design-system": {
+        "tasks": ["design", "impl", "docs"],
+        "review": ["requirements", "design", "integration"]
+      },
+      "bug": {
+        "tasks": [],
+        "review": ["integration"]
+      },
+      "refactoring": {
+        "tasks": ["impl"],
+        "review": ["design", "integration"]
+      },
+      "maintenance": {
+        "tasks": [],
+        "review": ["integration"]
+      },
+      "docs": {
+        "tasks": [],
+        "review": ["integration"]
+      },
+      "prototype": {
+        "tasks": [],
+        "review": ["design"]
+      }
+    }
+  }
+}
