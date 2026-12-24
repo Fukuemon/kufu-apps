@@ -60,7 +60,8 @@ jobs:
       - run: node .claude/hooks/docs/hooks/check-history.mts
       - run: node .claude/hooks/docs/hooks/check-links.mts
 
-      # 画面仕様書の区画と規約の点検。スクリプトは apm の配置先にある
+      # 画面仕様書の表と区画が最新か、実装とずれていないかを点検する。サイトをビルドするが、画像は撮り直さない。
+      # スクリプトは apm の配置先にある
       - run: pnpm check:screens
 
       # 実装が変わった文書の一覧。失敗にはしない

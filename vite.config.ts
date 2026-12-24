@@ -17,6 +17,10 @@ export default defineConfig({
       "e2e/lint/e2e-authoring-rule.mjs",
       // スキル write-screen-spec から写した雛形。整形すると、雛形を写し直すときに配布元との差分が出る
       "docs/screens/_template/**",
+      // スキル write-screen-spec から写した撮影のヘルパー。配布元と diff で比べるため、配布元のままの書式で残す
+      "e2e/screens/helpers/**",
+      // 画面仕様書の表、座標、構成要素の定義は生成し、--check がそのまま比べる。整形すると差分になる
+      "docs/screens/*/**",
     ],
   },
   lint: {

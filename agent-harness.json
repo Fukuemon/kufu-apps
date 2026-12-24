@@ -16,6 +16,7 @@
   "screens": {
     "dir": "docs/screens",
     "layout": "site-layout",
+    "map_command": "node e2e/screens/screen-map.mts",
     "title": "kufu corporate site",
     "groups": {
       "site": "サイト",
