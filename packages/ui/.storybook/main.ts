@@ -15,9 +15,10 @@ const config: StorybookConfig = {
     name: "@storybook/react-vite",
     options: {},
   },
-  // 画面のカタログ（corporate-site の Storybook）を、同じサイドバーに並べる。
-  // 公開先では、scripts/build-storybook-pages.mjs が 2 つを隣のディレクトリ（ui/ と corporate-site/）に置く。
-  // 手元では、pnpm storybook が corporate-site を 6007 番で起動する。
+  /**
+   * 画面のカタログ（corporate-site の Storybook）を同じサイドバーに並べる参照先を返す。
+   * 公開先では `scripts/build-storybook-pages.mjs` が隣接ディレクトリ（`../corporate-site`）に置き、手元では 6007 番ポートを指す。
+   */
   refs: (_config, { configType }) => ({
     "corporate-site": {
       title: "画面",
@@ -27,6 +28,7 @@ const config: StorybookConfig = {
           : "../corporate-site",
     },
   }),
+  /** Storybook の Vite 設定に Tailwind CSS のプラグインを追加して返す。 */
   viteFinal: async (config) =>
     mergeConfig(config, {
       plugins: [tailwindcss()],

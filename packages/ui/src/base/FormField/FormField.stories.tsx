@@ -26,8 +26,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// VRT は内容の高さで撮るので、最後の行の下端が画像で切れる。足した story だけ、下に余白を置く。
-// 既存の story に付けると、baseline の画像が変わる。
+/**
+ * VRT は内容の高さで撮るため、追加した story の下端が切れないよう下に余白（`pb-4`）を付ける。
+ * 既存の story に付けると baseline の画像が変わるため追加分だけに使う。
+ */
 const withBottomSpace: Decorator = (Story) => (
   <div className="pb-4">
     <Story />
@@ -35,6 +37,7 @@ const withBottomSpace: Decorator = (Story) => (
 );
 
 export const Default: Story = {
+  /** 補足文付きの標準入力欄を描画する。 */
   render: () => (
     <FormField
       label="Field label"
@@ -44,7 +47,7 @@ export const Default: Story = {
       <TextInput id="field-default" placeholder="Input value" />
     </FormField>
   ),
-  // 補足だけがあるとき、欄の説明は補足の文になり、誤りと必須の状態は付かない。
+  /** 補足だけがあるとき、欄の説明が補足の文になり、誤りと必須の状態が付かないことを検証する。 */
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("textbox", {
       name: "Field label",
@@ -58,6 +61,7 @@ export const Default: Story = {
 };
 
 export const Error: Story = {
+  /** エラー文言付きの入力欄を描画する。 */
   render: () => (
     <FormField
       label="Field label"
@@ -67,7 +71,7 @@ export const Error: Story = {
       <TextInput id="field-error" defaultValue="Invalid value" />
     </FormField>
   ),
-  // 誤りだけがあるとき、欄に aria-invalid が付き、欄の説明は誤りの文になる。
+  /** 誤りだけがあるとき、欄に `aria-invalid` が付き、欄の説明が誤りの文になることを検証する。 */
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("textbox", {
       name: "Field label",
@@ -78,12 +82,13 @@ export const Error: Story = {
 };
 
 export const Disabled: Story = {
+  /** 無効化した入力欄を補足・エラーなしで描画する。 */
   render: () => (
     <FormField label="Field label" htmlFor="field-disabled">
       <TextInput id="field-disabled" disabled placeholder="Disabled input" />
     </FormField>
   ),
-  // 補足も誤りも無いとき、aria-describedby を出さない。
+  /** 補足も誤りも無いとき、`aria-describedby` と `aria-invalid` を出さないことを検証する。 */
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("textbox", {
       name: "Field label",
@@ -95,6 +100,7 @@ export const Disabled: Story = {
 
 export const ErrorWithDescription: Story = {
   decorators: [withBottomSpace],
+  /** `htmlFor` を省略し、補足と誤りの両方を持つ入力欄を描画する。 */
   render: () => (
     <FormField
       label="Field label"
@@ -104,7 +110,7 @@ export const ErrorWithDescription: Story = {
       <TextInput defaultValue="Invalid value" />
     </FormField>
   ),
-  // 補足と誤りの両方があるとき、欄の説明は補足の文に続けて誤りの文を読む。htmlFor を渡さなくても結ばれる。
+  /** 補足と誤りの両方があるとき、`htmlFor` なしでも補足に続けて誤りの文が説明として結ばれることを検証する。 */
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole("textbox", {
       name: "Field label",
@@ -118,6 +124,7 @@ export const ErrorWithDescription: Story = {
 
 export const Required: Story = {
   decorators: [withBottomSpace],
+  /** 必須指定と補足文付きの入力欄を描画する。 */
   render: () => (
     <FormField
       label="Field label"
@@ -127,7 +134,7 @@ export const Required: Story = {
       <TextInput placeholder="Input value" />
     </FormField>
   ),
-  // 必須は「必須」の文字で示し、欄に required を付ける。
+  /** 必須バッジが表示され、入力欄に `required` と「必須」を含むアクセシブル名が付くことを検証する。 */
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("必須")).toBeVisible();
@@ -139,11 +146,13 @@ export const Required: Story = {
 
 export const Optional: Story = {
   decorators: [withBottomSpace],
+  /** 任意指定の入力欄を描画する。 */
   render: () => (
     <FormField label="Field label" optional>
       <TextInput placeholder="Input value" />
     </FormField>
   ),
+  /** 「任意」バッジが表示され、入力欄が必須にならないことを検証する。 */
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("任意")).toBeVisible();
@@ -155,6 +164,7 @@ export const Optional: Story = {
 
 export const LongLabel: Story = {
   decorators: [withBottomSpace],
+  /** 全角 40 文字程度の長いラベルの折り返し確認用に描画する。 */
   render: () => (
     <FormField label="ラベルが長文になった場合の折り返しを確認するための項目名 (必須・全角 40 文字程度)">
       <TextInput placeholder="Input value" />
@@ -164,6 +174,7 @@ export const LongLabel: Story = {
 
 export const SelectRequiredError: Story = {
   decorators: [withBottomSpace],
+  /** 必須・補足・エラー付きの Select 欄を描画する。 */
   render: () => (
     <FormField
       label="Field label"
@@ -177,6 +188,7 @@ export const SelectRequiredError: Story = {
       </Select>
     </FormField>
   ),
+  /** Select に `required`・`aria-invalid`・補足と誤りの結合説明が渡ることを検証する。 */
   play: async ({ canvasElement }) => {
     const select = within(canvasElement).getByRole("combobox", {
       name: /Field label/,
@@ -191,6 +203,7 @@ export const SelectRequiredError: Story = {
 
 export const TextareaRequiredError: Story = {
   decorators: [withBottomSpace],
+  /** 必須・補足・エラー付きの Textarea 欄を描画する。 */
   render: () => (
     <FormField
       label="Field label"
@@ -201,6 +214,7 @@ export const TextareaRequiredError: Story = {
       <Textarea defaultValue="Short" />
     </FormField>
   ),
+  /** Textarea に `required`・`aria-invalid`・補足と誤りの結合説明が渡ることを検証する。 */
   play: async ({ canvasElement }) => {
     const textarea = within(canvasElement).getByRole("textbox", {
       name: /Field label/,
@@ -214,10 +228,12 @@ export const TextareaRequiredError: Story = {
 };
 
 export const InputDefault: Story = {
+  /** FormField なしの単体 TextInput（既定状態）を描画する。 */
   render: () => <TextInput placeholder="Input value" />,
 };
 
 export const InputError: Story = {
+  /** FormField なしの単体 TextInput（`aria-invalid="true"`）を描画する。 */
   render: () => (
     <TextInput
       aria-invalid="true"
@@ -228,6 +244,7 @@ export const InputError: Story = {
 };
 
 export const SelectDefault: Story = {
+  /** FormField なしの単体 Select（既定状態）を描画する。 */
   render: () => (
     <Select defaultValue="option-a" aria-label="Field label">
       <option value="option-a">Option A</option>
@@ -238,6 +255,7 @@ export const SelectDefault: Story = {
 };
 
 export const SelectDisabled: Story = {
+  /** FormField なしの単体 Select（無効状態）を描画する。 */
   render: () => (
     <Select defaultValue="option-a" disabled aria-label="Field label">
       <option value="option-a">Option A</option>
@@ -247,10 +265,12 @@ export const SelectDisabled: Story = {
 };
 
 export const TextareaDefault: Story = {
+  /** FormField なしの単体 Textarea（既定状態）を描画する。 */
   render: () => <Textarea placeholder="Textarea value" />,
 };
 
 export const TextareaError: Story = {
+  /** FormField なしの単体 Textarea（`aria-invalid="true"`）を描画する。 */
   render: () => (
     <Textarea
       aria-invalid="true"

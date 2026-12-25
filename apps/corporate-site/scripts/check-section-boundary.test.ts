@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { checkSectionBoundaries } from "./check-section-boundary.mjs";
 
+/** section 境界テスト用の fixture ディレクトリの絶対パスを返す。 */
 const fixture = (name: string) =>
   fileURLToPath(
     new URL(`./__fixtures__/section-boundary/${name}`, import.meta.url),

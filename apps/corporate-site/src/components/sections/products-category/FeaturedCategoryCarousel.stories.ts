@@ -66,6 +66,7 @@ export const Default = {
       "pneumatic-hydraulic": 12,
     },
   },
+  /** カルーセルを初期化し、横にあふれる状態で前後矢印による送りと両端の `aria-disabled` 切り替えを検証する。 */
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const carousel = canvasElement.querySelector<HTMLElement>(
       "[data-featured-carousel]",
@@ -84,11 +85,11 @@ export const Default = {
       name: "次のカテゴリ",
     });
 
-    // 端の矢印は aria-disabled で押せなくする。jest-dom の toBeDisabled は aria-disabled を見ないので、属性で比べる
+    /** 矢印ボタンの `aria-disabled` 属性が `"true"` かどうかを返す。jest-dom の `toBeDisabled` は `aria-disabled` を見ないため属性で比べる。 */
     const isOff = (button: HTMLButtonElement) =>
       button.getAttribute("aria-disabled") === "true";
 
-    // 矢印の無効は scroll のイベントで変わり、位置より遅れる。位置に追い付くまで待つ
+    /** scroll イベントで更新される前後矢印の無効状態が、現在のスクロール位置（両端の許容誤差 1px）と一致するまで待つ。 */
     const waitArrowsMatchPosition = () =>
       waitFor(async () => {
         const maxScroll = track.scrollWidth - track.clientWidth;
@@ -103,6 +104,7 @@ export const Default = {
     await expect(prev).toHaveAttribute("aria-disabled", "true");
     await expect(next).toHaveAttribute("aria-disabled", "false");
 
+    /** 矢印ボタンをクリックし、指定方向へスクロールして矢印の無効状態が位置と一致するまで待つ。 */
     const send = async (button: HTMLButtonElement, direction: 1 | -1) => {
       const before = track.scrollLeft;
       await userEvent.click(button);
@@ -138,6 +140,7 @@ export const Empty = {
     categories: [],
     makerCountsByCategoryId: {},
   },
+  /** カテゴリが空の状態でカルーセルを初期化し、前後矢印が非表示のままであることを検証する。 */
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const carousel = canvasElement.querySelector<HTMLElement>(
       "[data-featured-carousel]",

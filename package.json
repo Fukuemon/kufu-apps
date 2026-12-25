@@ -15,7 +15,7 @@
     "screens": "node .claude/skills/write-screen-spec/scripts/generate-screen-elements.mts && pnpm --filter @kufu/e2e screens:capture && node .claude/skills/write-screen-spec/scripts/generate-screen-snapshots.mts && node .claude/skills/write-screen-spec/scripts/check-screens.mts",
     "check:screens": "node .claude/skills/write-screen-spec/scripts/generate-screen-elements.mts --check && node .claude/skills/write-screen-spec/scripts/generate-screen-snapshots.mts --check && node .claude/skills/write-screen-spec/scripts/check-screens.mts",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test && node --test scripts/check-utilities.test.mjs",
+    "test": "pnpm -r test && node --test scripts/check-utilities.test.mjs scripts/lint/require-function-doc.test.mjs",
     "e2e": "pnpm --filter @kufu/e2e e2e",
     "storybook": "pnpm --parallel --filter @kufu/ui --filter @kufu/corporate-site storybook",
     "storybook:ui": "pnpm --filter @kufu/ui storybook",

@@ -18,6 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  /** 標準入力欄のタップ領域が最小サイズ基準を満たすことを検証する。 */
   play: async ({ canvasElement }) => {
     await expectTargetSize(within(canvasElement).getByRole("textbox"));
   },
@@ -32,6 +33,7 @@ export const Invalid: Story = {
 
 // Tab キーでフォーカスした状態。focus-ring の表示を、VRT で見る。
 export const Focused: Story = {
+  /** Tab キーで入力欄へフォーカスを当て、VRT 用のフォーカス状態を作る。 */
   play: async ({ canvasElement }) => {
     await userEvent.tab();
     await expect(within(canvasElement).getByRole("textbox")).toHaveFocus();
@@ -45,6 +47,7 @@ export const InvalidFocused: Story = {
     "aria-invalid": true,
     defaultValue: "invalid@value",
   },
+  /** エラー状態の入力欄へ Tab でフォーカスを当て、遷移後の外枠（4px solid）と影がフォーカストークンの色と一致することを検証する。 */
   play: async ({ canvasElement }) => {
     await userEvent.tab();
     const input = within(canvasElement).getByRole("textbox");
@@ -61,7 +64,7 @@ export const InvalidFocused: Story = {
   },
 };
 
-// セマンティックトークンの色を、getComputedStyle が返す rgb() の形にする
+/** セマンティックトークンの色を一時要素経由で `getComputedStyle` が返す `rgb()` 文字列へ解決する。 */
 function resolveColor(token: string) {
   const probe = document.createElement("span");
   probe.style.color = `var(${token})`;
@@ -88,7 +91,7 @@ export const LongValue: Story = {
 // マウスを乗せた状態。storybook-addon-pseudo-states で :hover の見た目を出す。
 export const Hover: Story = {
   parameters: { pseudo: { hover: true } },
-  // 枠の色の transition が終わるのを待つ
+  /** 枠線の色変化 transition が終わるまで 400ms 待つ。 */
   play: async () => {
     await new Promise((resolve) => setTimeout(resolve, 400));
   },
