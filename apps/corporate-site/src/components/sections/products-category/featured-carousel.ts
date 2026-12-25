@@ -18,13 +18,17 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
   // スクロールの位置は小数になるため、1px の誤差を端とみなす
   const edgeTolerance = 1;
 
-  // 端の矢印は disabled にせず aria-disabled にする。disabled にすると、押していた矢印からフォーカスが外れる
+  /** 端の矢印の無効状態を `aria-disabled` で切り替える。`disabled` にすると押していた矢印からフォーカスが外れるため属性を使う。 */
   const setOff = (button: HTMLButtonElement, off: boolean) => {
     button.setAttribute("aria-disabled", String(off));
   };
+  /** 横方向にスクロール可能な最大量（px）を返す。 */
   const maxScroll = () => track.scrollWidth - track.clientWidth;
 
-  // 矢印は hidden で描いておき、横にあふれるときだけ出す。JS が無効のときと、カードが全て収まるときは出さない
+  /**
+   * 横にあふれるときだけ前後矢印を表示し、両端に応じて無効状態を更新する。
+   * JS が無効のときとカードが全て収まるときは `hidden` のままにし、隠す矢印にフォーカスがあれば track へ移す。
+   */
   const updateArrows = () => {
     const overflows = maxScroll() > edgeTolerance;
     for (const button of [prev, next]) {
@@ -35,7 +39,7 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
     setOff(next, track.scrollLeft >= maxScroll() - edgeTolerance);
   };
 
-  // 送り先にするカードの左の端の位置。末尾の位置を超えるものは末尾の位置にまとめる
+  /** 送り先にする各カードの左端の位置（px）を重複を除いて返す。末尾の位置を超えるものは末尾の位置にまとめる。 */
   const stops = () => {
     const items = [...track.children].filter(
       (child) => child instanceof HTMLElement,
@@ -52,14 +56,16 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
   // 送り先までの距離。送りの途中は縮み続ける。広がったら、利用者がほかの操作で動かしたとみなす
   let distanceToTarget = Number.POSITIVE_INFINITY;
 
+  /** 進行中の送り先と残距離の追跡状態を初期化する。 */
   const forgetTarget = () => {
     target = null;
     distanceToTarget = Number.POSITIVE_INFINITY;
   };
 
-  // 数え始める位置。送り先が残っていれば送り先、無ければ今の位置。幅が縮んだときのため、末尾の位置を超えない
+  /** 数え始める基準位置（px）を返す。送り先が残っていれば送り先、無ければ現在位置を使い、幅縮小時は末尾の位置に丸める。 */
   const countFrom = () => Math.min(target ?? track.scrollLeft, maxScroll());
 
+  /** 指定方向（1 が次、-1 が前）へ 1 カード分スクロールする。端では動かさず、動きを減らす設定なら即時移動する。 */
   const move = (direction: 1 | -1) => {
     const from = countFrom();
     // 端では送らない。送りの途中に逆の矢印を押した場合も、送り先から数えて端かを決める
@@ -108,6 +114,7 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
     },
     { passive: true },
   );
+  /** track の幅が変わったときに送り先の追跡を解除し、矢印の表示と無効状態を更新する。 */
   const onResize = () => {
     forgetTarget();
     updateArrows();
@@ -124,6 +131,7 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
   let startX = 0;
   let startScroll = 0;
 
+  /** マウスドラッグのポインター捕捉と `.is-dragging` クラスを解除する。 */
   const endDrag = () => {
     if (pointerId === null) return;
     if (track.hasPointerCapture(pointerId)) {

@@ -27,6 +27,7 @@ export const Default: Story = {
 };
 
 export const MultipleRows: Story = {
+  /** 既定レイアウトで複数の定義行を縦に並べて描画する。 */
   render: () => (
     <>
       <DefinitionRow term="Status">Ready</DefinitionRow>
@@ -37,6 +38,7 @@ export const MultipleRows: Story = {
 };
 
 export const Compact: Story = {
+  /** `compact` レイアウト（見出し幅 6.5rem）で複数の定義行を描画する。 */
   render: () => (
     <>
       <DefinitionRow layout="compact" term="Status">

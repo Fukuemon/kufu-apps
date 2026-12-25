@@ -59,7 +59,12 @@ testid の形と付け方は、[画面仕様書の規約](docs/screens/rules.md#
 - `primitive.json` と `semantic.json`: プリミティブトークンとセマンティックトークンの値。値はここで直す。
 - `tokens.css`: 2 つの JSON から生成する CSS。手で直さない。
 - `surface-inverse.css`: 暗い面（`.surface-inverse`）のセマンティックトークン。手で書く。
-- `theme.css`: Tailwind CSS のテーマ変数。手で書く。
+- `theme.css`: Tailwind CSS のテーマ変数。手で書く。`tokens.css`、`surface-inverse.css` と、`packages/ui/src/styles/` の 2 つの CSS を読み込む。
+
+共有の CSS は `packages/ui/src/styles/` にあり、手で書く。
+
+- `reset.css`: 要素の初期化。Tailwind CSS の preflight を写したもので、`@layer base` に置く。
+- `shared.css`: 見出しの折り返し、フォーカスの表示（`focus-ring`）、動きを減らす設定での止め方。
 
 JSON を直したら、次のコマンドで `tokens.css` を作り直し、JSON と同じコミットに入れる。
 
@@ -84,6 +89,16 @@ pnpm check:design
 `check-utilities.mjs` の規則を直したら、`pnpm test` でテスト（`scripts/check-utilities.test.mjs`）も流す。
 
 チェックから外している組と理由は、[packages/ui/design/tokens.md](packages/ui/design/tokens.md) にある。
+
+`*.module.css` の書き方は、次のコマンドで確認する。`pnpm check` と CI も、このコマンドを流す。
+
+```sh
+pnpm check:css
+```
+
+規則は [stylelint.config.mjs](stylelint.config.mjs) にある。行を外すときは、`/* stylelint-disable-next-line <規則名> -- <理由> */` のように理由を書く。
+
+画面とコンポーネントを `.module.css` に移す変更では、移す前と後の computed style も比べる。手順は [e2e/README.md](e2e/README.md#computed-style-の比較) にある。
 
 ## 画面仕様書を直すとき
 

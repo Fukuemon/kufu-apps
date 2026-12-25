@@ -28,14 +28,14 @@ Kufu の画面を作る人とコーディングエージェントが、画面と
 
 デザインシステムの文書には、使い方の規則だけを書き、値と振る舞いはコードを参照先にする。
 
-| 知りたいこと                                                         | 参照先                                                                           |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 色、文字、余白、角丸、影、動きの時間と緩急の値                       | `packages/ui/src/tokens/primitive.json` と `semantic.json`                       |
-| セマンティックトークンの名前と、プリミティブトークンのどの値を指すか | `packages/ui/src/tokens/semantic.json`                                           |
-| `var()` で書く CSS の変数の名前と値                                  | `packages/ui/src/tokens/tokens.css`（JSON から生成する）と `surface-inverse.css` |
-| 画面のコードで書くユーティリティの名前                               | `packages/ui/src/tokens/theme.css`                                               |
-| コンポーネントの props と振る舞い                                    | `packages/ui/src/base/` のコードとカタログ                                       |
-| 構成の判断と、却下した案                                             | `docs/adr/`                                                                      |
+| 知りたいこと                                                         | 参照先                                                                                    |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 色、文字、余白、角丸、影、動きの時間と緩急の値                       | `packages/ui/src/tokens/primitive.json` と `semantic.json`                                |
+| セマンティックトークンの名前と、プリミティブトークンのどの値を指すか | `packages/ui/src/tokens/semantic.json`                                                    |
+| `var()` で書く CSS の変数の名前と値                                  | `packages/ui/src/tokens/tokens.css`（JSON から生成する）と `surface-inverse.css`          |
+| 画面のコードで書くユーティリティの名前                               | `packages/ui/src/tokens/theme.css`（`focus-ring` は `packages/ui/src/styles/shared.css`） |
+| コンポーネントの props と振る舞い                                    | `packages/ui/src/base/` のコードとカタログ                                                |
+| 構成の判断と、却下した案                                             | `docs/adr/`                                                                               |
 
 ## 元にしたデザインシステムとの関係
 
@@ -92,13 +92,13 @@ DADS の指針から外れる規則は、この節に並べない。その規則
     - 悪い例: 必須の欄を、印の文字を出さずに見出しの色だけで示す。
 - `TEXT-MIN-SIZE`: 14px より小さい文字を使わない。本文と操作の文字は 16px にし、14px は補足だけに使う。文字の大きさは、トークンの文書の「文字」の表のユーティリティだけで書く。Tailwind のデフォルトの名前（`text-sm`、`text-base` など）と、任意値（`text-[0.8125rem]`、`text-[clamp(...)]`）は書かない。
   - 例外: 12px の `eyebrow` だけを置く。DADS は 14 CSS px 未満を原則として認めない。`eyebrow` は、番号と、値の種類のラベル（Tel、Fax、E-mail）と、ロゴに添えた欧文の社名（FUKUURA）だけに使う。どれも短い欧文と数字で、文として読ませないため、外す。社名はロゴの一部として残す（[Kufu の見た目の ADR](../../docs/adr/kufu-identity-japanese-labels.md)）。文、操作の文字、和文のラベルと補足には使わない。
-  - 確認: `pnpm check:design` の中の `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`。`eyebrow` の使い道は、レビューで見る。
+  - 確認: `pnpm check:design` の中の `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`。`eyebrow` の使い道は、レビューで見る。`*.module.css` の `font-size` と `font` は、`pnpm check:css` で見る。
 - `PRIMARY-ACTION-ONE`: 主のボタンは、1 つの画面かダイアログに 1 つまでにする。
   - 確認: レビューで、画面の主の操作が 1 つに決まるかを見る。ヘッダーの導線のように、全てのページに共通の領域のボタンを数えるかは、「決まっていない選択」にある。
     - 良い例: 問い合わせのフォームで、送信のボタンだけを塗りのボタンにする。
     - 悪い例: 一覧の項目ごとに、塗りのボタンを置く。
 - `FOCUS-ONE`: フォーカスの表示は 1 つのユーティリティ（`focus-ring`）だけで付け、コンポーネントごとに色や太さを変えない。リンク、ボタン、入力欄、`summary`、`tabindex` を付けた要素のように、操作できる要素の全てに付ける。表示は DADS の黒の outline と Yellow-300 の影の 2 重で、DADS が変えないとする要件である（[Kufu の見た目の ADR](../../docs/adr/kufu-identity-japanese-labels.md)）。`focus`、`focus-visible`、`focus-within` の変種、`outline` のユーティリティ、フォーカスのトークンの色（`focus-outline`、`focus-halo`）を、ほかに書かない。
-  - 確認: `pnpm check:design` の中の `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`。操作できる要素に `focus-ring` が付いているかは、レビューで見る。
+  - 確認: `pnpm check:design` の中の `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`。操作できる要素に `focus-ring` が付いているかは、レビューで見る。`*.module.css` の `outline` の `none` と `0` は、`pnpm check:css` で見る。
 - `TARGET-SIZE`: 押せる領域は 44×44 CSS px 以上にする。WCAG 2.2 の AA（2.5.8）の 24×24 より厳しい、AAA（2.5.5）の値を選んでいる。見た目を小さくするときは、見た目の外に押せる領域を広げる。
   - 確認: `packages/ui` の押せるコンポーネントの story の play が、描画した幅と高さを `expectTargetSize` で確認する。対象は `Button`、`LinkButton`、`TextInput`、`Select`、`Textarea` で、関数は `packages/ui/src/test/target-size.ts` にある。
   - play は `pnpm --filter @kufu/ui vrt:capture` と CI の vrt-story-ui で流れる。カタログのアクセシビリティの自動チェックは、押せる領域の大きさを確認しない。corporate-site の画面で作る押せる要素は、レビューで見る。
@@ -110,31 +110,31 @@ DADS の指針から外れる規則は、この節に並べない。その規則
   - 確認: レビューで、route の VRT が撮った狭い幅と広い幅の画像と、描画した画面を見る。ページの全体の幅を機械で確認するテストは、まだ無い。
 - `MOTION-TOKEN`: アニメーションと緩急は、トークンの文書の「レイアウト、角丸、影、動き」の表の動きのユーティリティだけで書く。任意値（`animate-[ping_1s_infinite]` のような書き方）を書かない。任意値はテーマ変数を通らないので、時間と緩急がトークンにそろわない。
   - 確認: レビューで見る。アニメーションと緩急の任意値を止めるチェックの規則は、まだ無い。今のコードに、この任意値は無い。
-- `MOTION-REDUCE`: 利用者が OS で動きを減らす設定（`prefers-reduced-motion: reduce`）にしたときは、位置、大きさ、回転を動かすアニメーションと遷移、スクロールに合わせた動きを止める。残すのは、状態の変化を伝える短い透明度の変化だけにする。機能に欠かせない動きは、今は無い。WCAG 2.2 の AA に無い、AAA（2.3.3）の基準を選んでいる。止め方はテーマ変数のファイル（`theme.css`）の 1 か所に置き、画面のコードに設定ごとの条件を書かない。
-  - `theme.css` は、設定が `reduce` のとき、全ての要素のアニメーションを止め、遷移を透明度だけにし、滑らかなスクロールを止める。
+- `MOTION-REDUCE`: 利用者が OS で動きを減らす設定（`prefers-reduced-motion: reduce`）にしたときは、位置、大きさ、回転を動かすアニメーションと遷移、スクロールに合わせた動きを止める。残すのは、状態の変化を伝える短い透明度の変化だけにする。機能に欠かせない動きは、今は無い。WCAG 2.2 の AA に無い、AAA（2.3.3）の基準を選んでいる。止め方は共有の CSS（`packages/ui/src/styles/shared.css`）の 1 か所に置き、画面のコードに設定ごとの条件を書かない。
+  - `shared.css` は、設定が `reduce` のとき、全ての要素のアニメーションを止め、遷移を透明度だけにし、滑らかなスクロールを止める。
   - 例外: JavaScript が動かすものは CSS で止められないので、JavaScript で設定を読む。
     - 今は 2 か所で、トップのカルーセルの矢印の送り（`scrollBy` の `behavior`）と、section を表示するきっかけ（`IntersectionObserver`）である。
     - どちらの行にも、`design-system-allow` と理由を書いている。
   - 確認: `pnpm check:design` の中の `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md` が、設定の条件を止める。
     - 止めるのは、画面とコンポーネントのコードの `motion-reduce:`、`motion-safe:` の変種と、`prefers-reduced-motion` の条件である。
-    - 止め方が動きを止めるかは、レビューで `theme.css` を見る。
+    - 止め方が動きを止めるかは、レビューで `shared.css` を見る。
 
 ### 原則と確認の方法の対応
 
 チェックが見ないものは、レビューで見るか、見ていないものとして報告する。`check-utilities.mjs` の `--doc` は、規則の ID がこの文書にコードスパンで出るかを見る。
 
-| ID                     | 確認の方法                       | チェックが見ないもの                                                                                                                 |
-| ---------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `COLOR-TOKEN`          | `check-raw-values.mjs`           | 文字、角丸、影、動きの時間と緩急の値                                                                                                 |
-| `STATE-NOT-COLOR-ONLY` | レビュー                         |                                                                                                                                      |
-| `TEXT-MIN-SIZE`        | `check-utilities.mjs`            | クラスの名前を文字列の連結で組み立てた書き方。`packages/ui` の外の CSS に書いた `font-size`。`eyebrow` を文や操作の文字に使った箇所  |
-| `PRIMARY-ACTION-ONE`   | レビュー                         |                                                                                                                                      |
-| `FOCUS-ONE`            | `check-utilities.mjs`            | クラスの名前を文字列の連結で組み立てた書き方。`focus-ring` を付け忘れた操作できる要素。JavaScript で描いたフォーカスの表示           |
-| `TARGET-SIZE`          | `packages/ui` の story の play   | corporate-site の画面で作る押せる要素。見た目の外に広げた押せる領域                                                                  |
-| `SPACING-SCALE`        | レビュー                         |                                                                                                                                      |
-| `LAYOUT-OVERFLOW`      | レビュー                         |                                                                                                                                      |
-| `MOTION-TOKEN`         | レビュー                         |                                                                                                                                      |
-| `MOTION-REDUCE`        | `check-utilities.mjs` とレビュー | `theme.css` の止め方が動きを止めるか。`design-system-allow` で外した JavaScript の条件。クラスの名前を文字列の連結で組み立てた書き方 |
+| ID                     | 確認の方法                         | チェックが見ないもの                                                                                                                  |
+| ---------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `COLOR-TOKEN`          | `check-raw-values.mjs`             | 文字、角丸、影、動きの時間と緩急の値                                                                                                  |
+| `STATE-NOT-COLOR-ONLY` | レビュー                           |                                                                                                                                       |
+| `TEXT-MIN-SIZE`        | `check-utilities.mjs` と stylelint | クラスの名前を文字列の連結で組み立てた書き方。`*.module.css` でない CSS に書いた `font-size`。`eyebrow` を文や操作の文字に使った箇所  |
+| `PRIMARY-ACTION-ONE`   | レビュー                           |                                                                                                                                       |
+| `FOCUS-ONE`            | `check-utilities.mjs` と stylelint | クラスの名前を文字列の連結で組み立てた書き方。`focus-ring` を付け忘れた操作できる要素。JavaScript で描いたフォーカスの表示            |
+| `TARGET-SIZE`          | `packages/ui` の story の play     | corporate-site の画面で作る押せる要素。見た目の外に広げた押せる領域                                                                   |
+| `SPACING-SCALE`        | レビュー                           |                                                                                                                                       |
+| `LAYOUT-OVERFLOW`      | レビュー                           |                                                                                                                                       |
+| `MOTION-TOKEN`         | レビュー                           |                                                                                                                                       |
+| `MOTION-REDUCE`        | `check-utilities.mjs` とレビュー   | `shared.css` の止め方が動きを止めるか。`design-system-allow` で外した JavaScript の条件。クラスの名前を文字列の連結で組み立てた書き方 |
 
 ## 画面を作るときの手順
 
@@ -163,6 +163,7 @@ DADS の指針から外れる規則は、この節に並べない。その規則
 | `node scripts/check-raw-values.mjs`                                                                                        | 画面のコードの色の値とプリミティブトークンの名前                         | `COLOR-TOKEN`                                                                                   |
 | `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`                                                             | 画面のコードの、原則に反するユーティリティ。規則の ID がこの文書にあるか | `TEXT-MIN-SIZE`、`FOCUS-ONE`、`MOTION-REDUCE`。`SPACING-SCALE`、`MOTION-TOKEN` の規則はまだ無い |
 | `pnpm --filter @kufu/ui vrt:capture`                                                                                       | `packages/ui` の story の play と、a11y のアドオンの違反                 | `TARGET-SIZE`                                                                                   |
+| `pnpm check:css`                                                                                                           | `*.module.css` の書き方                                                  | `TEXT-MIN-SIZE`、`FOCUS-ONE`                                                                    |
 
 - トークンの JSON を直したら、`pnpm build:tokens` で `tokens.css` を作り直し、同じコミットに入れる。
 - 基準の画像と比べる確認（VRT）のコマンド、撮る環境、基準の画像の撮り直し方は、[context/testing.md](../../context/testing.md#vrt) にある。意図して見た目を変えたときは、基準の画像を撮り直し、同じ変更に入れる。

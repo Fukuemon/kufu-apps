@@ -11,6 +11,7 @@ export type Props = {
 };
 
 const { currentPath } = Astro.props;
+/** ページ内アンカーを除き、`href` が表示中のパスと一致するかを返す。 */
 const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
 ---
 
@@ -103,12 +104,14 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
   const menu = document.querySelector<HTMLElement>(".site-nav-menu");
 
   if (toggle && menu) {
+    /** モバイルのナビゲーションメニューを閉じ、トグルボタンの `aria-expanded` と `aria-label` を閉じた状態に戻す。 */
     const close = () => {
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "ナビゲーションを開く");
       menu.dataset["open"] = "false";
     };
 
+    /** モバイルのナビゲーションメニューを開き、トグルボタンの `aria-expanded` と `aria-label` を開いた状態にする。 */
     const open = () => {
       toggle.setAttribute("aria-expanded", "true");
       toggle.setAttribute("aria-label", "ナビゲーションを閉じる");

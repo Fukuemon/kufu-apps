@@ -2,11 +2,16 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "workspaces": {
     ".": {
+      "entry": ["scripts/lint/plugin.mjs"],
       "project": ["scripts/**/*.{mjs,mts}"],
       "ignoreDependencies": ["http-server", "reg-cli"]
     },
     "e2e": {
-      "entry": ["lint/plugin.mjs", "screens/screen-map.mts"],
+      "entry": [
+        "lint/plugin.mjs",
+        "screens/screen-map.mts",
+        "computed-style/compare.mts"
+      ],
       "project": ["**/*.{ts,mjs,mts}"],
       "ignore": ["screens/helpers/**"]
     },
@@ -27,7 +32,7 @@
       "ignore": ["scripts/__fixtures__/**"]
     },
     "packages/ui": {
-      "project": ["src/**/*.{ts,tsx,css}"]
+      "project": ["src/**/*.{ts,tsx,css}", ".storybook/**/*.{ts,css}"]
     }
   },
   "ignoreBinaries": ["terraform"],

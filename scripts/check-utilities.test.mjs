@@ -12,7 +12,7 @@ const script = fileURLToPath(new URL("./check-utilities.mjs", import.meta.url));
 const UI = "packages/ui/src";
 const SITE = "apps/corporate-site/src";
 
-// files の { 相対パス: 中身 } を一時のディレクトリに書き、そこで script を流す。TARGETS の 2 つの置き場は、いつも作る
+/** `files` の `{ 相対パス: 中身 }` を一時ディレクトリへ書き出し、`check-utilities.mjs` を実行する。`TARGETS` の 2 箇所は毎回作る。 */
 const run = (files, args = []) => {
   const dir = mkdtempSync(join(tmpdir(), "check-utilities-"));
   for (const target of [UI, SITE])
@@ -307,10 +307,10 @@ await test("動きを減らす設定の条件を、MOTION-REDUCE と一緒に出
   assert.match(r.stdout, /7 か所/);
 });
 
-await test("トークンの層の動きの止め方と、動きのユーティリティは MOTION-REDUCE で 0", () => {
+await test("共有の CSS のフォーカスの表示と動きの止め方、動きのユーティリティは 0", () => {
   const r = run({
-    "packages/ui/src/tokens/theme.css":
-      "@media (prefers-reduced-motion: reduce) {\n  * {\n    animation: none !important;\n  }\n}\n",
+    "packages/ui/src/styles/shared.css":
+      "@utility focus-ring {\n  &:focus-visible {\n    outline: 4px solid;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  * {\n    animation: none !important;\n  }\n}\n",
     [`${UI}/a.tsx`]: '<div className="transition-opacity animate-none" />\n',
   });
   assert.equal(r.status, 0, r.stdout + r.stderr);
