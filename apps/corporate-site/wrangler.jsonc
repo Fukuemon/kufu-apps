@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker 名は infra/cloudflare/vars.tf の worker_name と一致させる
+  "name": "kufu-corporate-site",
+  "compatibility_date": "2026-12-25",
+  // 静的アセットのみの配信のため main は置かない（/api/contact 実装時に追加する）
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  // observability・workers_dev・preview_urls は Wrangler の管轄として明示する
+  // （docs/adr/infra-monorepo-workers-terraform-wrangler.md）
+  "observability": {
+    "enabled": true,
+  },
+  // 配信先は Terraform が管理する custom domain に限る
+  "workers_dev": false,
+  "preview_urls": false,
+  // Workers Previews（wrangler preview）用の設定。変数や binding が増えたときにここへ書く
+  "previews": {},
+}
