@@ -20,16 +20,10 @@
         "src/pages/**/*.astro",
         ".storybook/{main,preview}.ts",
         "src/**/*.stories.@(ts|tsx)",
-        "src/{components,features,layouts,shared}/**/*.astro",
-        "scripts/*.mjs"
+        "src/{features,layouts,shared}/**/*.astro"
       ],
-      "project": [
-        "src/**/*.{astro,ts,css}",
-        "scripts/**/*.{mjs,ts}",
-        "public/**/*"
-      ],
-      "ignoreDependencies": ["sharp"],
-      "ignore": ["scripts/__fixtures__/**"]
+      "project": ["src/**/*.{astro,ts,css}", "public/**/*"],
+      "ignoreDependencies": ["sharp"]
     },
     "packages/ui": {
       "project": ["src/**/*.{ts,tsx,css}", ".storybook/**/*.{ts,css}"]

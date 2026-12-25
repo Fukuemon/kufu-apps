@@ -7,7 +7,6 @@ governs:
   - apps/
   - packages/
   - .dependency-cruiser.cjs
-  - apps/corporate-site/scripts/check-section-boundary.mjs
 verified_commit: 024faa45b95265c6ffe7a383092ea28f915ad08b
 ---
 
@@ -41,22 +40,23 @@ ADR: [デザインの基準を実装にする](../docs/adr/design-source-of-trut
 
 ### app の中の層
 
-Astro の app は、`content`、section、`shared/ui/`、`layouts/`、`pages` に分ける。  
-`site-home` の section は `components/sections/<section>/` の 1 階層に並べ、取扱製品とお問い合わせは `features/<画面 ID>/` に置く。  
-IA を変えてもディレクトリを動かさずに済むよう、構造をページの構成から切り離すためである。  
+Astro の app は、`features/`、`infrastructure/`、`domain/`、`shared/` の 4 つの層と、層の外の `pages/`、`layouts/`、`content.config.ts` に分ける。  
+層ごとに置くものと import してよい向きは [層と置き場](conventions/code-layers.md) にある。  
+機能は画面ごとに `features/<画面 ID>/` に置き、`site-home` の下だけを section ごとの `features/site-home/<section>/` に分ける。  
+どの画面の一部かを、ディレクトリから読めるようにするためである。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
-ロジックと UI は、`content` 層、section assembly、presentation の 3 つで分ける。  
+ロジックと UI は、`content.ts`、section assembly、presentation の 3 つで分ける。  
 末端のコンポーネントごとに Container を被せない。
 
-- `content` 層は、`src/content/<feature>.ts` か Content Collection に置き、表示する内容と静的なデータを持つ。業務の事実は `src/domain/`、Content Collection のデータと読み取りの関数は `src/infrastructure/` に置く（[層と置き場](conventions/code-layers.md)）。
+- `content.ts` は、画面の文言と静的なデータを持つ。`site-home` では section のディレクトリごとに置く。業務の事実は `src/domain/`、Content Collection のデータと読み取りの関数は `src/infrastructure/` に置く。
   - CMS や API へ差し替えるときの境界になる。
 - section assembly は `<Feature>Section.astro` で、section の単位で 1 つ作る。
-  - `content` 層から取得し、presentation の props へ整形し、section の中の layout を組む。
+  - `content.ts`、domain、infrastructure から取得して presentation の props へ整形する。section の中の layout も組む。
 - presentation は `<Component>.astro` で、props だけで描画を完結させる。
   - Storybook の story の主な対象になる。
-- `shared/ui/` は、業務の知識を持たず複数の section が使う site のコンポーネントを持つ。`layouts/` は、全ページの layout、ヘッダー、フッター、問い合わせの帯を持つ。
-- `src/pages/*.astro` は、URL と param の取得、ページの layout の組み立て、section の呼び出し、head と metadata を担う。
+- `shared/ui/` は、業務の知識を持たず、複数の機能か `site-home` の複数の section が使う site のコンポーネントを持つ。`layouts/` は、全ページの layout、ヘッダー、フッター、問い合わせの帯を持つ。
+- `src/pages/*.astro` は、URL と param の取得、ページの layout の組み立て、画面のコンポーネントの呼び出し、head と metadata を担う。
   - Astro の file-based routing を使う。Next.js App Router の route segment colocation は前提にしない。
 
 `packages/ui` に置いてよいのは、Base だけで意味が通る共有の primitive と共有のパターンである。  
@@ -79,29 +79,22 @@ package の間の依存の向きは次のとおり。
 - 循環する依存、宣言していない依存、devDependency の実行時のコードへの流入を禁じる。
   - チェックはルートの `.dependency-cruiser.cjs` が行う。
 
-app の中のコンポーネントの依存は、`pages` → section の `index.ts` → `shared/ui/` → `@kufu/ui` の 1 方向にする。  
+app の中の依存の向きは、[層と置き場](conventions/code-layers.md) の表のとおりにする。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
-- `pages` から section の内部のファイルを直接 import しない。各 section の `index.ts` を通す。
-  - ディレクトリを指定した named import（`.../sections/hero`）で書き、`.../hero/index` や `.../hero/index.ts` は書かない。チェックを単純に保つため、形式を 1 つに固定する。
-- section の間で import しない。`index.ts` を通しても禁じる。
+- `pages` は、画面のコンポーネントを再輸出する機能の `index.ts` と、ページが渡す文言の `content.ts` だけを import する。
+- 機能の間と、`site-home` の section の間で import しない。
   - 共有が要るコンポーネントは、app の中なら `shared/ui/` へ、複数の app なら `packages/ui` へ移す。
-- `shared/ui/` から `sections/` へ依存しない。
-- 各 section の `index.ts` は Section のコンポーネントだけを再輸出する。
-- 同じ section の中の参照は、story を含めて自由にする。
 
-app の中の依存の向きは、`apps/corporate-site/scripts/check-section-boundary.mjs` がチェックする。  
-dependency-cruiser と oxlint はどちらも `.astro` を解析しないためである。
+app の中の依存の向きは、fvsa の lint の規則がチェックする。規則に渡す値、実行する場所、lint で止まらずレビューで確認する項目は、[層と置き場](conventions/code-layers.md#lint-rule-options) にある。
 
-- チェックは、上の 4 つ（`pages` から内部、section の間、`shared/ui/` から `sections`、`index.ts` の公開面）を対象にする。
-- 対象の拡張子、構文、既知の非検出の範囲は、スクリプトと fixture のテストを正とする。
 - dependency-cruiser は、`.ts` と `.js` の層の package の境界、循環、宣言していない依存を受け持つ。
-- チェックは corporate-site の `check` に含め、ルートの `pnpm check`、lefthook の pre-commit、CI の 3 か所で実行する。
+- lint の規則は、ルートの `pnpm check`、lefthook の pre-commit、CI の 3 か所で実行する。
   - pre-commit は `--no-verify` で飛ばせるので、必ず通すチェックは CI である。
 
 層ごとに、してはいけないことは次のとおり。
 
-- `content` 層は、JSX と markup を持たない。トークンとスタイルを直接持たない。
+- `content.ts` は、JSX と markup を持たない。トークンとスタイルを直接持たない。
 - section assembly を、Storybook の主な対象にしない。
 - props を渡すだけの薄いラッパーを、末端のコンポーネントごとに作らない。
 - presentation は、次のことをしない。
@@ -139,7 +132,7 @@ ADR: [corporate-site の island の方針](../docs/adr/corporate-site-island-pol
 - React の app では、URL を状態の一部として扱い、TanStack Router の route の状態に置く。
   - URL で表せる状態を、client の状態（Zustand など）でグローバルに持たない。
   - server の状態、client の状態、URL の状態を分けて扱う。標準の候補は [CMS の Design Doc](../docs/design/features/cms/DesignDoc.md) にある。
-- corporate-site の表示する内容は、`content` 層が持つ。
+- corporate-site の表示する内容は、`content.ts`、`domain/`、`infrastructure/` が持つ。
 - 環境変数は、build-time に閉じるものと実行時に参照するものを分けて扱う。
 - シークレットを client の bundle に含めない。置き場は [operations.md](operations.md#secrets) にある。
 - 問い合わせフォームの内容は、アプリ側（Workers）で永続化しない。DB、ストレージ、ログに残さず、メールで通知するだけにする。
@@ -164,12 +157,12 @@ ADR: [corporate-site の island の方針](../docs/adr/corporate-site-island-pol
 ### 新しいコンポーネント
 
 - 画面とコンポーネントのコードを書く前に、`packages/ui/DESIGN.md` と `packages/ui/design/` の 3 つの文書を全て読む。
-- 新しいコンポーネントは、まず section の中に置く。
-- app の中で複数の section が使うものは、`shared/ui/` へ移す。
+- 新しいコンポーネントは、まず使う機能のディレクトリに置く。`site-home` では section のディレクトリに置く。
+- 複数の機能か、`site-home` の複数の section が使うものは、`shared/ui/` へ移す。
 - 複数の app で使うものは、`packages/ui` へ移す。
   - `packages/ui` へ移したコンポーネントは Storybook の story を持つ。必須の story は [testing.md](testing.md#required-tests) にある。
 - `shared/ui/` と `layouts/` には、1 コンポーネントにつき 1 ディレクトリを作らず、ファイルを平らに並べる。`index.ts` を置かない。
-- section の中も平らに並べ、`internal/` のようなサブディレクトリを作らない。
+- 機能と section のディレクトリの中も平らに並べ、`internal/` のようなサブディレクトリを作らない。
 - 各 app で UI を独自に作らない。
 - 共有していない utility の関数を散在させない。
 
@@ -183,13 +176,13 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 3. 要るトークンが無いときは、画面のコードに値を書かず、セマンティックトークンに足す。使っていない名前は足さない。移行のために先に足すものは除く。
 4. 新しいコンポーネントは、React とネイティブの HTML の要素で `packages/ui` に足す。ネイティブの要素で足りない操作の UI が要るときは、そのコンポーネントだけライブラリを比べて決め、入れたコンポーネントは island にする。
 
-### content 層の方式
+### 内容の置き方
 
-content 層の方式は、内容の性質で選ぶ。  
+内容の置き方は、内容の性質で選ぶ。  
 全面を Content Collections にも、全面を素の TypeScript にもしない。
 
-- このページだけの固定の文言は、素の `content/<feature>.ts` に置く。
-  - 1 つだけのもの、数が固定のもの、layout と強く結びつくものが当たる。例は Hero のコピー、Business の feature、連絡先。
+- このページだけの固定の文言は、使う画面の `content.ts` に置く。
+  - 1 つだけのもの、数が固定のもの、layout と強く結びつくものが当たる。例は Hero のコピー、Business の feature。
 - 同じ形のエントリが並び、増減し、個別のページや絞り込みや CMS への移行の候補になるものは、Astro Content Collections に置く。
   - 例は ProductCategory、CategoryMakers。
 - Content Collection は、要る feature を実装するときに `src/content.config.ts` に loader を定義する。空の collection を先に作らない。
@@ -197,8 +190,8 @@ content 層の方式は、内容の性質で選ぶ。
 
 実装の中に値を直接書くかは、次の 3 つで決める。
 
-1. 文言とリスト: `content` 層に置く。コンポーネントの中に直接書かない。story の fixture は除く。
-2. 繰り返し使う値（数値、URL、閾値）: 定数にする。内容に由来するなら `content` 層に、表示のロジックに由来するなら section の中の定数に置く。
+1. 文言とリスト: `content.ts` に置く。業務の事実は `src/domain/` に置く。コンポーネントの中に直接書かない。story の fixture は除く。
+2. 繰り返し使う値（数値、URL、閾値）: 定数にする。内容に由来するなら `content.ts` か `src/domain/` に、表示のロジックに由来するなら section の中の定数に置く。
 3. スタイルの値: セマンティックトークンだけを参照する。規則は [conventions.md](conventions.md#スタイリングの共有と書き方) にある。
 
 `aria-label`、`alt`、sr-only のような機能の文言と、1 か所だけで使う一時的な値は、直接書いてよい。  
@@ -210,16 +203,16 @@ content 層の方式は、内容の性質で選ぶ。
 
 | 対象           | 置き場                      | 規則                                                                                                                                                                                                                                      |
 | -------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 文言           | `src/content/<feature>.ts`  | ページと section の見出し、リード、ボタンの文言、キャプションを、コンポーネントに直接書かない。改行が描画に出る文言は、`\n` を含む文字列で持つ                                                                                            |
+| 文言           | 使う画面の `content.ts`     | ページと section の見出し、リード、ボタンの文言、キャプションを、コンポーネントに直接書かない。改行が描画に出る文言は、`\n` を含む文字列で持つ                                                                                            |
 | 連絡先         | `src/domain/contact.ts`     | 電話、FAX、メールの値を、このファイルの 1 か所だけに書く。受付時間もここに置く。リンク（`tel:`、`mailto:`）と「TEL … ／ FAX …」の行は、`contactInfo` から組む。ほかのファイルに値を書かない                                               |
 | ナビの項目     | `src/layouts/navigation.ts` | ヘッダーとフッターが読む。項目の追加、並べ替え、リンク先の変更は、このファイルだけを直す。ヘッダーの項目は `data-testid` を持つ                                                                                                           |
-| section の番号 | 番号を並べる側              | section を並べるページ（`src/pages/*.astro`）が props で渡す。section と `content` 層は、番号を持たない                                                                                                                                   |
+| section の番号 | 番号を並べる側              | section を並べる `features/site-home/SiteHome.astro` が props で渡す。section と `content.ts` は、番号を持たない                                                                                                                          |
 | 問い合わせの帯 | `layouts/ContactBand.astro` | 複数の route に出るので、`layouts/` に 1 つだけ置き、ページが呼ぶ。section の中に帯を作らない。見出しとリードはページが渡し、ボタン、電話、受付時間は `domain/contact.ts` から、ボタンの文言は `layouts/contact-band-content.ts` から読む |
 | reveal の対象  | 要素の `data-reveal` 属性   | 現れる動きの対象は、この属性 1 つで指す。クラスの名前を `BaseLayout.astro` の script と `components.css` に並べない                                                                                                                       |
-| 写真           | `content` 層の `id`         | section が、配列の順でなく、`features` の `id` をキーにして画像を引く                                                                                                                                                                     |
+| 写真           | `content.ts` の `id`        | section が、配列の順でなく、`features` の `id` をキーにして画像を引く                                                                                                                                                                     |
 
-- 番号の並びは「ページが持つ」ことで決まる。section を並べ替えるときも、足すときも、直すのはページだけにする。
-- 項目の中の連番（`features[].number`、フローの `step`）は、その項目の内容の一部なので、`content` 層に置く。
+- 番号の並びは `SiteHome.astro` が持つ。section を並べ替えるときも、足すときも、番号を直すのは `SiteHome.astro` だけにする。
+- 項目の中の連番（`features[].number`、フローの `step`）は、その項目の内容の一部なので、`content.ts` に置く。
 - 問い合わせのフォームの項目の文言は、フォームを実装する issue の範囲なので、今は section に直接書いている。
 
 ### スタイルのファイル

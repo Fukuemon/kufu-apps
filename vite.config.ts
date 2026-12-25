@@ -126,9 +126,7 @@ export default defineConfig({
       },
       {
         // 層の向き、機能の境界、置き場を止める（docs/adr/corporate-site-fvsa-layers.md）
-        files: [
-          "apps/corporate-site/src/{features,infrastructure,domain,shared,pages}/**/*.{ts,tsx,astro}",
-        ],
+        files: ["apps/corporate-site/src/**/*.{ts,tsx,astro,js,jsx,mjs,mts}"],
         rules: {
           "fvsa/layer-dependencies": ["error", fvsaOptions],
           // ページから機能の内部のコンポーネントへの import を止める。組み立ての場所は、機能の .astro を index.ts を通して読む
