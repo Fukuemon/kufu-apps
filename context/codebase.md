@@ -7,7 +7,6 @@ governs:
   - apps/
   - packages/
   - .dependency-cruiser.cjs
-  - vite.config.ts
 verified_commit: 024faa45b95265c6ffe7a383092ea28f915ad08b
 ---
 

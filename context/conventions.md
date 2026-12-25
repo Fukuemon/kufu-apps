@@ -50,6 +50,7 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
   - 乱用せず、先に Domain、Base、Case で表せないかを確認する。
 
 feature は `Domain + Case` を基本に切る。  
+corporate-site の機能は、画面ごとに画面 ID で切る。詳細は [層と置き場](conventions/code-layers.md) にある。  
 corporate-site のような静的なサイトでは、route、section、内容のまとまりが実装の単位になる場合がある。
 
 - 一覧の表示が feature の主な価値なら、feature の側に置く。

@@ -7,6 +7,8 @@ governs:
   - apps/corporate-site/src/
   - scripts/lint/fvsa-plugin.mjs
   - scripts/lint/fvsa-rule.mjs
+  - vite.config.ts
+verified_commit: unverified
 ---
 
 # 層と置き場
@@ -75,3 +77,8 @@ lint では検出できないため、レビューで確認する項目は次の
 - `site-home` の配下のディレクトリに `index.ts` を置かないこと
 - ページが `site-home` の配下のディレクトリの `content.ts` を import しないこと
 - ページが、機能の `index.ts` と `content.ts` のほかの `.ts` を import しないこと
+- `layouts/` が `pages/` を import しないこと
+- `layouts/` が、機能の `index.ts` と、機能の中の `.ts` を import しないこと
+  - 例外は、story が画面の `content.ts` を import すること。今の `ContactBand.stories.ts` が当てはまる。
+- `pages/` と `layouts/` が、機能の中の `.astro` を `import type` で読み込まないこと
+- `site-home` の下のテストが、親と兄弟のディレクトリを import しないこと
