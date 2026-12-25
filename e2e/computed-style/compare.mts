@@ -11,10 +11,11 @@
  *     --out は違いの一覧の書き出し先で、既定は .ai-out/computed-style/report.json である。
  *
  * 比べるもの: サイトの全てのページと、Storybook の story と MDX のページを、WIDTHS の幅で比べる。
- * 状態は、読み込んだ直後、下まで送って戻した後、下の端、動きを減らす設定、要素ごとの hover とフォーカス、
+ * 状態は、読み込んだ直後、動きを減らす設定、画面に入ると現れる要素が全て現れた状態、下の端、要素ごとの hover とフォーカス、
  * 開いたメニュー、details の開閉を入れ替えた状態、検索で 1 件も無い状態である。
  * 比べないもの: カスタムプロパティ、::-webkit- で始まる疑似要素、複数の要素を同時に hover した状態、
  * :active、要素を足したり消したりする JavaScript の操作のうち上に無いもの。
+ * 画面に入ると現れる要素は、動きを減らす設定で読み込み直して全て現れた状態にする。
  *
  * 終了コード: 0 は違いが無い、1 は違いがある、2 は引数か保存先が正しくないか、ページを開けない
  */
@@ -77,7 +78,7 @@ type Difference = {
   after: string;
 };
 
-type Side = { page: Page; cdp: CDPSession; pathOf: PathOf };
+type Side = { page: Page; cdp: CDPSession; url: string; pathOf: PathOf };
 
 type Result = { reads: number; mismatched: number; details: Difference[] };
 
@@ -277,7 +278,7 @@ async function compareTarget(
     const cdp = await context.newCDPSession(page);
     await cdp.send("DOM.enable");
     await cdp.send("CSS.enable");
-    return { page, cdp, pathOf: await createPathOf(page) };
+    return { page, cdp, url, pathOf: await createPathOf(page) };
   };
 
   try {
@@ -385,17 +386,21 @@ async function compareTarget(
     };
 
     await read("load");
-    await both(({ page }) => scrollThrough(page));
-    await read("revealed");
-    await both(({ page }) => scrollTo(page, Number.MAX_SAFE_INTEGER));
-    await read("bottom");
-    await both(({ page }) => scrollTo(page, 0));
-    await both(({ page }) => page.emulateMedia({ reducedMotion: "reduce" }));
+
+    // 現れる動きは通知の順で結果が変わるので、動きを減らす設定で読み込み直して、全て現れた状態にする
+    await both(async (side) => {
+      await side.page.emulateMedia({ reducedMotion: "reduce" });
+      await openPage(side.page, side.url, target.kind);
+      side.pathOf = await createPathOf(side.page);
+    });
     await read("reduced-motion");
     await both(({ page }) =>
       page.emulateMedia({ reducedMotion: "no-preference" }),
     );
-    await both(({ page }) => settle(page));
+    await read("revealed");
+    await both(({ page }) => scrollTo(page, Number.MAX_SAFE_INTEGER));
+    await read("bottom");
+    await both(({ page }) => scrollTo(page, 0));
     await interact("");
 
     const toggle = '[aria-controls][aria-expanded="false"]';
@@ -482,19 +487,9 @@ async function openPage(
   await settle(page);
 }
 
-/** 画面の高さずつ下まで送り、表示のきっかけを全て起こしてから、上の端に戻す。 */
-async function scrollThrough(page: Page): Promise<void> {
-  const { height, step } = await page.evaluate(() => ({
-    height: document.documentElement.scrollHeight,
-    step: window.innerHeight,
-  }));
-  for (let top = 0; top < height; top += step) await scrollTo(page, top);
-  await scrollTo(page, 0);
-}
-
 /**
  * 指定の位置へ送り、IntersectionObserver の通知が届くまで待つ。
- * 通知の順で状態が変わる画面があるので、描画を 2 回待ってから、さらに 100 ミリ秒待つ。
+ * 描画を 2 回待ってから、さらに 100 ミリ秒待つ。
  */
 async function scrollTo(page: Page, top: number): Promise<void> {
   await page.evaluate(async (position) => {
