@@ -83,6 +83,21 @@ jobs:
       - name: Dependency cruiser
         run: pnpm depcruise
 
+  # infra/ の書式と構文を credential なしで検査する。
+  infra:
+    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.14.3
+          terraform_wrapper: false
+      - name: Infra check
+        run: pnpm infra:check
+
   # Playwright 公式 image を container で使う (公式推奨)。ブラウザと system 依存が同梱で、
   # playwright install --with-deps を省ける。版が @playwright/test と違えばブラウザが
   # 見つからず失敗するため、取り違えは黙って通らない。
