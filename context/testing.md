@@ -84,13 +84,13 @@ ADR: [VRT の方針](../docs/adr/visual-regression-testing-policy.md)
 
 ## Mocking and Test Data
 
-Cloudflare Pages Functions か Workers を伴う feature は、ローカルの E2E の実行環境と Cloudflare の実行環境の違いを前提に、確認する範囲を分ける。
+Cloudflare Workers を伴う feature は、ローカルの E2E の実行環境と Cloudflare の実行環境の違いを前提に、確認する範囲を分ける。
 
 - Playwright の E2E は、導線、表示、client の分岐を確認する。
   - 外部への送信と実際のメールの送信を避けるため、同一オリジンの API は route の intercept で fixture にする。
   - fixture は、feature の Design Doc の API とエラーの契約に従い、成功、validation のエラー、セキュリティのエラー、rate limit、外部への送信の失敗などの主な分岐を固定する。
 - Workers の validation、セキュリティ、error code の対応づけは、Vitest の unit test で確認する。
-- Cloudflare Pages Functions と、実際の secret と外部のサービスの結線は、preview deployment で手で smoke test をする。
+- Cloudflare Workers と、実際の secret と外部のサービスの結線は、Cloudflare Workers の Preview で手で smoke test をする。
   - CI の E2E を Cloudflare の実行環境に依存させない。
 - story は固定の props と fixture で状態の差を表す。本番の secret、実際の送信、外部の API の呼び出しを伴う story を作らない。
 

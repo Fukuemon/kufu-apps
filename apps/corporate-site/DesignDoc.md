@@ -259,7 +259,7 @@ sequenceDiagram
 次の観点で確認する。
 
 - `apps/corporate-site` をビルドできる。
-- Cloudflare Pages の preview deployment で、主なページを表示できる。
+- Cloudflare Workers の Preview で、主なページを表示できる。
 - 主なページと問い合わせへの導線を、Playwright で確認できる。
 - Astro のページに、不要な React の island と client directive が増えていない。
 

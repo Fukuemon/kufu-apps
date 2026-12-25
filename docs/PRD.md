@@ -95,7 +95,7 @@ How Might We: 実装の前に、設計、ADR、context の基準の文書を確�
 flowchart LR
     Visitor["訪問者<br/>調達、保全、購買の担当者と見込み顧客"] -->|"取扱領域と連絡先を閲覧"| Site["Kufu コーポレートサイト"]
     Operator["内容を更新する担当者<br/>Kufu の側の担当者"] -->|"掲載する内容を更新して確認"| Site
-    Site -->|"静的なサイトを配信"| CF["Cloudflare Pages と CDN"]
+    Site -->|"静的なサイトを配信"| CF["Cloudflare Workers と CDN"]
 ```
 
 ### コーポレートサイト
@@ -185,10 +185,8 @@ package の境界の違反は、リポジトリのチェック（`pnpm depcruise
     - React の app の標準の候補について、最新版の API と React Compiler への対応を確認している。候補は [CMS の Design Doc](design/features/cms/DesignDoc.md) にある。
 - コーポレートサイトの内容を更新する責務を誰が持ち、どう承認するか。
   - Kufu の owner が、最初の運用を始める前に決める。CMS を入れるまでは、リポジトリの基準の文書と pull request のレビューで運用する。
-- 基盤のリポジトリと app のリポジトリの変更を、互いに参照してレビューする流れをどうするか。
-  - 開発者と基盤の owner が、本番の公開の前に決める。Cloudflare Pages と Terraform の変更を、どう相互に参照するかを決める。
-- Cloudflare Pages の preview と production に結びつく domain、branch、secret の運用の規則をどうするか。
-  - 開発者と基盤の owner が、本番の公開の前に決める。いまの取り決めは [context/operations.md](../context/operations.md) にある。
+- Cloudflare Workers の本番と Preview に割り当てる独自ドメインをどれにするか。
+  - Kufu の owner が、公開と本番切替の前に決める。基盤と運用の取り決めは [context/operations.md](../context/operations.md) にある。
 
 ### Risks
 

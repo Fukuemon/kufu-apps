@@ -45,6 +45,8 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 - `@astrojs/react`: React のコンポーネントを Astro で描画する。使い方は [codebase.md](codebase.md#react-island-の境界) にある。
 - lefthook: Git のフックからチェックを実行する。
 - textlint: Markdown の文章をチェックする。
+- Terraform: `infra/` の Cloudflare 基盤をコードで管理する。provider のバージョンは `infra/*/.terraform.lock.hcl` に固定する。
+- Wrangler: `apps/corporate-site` の Cloudflare Workers への配信と Preview に使う。バージョンは `apps/corporate-site/package.json` にある。
 
 使う前に先に決めておく候補は次のとおり。
 
@@ -70,6 +72,9 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 - `pnpm vrt:route`: route の VRT を Playwright の公式の container で実行する。baseline の撮り直しは `pnpm vrt:route:update` を使う。
 - `pnpm knip && pnpm depcruise`: リポジトリの健全さをチェックする。
 - `pnpm check:specs`: close した issue の spec が残っていないかを確認する。実行の時期は [conventions.md](conventions.md#チェックの実行点) にある。
+- `pnpm infra:check`: `infra/` の書式（`terraform fmt -check`）と構文（`terraform validate`）を credential なしで確認する。
+- `pnpm infra:init` / `pnpm infra:plan` / `pnpm infra:apply`: `infra/cloudflare/` に対して Terraform を実行する。
+- `pnpm infra:bootstrap:init` / `pnpm infra:bootstrap:apply`: 初回に手元で `infra/bootstrap/`（state 用の R2 バケット）を実行する。
 - 依存の追加: `pnpm --filter @kufu/<module> add <package>` を使う。
 
 テストのコマンドの使い分けは [testing.md](testing.md) にある。

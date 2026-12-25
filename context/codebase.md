@@ -25,6 +25,10 @@ app や feature の中で閉じる UI と utility は、その中に置く。
 複数の app か feature で再利用することがはっきりした時点で、`packages/*` が公開するエントリポイントへ移す。  
 移す条件は [Placement Rules](#placement-rules) にある。
 
+Cloudflare の基盤を管理する Terraform のコードは、リポジトリ直下の `infra/`（`infra/bootstrap/` と `infra/cloudflare/`）に置く。  
+`infra/` は `apps/` や `packages/` から import せず、アプリのコードとも混ぜない。  
+ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](../docs/adr/infra-monorepo-workers-terraform-wrangler.md)
+
 デザインシステムの資産は、資産の種類ごとに置き場と移す条件を決める。  
 ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)
 
@@ -241,7 +245,7 @@ content 層の方式は、内容の性質で選ぶ。
 
 ### Edge API
 
-Cloudflare Pages Functions か Workers で app の API を足すときは、次に従う。  
+Cloudflare Workers で app の API を足すときは、次に従う。  
 endpoint ごとの request、response、error code は feature の Design Doc が持つ。  
 問い合わせフォームの契約とセキュリティの規則は [問い合わせフォームの Design Doc](../docs/design/features/contact-form/DesignDoc.md) にある。
 
