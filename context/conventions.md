@@ -21,7 +21,7 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
 - コンポーネントのファイルの名前は PascalCase にする。例は `Button.tsx`、`UserCard.tsx`。
 - presentation のコンポーネントに `Presentation` の接尾辞を付けない。`<Component>.astro` がそのまま presentation である。
 - section の名前は、route の名前ではなくドメインで付ける。
-  - 1 つのドメインが複数の section を持つときは、接頭辞で表す。例は `products-category`、`products-detail`。
+  - 1 つのドメインが複数の section を持つときは、接頭辞で表す。例は `products-category`。
 
 ### コンポーネントの名前の組み方
 
@@ -50,6 +50,7 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
   - 乱用せず、先に Domain、Base、Case で表せないかを確認する。
 
 feature は `Domain + Case` を基本に切る。  
+corporate-site の機能は、画面ごとに画面 ID で切る。詳細は [層と置き場](conventions/code-layers.md) にある。  
 corporate-site のような静的なサイトでは、route、section、内容のまとまりが実装の単位になる場合がある。
 
 - 一覧の表示が feature の主な価値なら、feature の側に置く。
@@ -64,10 +65,12 @@ title は物理的な配置から機械的に決め、story を作るときに�
 - app の story: `Sections/<Section>/<Component>` か `Common/<Component>`
 - `packages/ui` の story: `コンポーネント/Base/<名前>`。はじめにとトークンのページを含む題の決め方は、[カタログの文書](../packages/ui/design/catalog.md#題の決め方) にある。
 - `<Section>` は、section のディレクトリの名前（kebab-case）を PascalCase にしたものにする。例は `products-category` から `ProductsCategory`。ほかの変換の規則は使わない。
+  - 例外は 2 つある。`features/product-list/` の `<Section>` は `ProductsDetail`、`features/contact-info/` の `<Section>` は `Contact` にする。title を変えると VRT の画像の名前が変わるためである。
 
 ## Comments
 
-コメントに書くことと書かないこと、使う言語は未定。
+- コメントは日本語で書く。
+- コメントには役割と条件と単位を書く。
 
 ## Documents
 
@@ -113,6 +116,7 @@ ADR: [workspace の package はソースを export し、ビルドの成果物�
     - `false` にするフラグ: `allowUnreachableCode`、`allowUnusedLabels`
     - モジュールと構文のフラグ（`true`）: `erasableSyntaxOnly`、`verbatimModuleSyntax`、`isolatedModules`、`allowImportingTsExtensions`
 - 整形と lint の設定は、ルートの `vite.config.ts` の `fmt` と `lint` に置く。ルートの `vp check` がリポジトリの全体を 1 回で確認する。
+  - ルートの `pnpm check` は、`vp check` の前に corporate-site の `astro sync` を実行する。型が無いと、`.ts` で読む `astro:content` が `any` になり、型の情報を使う規則が指摘するためである。
   - 型の情報を使う lint の規則には、`.astro` の frontmatter の違反を報告しないものがある。`.astro` では、`astro check` が通っても、その規則の違反が残ることがある。
   - 値の型を追う `no-unsafe` の規則は、型の注記の無い `.mjs` には掛けない。対象のファイルは `vite.config.ts` の `overrides` にある。
   - workspace の `check` の script は、その workspace だけのチェックを持つ。`@kufu/e2e` の `check` は、`e2e/` で `pnpm check` を流しても書き方の規則が掛かるよう、`vp check` を実行する。
@@ -126,11 +130,11 @@ ADR: [workspace の package はソースを export し、ビルドの成果物�
   - `dev`、`dev:corporate`、`build`、`typecheck`、`test` が当たる。
 - workspace は、自分に要る script だけを持つ。`pnpm -r` は、その script を持たない workspace を飛ばす。
 
-| workspace             | `check`                      | `typecheck`    | `test`        | `build`       |
-| --------------------- | ---------------------------- | -------------- | ------------- | ------------- |
-| `apps/corporate-site` | `check-section-boundary.mjs` | `astro check`  | `vp test run` | `astro build` |
-| `packages/ui`         | なし                         | `tsc --noEmit` | なし          | なし          |
-| `e2e`                 | `vp check`                   | `tsc --noEmit` | なし          | なし          |
+| workspace             | `check`    | `typecheck`    | `test`        | `build`       |
+| --------------------- | ---------- | -------------- | ------------- | ------------- |
+| `apps/corporate-site` | なし       | `astro check`  | `vp test run` | `astro build` |
+| `packages/ui`         | なし       | `tsc --noEmit` | なし          | なし          |
+| `e2e`                 | `vp check` | `tsc --noEmit` | なし          | なし          |
 
 - `packages/ui` は `build` を持たない。利用者のバンドラーがソースを変換する。
 - `packages/ui` の Storybook のテストは、ブラウザが要るので `test` に入れず、`vrt:capture` で流す。CI の test の job にはブラウザがない。
@@ -138,7 +142,7 @@ ADR: [workspace の package はソースを export し、ビルドの成果物�
   - corporate-site は `astro check`、packages と `e2e` は `tsc --noEmit` を実行する。ルートは `tsc` を実行しない。
   - package はソースを export するので、利用者の `typecheck` が、import した package のソースも一緒に確認する。
   - TypeScript の project references は入れない。CI の型のチェックが 60 秒を超えたときか、`dist/` を export する package ができたときに、入れるかを決め直す。
-- `check`、`knip`、`depcruise` は、package のタスクではなくリポジトリのタスクとして、ルートで直接実行する。`check` は `vp check` の後に `pnpm -r check` を実行する。
+- `check`、`knip`、`depcruise` は、package のタスクではなくリポジトリのタスクとして、ルートで直接実行する。`check` は、corporate-site の `astro sync`、`vp check`、デザインと CSS のチェック、`pnpm -r check` の順に実行する。
 - `e2e` と `vrt:route:run` は、ルートの script から `pnpm --filter @kufu/e2e` で、E2E の workspace の script を呼ぶ。
 - Storybook の起動はルートから対象へ委ねる。
   - `storybook` は共有と app の両方を並べて起動する。`storybook:ui` は `packages/ui` を、`storybook:corporate` は `apps/corporate-site` を対象にする。

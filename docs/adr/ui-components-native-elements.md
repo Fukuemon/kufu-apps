@@ -42,11 +42,11 @@
 
 - 出典: [BCD Design によるコンポーネントの分類](https://qiita.com/misuken/items/19f9f603ab165e228fe1)
 
-| 分類   | 置くもの                                                 | 配置先                                |
-| ------ | -------------------------------------------------------- | ------------------------------------- |
-| Base   | ドメインも場面も持たないコンポーネント                   | `packages/ui/src/base/<名前>/`        |
-| Case   | 場面を持ち、ドメインを持たないコンポーネント             | `packages/ui/src/case/<名前>/`        |
-| Domain | corporate-site の section と、app の共通のコンポーネント | `apps/corporate-site/src/components/` |
+| 分類   | 置くもの                                                 | 配置先                                                                                                        |
+| ------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Base   | ドメインも場面も持たないコンポーネント                   | `packages/ui/src/base/<名前>/`                                                                                |
+| Case   | 場面を持ち、ドメインを持たないコンポーネント             | `packages/ui/src/case/<名前>/`                                                                                |
+| Domain | corporate-site の section と、app の共通のコンポーネント | `apps/corporate-site/src/features/`、`apps/corporate-site/src/shared/ui/`、`apps/corporate-site/src/layouts/` |
 
 - `packages/ui` には、Base と Case だけを置く。Domain のコンポーネントは、今と同じく app に置く。
 - 最初に置くコンポーネントは、次のとおり。

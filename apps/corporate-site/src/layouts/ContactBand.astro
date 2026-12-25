@@ -1,0 +1,55 @@
+---
+import ContactCtaLink from "../shared/ui/ContactCtaLink.astro";
+import { contactBandContent } from "./contact-band-content.js";
+import { contactInfo } from "../domain/contact.js";
+
+export type Props = {
+  title: string;
+  lead: string;
+  "data-testid": string;
+};
+
+const { title, lead, "data-testid": testId } = Astro.props;
+---
+
+<section class="surface-inverse bg-surface-canvas text-text" data-element="問い合わせの帯" data-testid={testId}>
+  <div class="mx-auto grid w-full max-w-360 gap-8 px-5 py-16 sm:px-8 md:grid-cols-[1fr_auto] md:items-center md:gap-12 lg:px-14">
+    <div class="grid gap-3">
+      <h2 class="font-serif text-heading-32 md:text-heading-36 lg:text-heading-45 font-semibold leading-[1.45]">
+        {title}
+      </h2>
+      <p class="max-w-180 text-body leading-[1.8] text-text-inverse-secondary">
+        {lead}
+      </p>
+    </div>
+    <div class="grid gap-4 md:w-80">
+      <ContactCtaLink
+        href={contactBandContent.cta.href}
+        size="lg"
+        data-element="帯のお見積り・お問い合わせへのリンク"
+        data-kind="操作"
+        data-testid={`${testId}-contact`}
+      >
+        {contactBandContent.cta.label}{" "}
+        <span class="font-mono" aria-hidden="true">→</span>
+      </ContactCtaLink>
+      <a
+        class="focus-ring grid min-h-11 gap-1 rounded-4 border border-text px-5 py-3"
+        href={contactInfo.telHref}
+        data-element="帯の電話のリンク"
+        data-kind="操作"
+        data-testid={`${testId}-tel`}
+      >
+        <span class="font-mono text-eyebrow tracking-[0.16em] text-primary-soft">
+          {contactBandContent.telLabel}
+        </span>
+        <span class="font-mono text-heading-24 font-medium tracking-[0.06em]">
+          {contactInfo.tel}
+        </span>
+        <span class="text-caption text-text-inverse-secondary">
+          {contactBandContent.hours}
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

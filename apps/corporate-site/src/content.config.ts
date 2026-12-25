@@ -5,7 +5,7 @@ import { z } from "astro/zod";
 const sourceReferenceSchema = z.array(z.string().min(1)).min(1);
 
 const productCategories = defineCollection({
-  loader: file("./src/content/product-categories.json"),
+  loader: file("./src/infrastructure/product-categories.json"),
   schema: z.object({
     id: z.string().min(1),
     order: z.number().int().positive(),
@@ -18,7 +18,7 @@ const productCategories = defineCollection({
 });
 
 const categoryMakers = defineCollection({
-  loader: file("./src/content/category-makers.json"),
+  loader: file("./src/infrastructure/category-makers.json"),
   schema: z.object({
     id: z.string().min(1),
     categoryId: z.string().min(1),

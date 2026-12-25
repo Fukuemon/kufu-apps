@@ -6,13 +6,13 @@
 
 カタログの本体は `packages/ui` の Storybook である。corporate-site の Storybook は画面のカタログで、本体の Storybook の composition で同じサイドバーに並べる。
 
-| ページ         | 書くこと                                                                                                             | 配置先                                                                                                 |
-| -------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| はじめに       | 原則の ID と、アクセシビリティの基準の項目の一覧                                                                     | `packages/ui/src/docs/<名前>.mdx`                                                                      |
-| トークン       | 色、文字、余白と角丸                                                                                                 | `packages/ui/src/tokens/<名前>.mdx`                                                                    |
-| コンポーネント | コンポーネントごとの変種と状態の例。使う場面、使わない場面、キーボードの操作は、コンポーネントの文書の節の名前で指す | `packages/ui/src/base/<名前>/`、`packages/ui/src/case/<名前>/`                                         |
-| パターン       | コンポーネントを組み合わせた形。組み合わせの規則ができたときに足す                                                   | `packages/ui/src/patterns/`                                                                            |
-| 画面           | corporate-site の section と、app の共通のコンポーネント                                                             | `apps/corporate-site/src/components/sections/<section>/`、`apps/corporate-site/src/components/common/` |
+| ページ         | 書くこと                                                                                                             | 配置先                                                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| はじめに       | 原則の ID と、アクセシビリティの基準の項目の一覧                                                                     | `packages/ui/src/docs/<名前>.mdx`                                                                                       |
+| トークン       | 色、文字、余白と角丸                                                                                                 | `packages/ui/src/tokens/<名前>.mdx`                                                                                     |
+| コンポーネント | コンポーネントごとの変種と状態の例。使う場面、使わない場面、キーボードの操作は、コンポーネントの文書の節の名前で指す | `packages/ui/src/base/<名前>/`、`packages/ui/src/case/<名前>/`                                                          |
+| パターン       | コンポーネントを組み合わせた形。組み合わせの規則ができたときに足す                                                   | `packages/ui/src/patterns/`                                                                                             |
+| 画面           | corporate-site の section と、app の共通のコンポーネント                                                             | `apps/corporate-site/src/features/<画面 ID>/`、`apps/corporate-site/src/shared/ui/`、`apps/corporate-site/src/layouts/` |
 
 - ページの並びは、`packages/ui/.storybook/preview.ts` の `storySort` が決める。画面のカタログは composition の ref で、本体の story の後に並ぶ。
 - コンポーネントの状態の例には、コンポーネントの文書のそのコンポーネントの節に並べた状態を、全て story にする。
@@ -24,15 +24,18 @@
 
 題（story の title）は、ファイルの配置先から機械的に決め、story を作るときに分類を判断しない。
 
-| 配置先                                                                   | 題                                                                                                    |
-| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `packages/ui/src/docs/<名前>.mdx`                                        | `はじめに/<名前>`                                                                                     |
-| `packages/ui/src/tokens/<名前>.mdx`                                      | `トークン/<名前>`                                                                                     |
-| `packages/ui/src/base/<名前>/`                                           | `コンポーネント/Base/<名前>`                                                                          |
-| `packages/ui/src/case/<名前>/`                                           | `コンポーネント/Case/<名前>`                                                                          |
-| `packages/ui/src/patterns/<名前>.*`                                      | `パターン/<名前>`                                                                                     |
-| `apps/corporate-site/src/components/sections/<section>/<名前>.stories.*` | `Sections/<Section>/<名前>`。`<Section>` は、ディレクトリの名前（kebab-case）を PascalCase にしたもの |
-| `apps/corporate-site/src/components/common/<名前>.stories.*`             | `Common/<名前>`                                                                                       |
+| 配置先                                                                  | 題                                                                                                    |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `packages/ui/src/docs/<名前>.mdx`                                       | `はじめに/<名前>`                                                                                     |
+| `packages/ui/src/tokens/<名前>.mdx`                                     | `トークン/<名前>`                                                                                     |
+| `packages/ui/src/base/<名前>/`                                          | `コンポーネント/Base/<名前>`                                                                          |
+| `packages/ui/src/case/<名前>/`                                          | `コンポーネント/Case/<名前>`                                                                          |
+| `packages/ui/src/patterns/<名前>.*`                                     | `パターン/<名前>`                                                                                     |
+| `apps/corporate-site/src/features/site-home/<section>/<名前>.stories.*` | `Sections/<Section>/<名前>`。`<Section>` は、ディレクトリの名前（kebab-case）を PascalCase にしたもの |
+| `apps/corporate-site/src/features/product-list/<名前>.stories.*`        | `Sections/ProductsDetail/<名前>`                                                                      |
+| `apps/corporate-site/src/features/contact-info/<名前>.stories.*`        | `Sections/Contact/<名前>`                                                                             |
+| `apps/corporate-site/src/shared/ui/<名前>.stories.*`                    | `Common/<名前>`                                                                                       |
+| `apps/corporate-site/src/layouts/<名前>.stories.*`                      | `Common/<名前>`                                                                                       |
 
 - 画面のカタログの題は、story の VRT の baseline のファイル名を変えないため、`画面/` を前に付けない。サイドバーでは、composition の ref の名前（画面）の下に並ぶ。
 - story の VRT の baseline のファイル名は、story の id から決まる。日本語の題の id は日本語のまま残り、ファイル名は NFC の UTF-8 になる（例: `コンポーネント-base-button--default.png`）。

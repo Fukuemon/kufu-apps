@@ -1,0 +1,14 @@
+---
+// トップの section を画面の順に並べる。section の番号は 01 からの 2 桁で、ここが渡す
+import BusinessSection from "./business/BusinessSection.astro";
+import CompanySection from "./company/CompanySection.astro";
+import ConsultationSection from "./consultation/ConsultationSection.astro";
+import Hero from "./hero/Hero.astro";
+import ProductsCategorySection from "./products-category/ProductsCategorySection.astro";
+---
+
+<Hero />
+<ConsultationSection number="01" />
+<BusinessSection number="02" />
+<ProductsCategorySection number="03" />
+<CompanySection number="04" />

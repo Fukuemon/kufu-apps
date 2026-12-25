@@ -63,7 +63,7 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 
 - `pnpm dev`: すべての app を起動する。コーポレートサイトだけなら `pnpm dev:corporate` を使う。
 - `pnpm build`: `build` の script を持つ workspace をビルドする。今は corporate-site だけが持つ。
-- `pnpm check`: ルートの `vp check` で全体の整形と lint を確認し、続けて `pnpm -r check` で workspace ごとのチェックを実行する。自動の修正は `pnpm check:fix`（`vp check --fix`）を使う。
+- `pnpm check`: corporate-site の `astro sync` の後に、ルートの `vp check` で全体の整形と lint を確認し、続けて `pnpm -r check` で workspace ごとのチェックを実行する。自動の修正は `pnpm check:fix`（`astro sync` の後に `vp check --fix`）を使う。
 - `pnpm typecheck`: 型をチェックする。
 - `pnpm test`: unit test を実行する。
 - `pnpm e2e`: E2E を実行する。`@kufu/e2e` の `e2e` の script を呼ぶ。デフォルトの対象は corporate-site である。

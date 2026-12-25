@@ -2,6 +2,13 @@ import { defineConfig } from "vite-plus";
 
 const e2eDir = `${import.meta.dirname}/e2e`;
 
+// fvsa の規則に渡す置き場と組み立ての場所（context/conventions/code-layers.md）。
+// constraint: roots は lint を実行した場所からのパスなので、vp lint と vp check はリポジトリのルートで実行する
+const fvsaOptions = {
+  roots: ["apps/corporate-site/src"],
+  compositionRoot: ["pages", "layouts", "content.config.ts"],
+};
+
 export default defineConfig({
   fmt: {
     printWidth: 80,
@@ -17,6 +24,8 @@ export default defineConfig({
       "packages/ui/src/tokens/tokens.css",
       // スキル setup-e2e-lint から写した規則。配布元と diff で比べるため、配布元のままの書式で残す
       "e2e/lint/e2e-authoring-rule.mjs",
+      // agent-harness のパッケージ fvsa から写した規則。配布元と diff で比べるため、配布元のままの書式で残す
+      "scripts/lint/fvsa-rule.mjs",
       // スキル write-screen-spec から写した雛形。整形すると、雛形を写し直すときに配布元との差分が出る
       "docs/screens/_template/**",
       // スキル write-screen-spec から写した撮影のヘルパー。配布元と diff で比べるため、配布元のままの書式で残す
@@ -63,7 +72,11 @@ export default defineConfig({
       "typescript/switch-exhaustiveness-check": "error",
       "unicorn/no-abusive-eslint-disable": "error",
     },
-    jsPlugins: ["./e2e/lint/plugin.mjs", "./scripts/lint/plugin.mjs"],
+    jsPlugins: [
+      "./e2e/lint/plugin.mjs",
+      "./scripts/lint/plugin.mjs",
+      "./scripts/lint/fvsa-plugin.mjs",
+    ],
     overrides: [
       {
         // limit: .mjs は型の注記が無いので、値の型を追う no-unsafe の規則を TypeScript と astro のファイルにだけ掛ける。直す条件: .mjs に型を付けるか TypeScript にしたとき
@@ -91,16 +104,48 @@ export default defineConfig({
       },
       {
         // constraint: oxlint の JS プラグインは、plugin のオブジェクトを default export で読み込む(出典: https://oxc.rs/docs/guide/usage/linter/writing-js-plugins)
-        files: ["e2e/lint/plugin.mjs", "scripts/lint/plugin.mjs"],
+        files: [
+          "e2e/lint/plugin.mjs",
+          "scripts/lint/plugin.mjs",
+          "scripts/lint/fvsa-plugin.mjs",
+        ],
         rules: { "import/no-default-export": "off" },
       },
       {
-        // constraint: 配布元から写したファイルは配布元と diff で比べるので、関数のコメントを足さない(2026-12-25 に、除外を外した vp lint がこの 2 か所を 30 件指摘することを確認)
-        files: ["e2e/lint/e2e-authoring-rule.mjs", "e2e/screens/helpers/**"],
+        // constraint: 配布元から写したファイルは配布元と diff で比べるので、関数のコメントを足さない(2026-12-25 に、除外を外した vp lint が e2e の 2 か所を 30 件指摘することを確認)
+        files: [
+          "e2e/lint/e2e-authoring-rule.mjs",
+          "e2e/screens/helpers/**",
+          "scripts/lint/fvsa-rule.mjs",
+        ],
         rules: {
           "kufu/require-function-doc": "off",
           "jsdoc/require-param-description": "off",
           "jsdoc/require-returns-description": "off",
+        },
+      },
+      {
+        // 層の向き、機能の境界、置き場を止める（docs/adr/corporate-site-fvsa-layers.md）
+        files: ["apps/corporate-site/src/**/*.{ts,tsx,astro,js,jsx,mjs,mts}"],
+        rules: {
+          "fvsa/layer-dependencies": ["error", fvsaOptions],
+          // ページから機能の内部のコンポーネントへの import を止める。組み立ての場所は、機能の .astro を index.ts を通して読む
+          "fvsa/role-files": [
+            "error",
+            {
+              ...fvsaOptions,
+              roles: [
+                {
+                  name: "view",
+                  pattern: "*.astro",
+                  forbidRoles: [],
+                  forbidLayers: [],
+                  forbidPackages: [],
+                },
+              ],
+              compositionForbidRoles: ["view"],
+            },
+          ],
         },
       },
       {

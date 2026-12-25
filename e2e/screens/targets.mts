@@ -62,7 +62,7 @@ export const SCREENS: readonly ScreenTarget[] = [
     spec: "site/site-layout.md",
     // constraint: ヘッダーとフッターは全ての画面で同じなので、画像が最も小さくなる画面で撮る
     path: "/contact",
-    route: `${SITE}/components/common/BaseLayout.astro`,
+    route: `${SITE}/layouts/BaseLayout.astro`,
     states: [{ stateId: "initial" }],
   },
   {

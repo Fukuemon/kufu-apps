@@ -45,9 +45,11 @@ Keep Astro-local markup and UI composition in `apps/corporate-site`.
 Component design rules are defined in [../../context/codebase.md](../../context/codebase.md#app-の中の層) and [../../context/conventions.md](../../context/conventions.md#naming). The site design is in [DesignDoc.md](DesignDoc.md).
 
 - Route entries live in `src/pages/`.
-- Section components live in `src/components/sections/<section>/` (one flat level; `<section>` is a domain name such as `business`, `products-category`, `products-detail`, `contact`). Each section exposes only its Section component through `index.ts`; pages import via the directory path (`../components/sections/hero`). Cross-section site components live flat in `src/components/common/`.
+- Shared components live in `src/shared/ui/`; layouts, header, footer and the contact band live in `src/layouts/`.
+- Each screen lives in `src/features/<screen id>/` and exposes its screen component through `index.ts`.
+- The home screen (`site-home`) has one directory per section (`src/features/site-home/<section>/`), arranged by `SiteHome.astro`.
 - Presentation components use `<Component>.astro` (no `Presentation` suffix) and are the primary app-local Storybook target.
-- Data/logic belongs in the content layer (`src/content/<feature>.ts`, or an Astro Content Collection for homogeneous entry sets); a `<Feature>Section.astro` assembles content into presentation. Both are added when the page body is implemented.
+- Screen copy lives in `content.ts` next to the screen (per section for `site-home`), business facts in `src/domain/`, and collection data in `src/infrastructure/`. A `<Feature>Section.astro` assembles them into presentation.
 - Style components with Tailwind utilities backed by `@kufu/ui` tokens (`text-text`, `bg-surface-subtle`, `font-mono`, …) — no raw hex / color arbitrary values. Avoid scoped `<style>` blocks.
 
 Root Storybook entry:
