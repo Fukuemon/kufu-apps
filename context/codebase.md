@@ -41,7 +41,8 @@ ADR: [デザインの基準を実装にする](../docs/adr/design-source-of-trut
 
 ### app の中の層
 
-Astro の app は、`features/`、`infrastructure/`、`domain/`、`shared/` の 4 つの層と、層の外の `pages/`、`layouts/`、`content.config.ts` に分ける。層ごとに置くものと import してよい向きは [層と置き場](conventions/code-layers.md) にある。  
+Astro の app は、`features/`、`infrastructure/`、`domain/`、`shared/` の 4 つの層と、層の外の `pages/`、`layouts/`、`content.config.ts` に分ける。  
+層ごとに置くものと import してよい向きは [層と置き場](conventions/code-layers.md) にある。  
 機能は画面ごとに `features/<画面 ID>/` に置き、`site-home` の下だけを section ごとの `features/site-home/<section>/` に分ける。  
 どの画面の一部かを、ディレクトリから読めるようにするためである。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
@@ -52,7 +53,7 @@ ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-
 - `content.ts` は、画面の文言と静的なデータを持つ。`site-home` では section のディレクトリごとに置く。業務の事実は `src/domain/`、Content Collection のデータと読み取りの関数は `src/infrastructure/` に置く。
   - CMS や API へ差し替えるときの境界になる。
 - section assembly は `<Feature>Section.astro` で、section の単位で 1 つ作る。
-  - `content.ts`、domain、infrastructure から取得し、presentation の props へ整形し、section の中の layout を組む。
+  - `content.ts`、domain、infrastructure から取得して presentation の props へ整形する。section の中の layout も組む。
 - presentation は `<Component>.astro` で、props だけで描画を完結させる。
   - Storybook の story の主な対象になる。
 - `shared/ui/` は、業務の知識を持たず、複数の機能か `site-home` の複数の section が使う site のコンポーネントを持つ。`layouts/` は、全ページの layout、ヘッダー、フッター、問い合わせの帯を持つ。
