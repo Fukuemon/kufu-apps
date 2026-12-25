@@ -25,6 +25,10 @@ on:
           - all
           - worker-only
         default: all
+      allow_destroy:
+        description: 削除か置き換えがある plan の apply を許可する
+        type: boolean
+        default: false
 
 concurrency:
   group: terraform-cloudflare
@@ -96,6 +100,16 @@ jobs:
           else
             pnpm run infra:plan -input=false -out=tfplan
           fi
+
+      - name: Check deletions and replacements
+        env:
+          ALLOW_DESTROY: ${{ inputs.mode == 'plan' || inputs.allow_destroy }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          set -o pipefail
+          terraform -chdir=infra/cloudflare show -json tfplan | bash scripts/check-tfplan-destroy.sh "$ALLOW_DESTROY"
 
       # 変数は plan file が持つため TF_VAR を渡さない
       - name: Terraform apply
