@@ -45,7 +45,7 @@
 
 ## フォーカス
 
-操作できる要素には、`focus-ring` のユーティリティだけを付ける（`FOCUS-ONE`）。`theme.css` にあり、`:focus-visible` のときに、次の 2 重の表示を出す。
+操作できる要素には、`focus-ring` のユーティリティだけを付ける（`FOCUS-ONE`）。`packages/ui/src/styles/shared.css` にあり、`:focus-visible` のときに、次の 2 重の表示を出す。
 
 | 部分       | 値                                           | トークン        | 見分けられる面                            |
 | ---------- | -------------------------------------------- | --------------- | ----------------------------------------- |
@@ -101,7 +101,7 @@
 - 名前の数字は、DADS の文字の大きさの段（px）である。見出しの大きさを画面の幅で替えるときは、`text-heading-32 md:text-heading-36 lg:text-heading-45` のように、ブレークポイントごとに段の名前を替える。画面の幅で滑らかに変わる大きさ（`clamp()`）は使わない。
 - 書体と太さは、文字のスタイルに含めない。`font-serif`、`font-mono`、`font-semibold` などと組み合わせる。
 - 同じ要素に `leading-*` を書くと、文字のスタイルの行高より `leading-*` が優先される。
-- 見出しの要素（`h1` から `h6`）は、`word-break: auto-phrase` と `text-wrap: balance` で、文節の切れ目で折り返して行の長さをそろえる。指定は `theme.css` の `@layer base` の 1 か所にある。同じ指定を画面のコードに重ねて書かない。
+- 見出しの要素（`h1` から `h6`）は、`word-break: auto-phrase` と `text-wrap: balance` で、文節の切れ目で折り返して行の長さをそろえる。指定は `packages/ui/src/styles/shared.css` の `@layer base` の 1 か所にある。同じ指定を画面のコードに重ねて書かない。
   - Chromium は、`auto-phrase` を `lang` が `ja` か `ko` の文字だけに働かせる。`auto-phrase` に対応しないブラウザでは、`balance` だけが働く。
   - 見出しの見た目を持つ `p` と `span` には働かない。
 - `packages/ui` の外の CSS で書くときは、`var(--kufu-text-<名前>-font-size)` と `var(--kufu-text-<名前>-line-height)` で書く。
@@ -138,4 +138,4 @@
 
 - corporate-site の多くの section は、広い画面で、縦の padding を 80px（`md:py-20`）にする。横は 56px（`lg:px-14`）にし、コンテナの幅を 1440px（`max-w-360`）までにする。
 - site だけで使う演出の keyframes は、app の `src/styles/animations.css` に置く。時間と緩急は、上の変数で書く。
-- 動きを減らす設定のときの止め方は、`packages/ui/src/tokens/theme.css` の 1 か所にある（`MOTION-REDUCE`）。全ての要素のアニメーションを止め、遷移を透明度だけにし、滑らかなスクロールを止める。app の CSS に、この設定の条件を書かない。
+- 動きを減らす設定のときの止め方は、`packages/ui/src/styles/shared.css` の 1 か所にある（`MOTION-REDUCE`）。全ての要素のアニメーションを止め、遷移を透明度だけにし、滑らかなスクロールを止める。app の CSS に、この設定の条件を書かない。
