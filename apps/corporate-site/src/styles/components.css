@@ -356,10 +356,16 @@
   line-height: var(--kufu-text-label-line-height);
   font-weight: 600;
   color: var(--kufu-color-text);
-  box-shadow: 0 0.5rem 1.5rem var(--kufu-color-shadow-floating);
   transition:
     border-color var(--kufu-motion-fast) var(--kufu-ease),
     color var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+/* constraint: @layer の外の宣言は utilities の focus-ring より優先されるため、影だけを @layer components に置き、フォーカス中は focus-ring の影を優先させる(出典: https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) */
+@layer components {
+  .products-backtop {
+    box-shadow: 0 0.5rem 1.5rem var(--kufu-color-shadow-floating);
+  }
 }
 
 .products-backtop:hover {
