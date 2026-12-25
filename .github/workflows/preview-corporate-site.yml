@@ -96,21 +96,33 @@ jobs:
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
 
       - name: Comment Preview URL on PR
-        if: steps.check-secrets.outputs.ready == 'true' && github.event_name == 'pull_request'
+        if: "!cancelled() && steps.check-secrets.outputs.ready == 'true' && github.event_name == 'pull_request'"
         env:
           GH_TOKEN: ${{ github.token }}
-          PREVIEW_NAME: ${{ steps.preview.outputs.preview_name }}
+          OUTCOME: ${{ steps.preview.outcome }}
+          PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
           PREVIEW_URL: ${{ steps.preview.outputs.preview_url }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
           REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           marker="<!-- corporate-site-preview -->"
-          if [ -n "$PREVIEW_URL" ]; then
-            body="$(printf '%s\nCloudflare Workers Preview (`%s`): %s' "$marker" "$PREVIEW_NAME" "$PREVIEW_URL")"
-          else
-            body="$(printf '%s\nCloudflare Workers Preview (`%s`) を作成しました（Preview URL は未発行です）。' "$marker" "$PREVIEW_NAME")"
-          fi
           comment_id="$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | contains(\"$marker\"))) | .id" | head -n 1)"
+          if [ "$OUTCOME" != "success" ]; then
+            body="$(printf '%s\nCloudflare Workers Preview (`%s`) の更新に失敗しました（commit %s）。実行: %s' "$marker" "$PREVIEW_NAME" "$COMMIT_SHA" "$RUN_URL")"
+            previous_url=""
+            if [ -n "$comment_id" ]; then
+              previous_url="$(gh api "repos/$REPO/issues/comments/$comment_id" --jq .body | grep -Eo 'https://[^ )]+' | grep -v '/actions/runs/' | head -n 1)"
+            fi
+            if [ -n "$previous_url" ]; then
+              body="$(printf '%s\n前の URL の中身は古いままです: %s' "$body" "$previous_url")"
+            fi
+          elif [ -n "$PREVIEW_URL" ]; then
+            body="$(printf '%s\nCloudflare Workers Preview (`%s`): %s\ncommit: %s' "$marker" "$PREVIEW_NAME" "$PREVIEW_URL" "$COMMIT_SHA")"
+          else
+            body="$(printf '%s\nCloudflare Workers Preview (`%s`) を作成しました（Preview URL は未発行です）。commit: %s' "$marker" "$PREVIEW_NAME" "$COMMIT_SHA")"
+          fi
           if [ -n "$comment_id" ]; then
             gh api -X PATCH "repos/$REPO/issues/comments/$comment_id" -f body="$body"
           else
