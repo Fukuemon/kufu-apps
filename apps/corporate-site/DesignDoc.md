@@ -21,7 +21,7 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 
 - `apps/corporate-site` の 3 つの route と、全ページに共通の layout
 - 掲載する内容のデータ（`src/content/`、`src/domain/`、`src/infrastructure/`）と、一次情報の文書との対応
-- コーポレートサイトの中で閉じる UI。section の中か `components/common/` に置く。
+- コーポレートサイトの中で閉じる UI。section の中か、`src/shared/ui/` と `src/layouts/` に置く。
 - ブランドの表現の指針
 
 持たないものは次のとおり。
@@ -92,7 +92,7 @@ ADR: [corporate-site の IA を 3 route にする](../../docs/adr/corporate-site
 - 会社概要の一次の情報（社名、所在地、代表、連絡先）は、トップの会社の情報を基準にする。フッターなどは参照にとどめる。
 - アクセスと地図、沿革のうち決まっていないものは、placeholder で公開できる状態を保つ。
 - グローバルナビ（トップの section へのアンカーと、取扱製品、お問い合わせ）と、全ページに共通の問い合わせの CTA で、どのページからも `/contact` に着けるようにする。
-  - ナビの項目は `src/content/navigation.ts` が持ち、ヘッダーとフッターが読む。項目の追加と並べ替えは、このファイルだけを直す。
+  - ナビの項目は `src/layouts/navigation.ts` が持ち、ヘッダーとフッターが読む。項目の追加と並べ替えは、このファイルだけを直す。
 
 ナビゲーションの構造は次のとおり。
 
@@ -169,7 +169,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 | `products-detail`   | `ProductsDetailSection.astro`     | `ProductsHero.astro`、`ProductsSidebarNav.astro`、`ProductsCategoryAccordionList.astro` | `/products` |
 | `contact`           | `ContactSection.astro`            | なし                                                                                    | `/contact`  |
 
-- 複数の section かページで使う site のコンポーネントは、`components/common/` の直下に平らに置く。
+- 複数の section で使うコンポーネントは `src/shared/ui/` に、全ページの layout、ヘッダー、フッターと問い合わせの帯は `src/layouts/` に平らに置く。
   - 例は `BaseLayout`、`SiteHeader`、`SiteFooter`、`SectionHeading`、`ContactCtaLink`、`ContactBand`。
 - `products-category` は products のドメインのデータ（`productCategories` と `categoryMakers` の collection）を扱うが、載せる先は `/` である。
   - ドメインと載せるページが一致しないので、ディレクトリはドメインで分け、ページとの対応はこの表で表す。
@@ -216,7 +216,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 
 - 書体の読み込み
   - 読み込みは `@fontsource-variable/*`（可変フォント）を使う。日本語は unicode-range で分けたサブセットにし、すべての glyph を一度に読み込まない。`font-display: swap`（FOUT を許す）にする。
-  - `components/common/BaseLayout.astro` が `@kufu/ui/fonts.css?url` を preload と link で読み込み、フォントの配信を document の head の側で制御する。
+  - `layouts/BaseLayout.astro` が `@kufu/ui/fonts.css?url` を preload と link で読み込み、フォントの配信を document の head の側で制御する。
 - section の見出し: 見出しの上に、mono の番号と、見出しにない情報を持つ和文のラベル（sans）を並べる。見出しと同じ意味のラベルと、英字だけのラベルは置かない。
 - 使わない表現
   - 飾りの em-dash。区切りは `/` を使う。
@@ -247,7 +247,7 @@ sequenceDiagram
 
 - route: `src/pages/index.astro`、`src/pages/products.astro`、`src/pages/contact.astro`
 - section: `src/components/sections/<section>/index.ts`
-- 共有の site のコンポーネント: `src/components/common/`
+- 共有の site のコンポーネント: `src/shared/ui/`。layout、ヘッダー、フッター、問い合わせの帯: `src/layouts/`
 - 内容のデータ: 画面の文言は `src/content/`、業務の事実は `src/domain/`、製品のデータと読み取りの関数は `src/infrastructure/`。collection の定義は `src/content.config.ts`、一次情報への参照は `src/domain/source-references.ts`
 - スタイルの entry: `src/styles/globals.css`
 - app の Storybook: `.storybook/`

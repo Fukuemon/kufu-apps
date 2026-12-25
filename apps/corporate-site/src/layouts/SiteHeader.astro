@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
 
-import ContactCtaLink from "./ContactCtaLink.astro";
-import fukuuraMark from "../../assets/fukuura-mark.png";
-import { companyProfile } from "../../domain/company.js";
-import { headerContactCta, headerNavItems } from "../../content/navigation.js";
+import ContactCtaLink from "../shared/ui/ContactCtaLink.astro";
+import fukuuraMark from "../assets/fukuura-mark.png";
+import { companyProfile } from "../domain/company.js";
+import { headerContactCta, headerNavItems } from "./navigation.js";
 
 export type Props = {
   currentPath: string;

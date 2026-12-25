@@ -41,7 +41,7 @@ ADR: [デザインの基準を実装にする](../docs/adr/design-source-of-trut
 
 ### app の中の層
 
-Astro の app は、`content`、section、`common`、`pages` に分ける。  
+Astro の app は、`content`、section、`shared/ui/`、`layouts/`、`pages` に分ける。  
 section は `components/sections/<section>/` の 1 階層に並べ、route の層を作らない。  
 IA を変えてもディレクトリを動かさずに済むよう、構造をページの構成から切り離すためである。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
@@ -55,7 +55,7 @@ ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-
   - `content` 層から取得し、presentation の props へ整形し、section の中の layout を組む。
 - presentation は `<Component>.astro` で、props だけで描画を完結させる。
   - Storybook の story の主な対象になる。
-- `components/common/` は、app の中で複数の section か route が共有する site のコンポーネントを持つ。
+- `shared/ui/` は、業務の知識を持たず複数の section が使う site のコンポーネントを持つ。`layouts/` は、全ページの layout、ヘッダー、フッター、問い合わせの帯を持つ。
 - `src/pages/*.astro` は、URL と param の取得、ページの layout の組み立て、section の呼び出し、head と metadata を担う。
   - Astro の file-based routing を使う。Next.js App Router の route segment colocation は前提にしない。
 
@@ -79,21 +79,21 @@ package の間の依存の向きは次のとおり。
 - 循環する依存、宣言していない依存、devDependency の実行時のコードへの流入を禁じる。
   - チェックはルートの `.dependency-cruiser.cjs` が行う。
 
-app の中のコンポーネントの依存は、`pages` → section の `index.ts` → `common` → `@kufu/ui` の 1 方向にする。  
+app の中のコンポーネントの依存は、`pages` → section の `index.ts` → `shared/ui/` → `@kufu/ui` の 1 方向にする。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
 - `pages` から section の内部のファイルを直接 import しない。各 section の `index.ts` を通す。
   - ディレクトリを指定した named import（`.../sections/hero`）で書き、`.../hero/index` や `.../hero/index.ts` は書かない。チェックを単純に保つため、形式を 1 つに固定する。
 - section の間で import しない。`index.ts` を通しても禁じる。
-  - 共有が要るコンポーネントは、app の中なら `common/` へ、複数の app なら `packages/ui` へ移す。
-- `common/` から `sections/` へ依存しない。
+  - 共有が要るコンポーネントは、app の中なら `shared/ui/` へ、複数の app なら `packages/ui` へ移す。
+- `shared/ui/` から `sections/` へ依存しない。
 - 各 section の `index.ts` は Section のコンポーネントだけを再輸出する。
 - 同じ section の中の参照は、story を含めて自由にする。
 
 app の中の依存の向きは、`apps/corporate-site/scripts/check-section-boundary.mjs` がチェックする。  
 dependency-cruiser と oxlint はどちらも `.astro` を解析しないためである。
 
-- チェックは、上の 4 つ（`pages` から内部、section の間、`common` から `sections`、`index.ts` の公開面）を対象にする。
+- チェックは、上の 4 つ（`pages` から内部、section の間、`shared/ui/` から `sections`、`index.ts` の公開面）を対象にする。
 - 対象の拡張子、構文、既知の非検出の範囲は、スクリプトと fixture のテストを正とする。
 - dependency-cruiser は、`.ts` と `.js` の層の package の境界、循環、宣言していない依存を受け持つ。
 - チェックは corporate-site の `check` に含め、ルートの `pnpm check`、lefthook の pre-commit、CI の 3 か所で実行する。
@@ -165,10 +165,10 @@ ADR: [corporate-site の island の方針](../docs/adr/corporate-site-island-pol
 
 - 画面とコンポーネントのコードを書く前に、`packages/ui/DESIGN.md` と `packages/ui/design/` の 3 つの文書を全て読む。
 - 新しいコンポーネントは、まず section の中に置く。
-- app の中で複数の section か route が使うものは、`components/common/` へ移す。
+- app の中で複数の section が使うものは、`shared/ui/` へ移す。
 - 複数の app で使うものは、`packages/ui` へ移す。
   - `packages/ui` へ移したコンポーネントは Storybook の story を持つ。必須の story は [testing.md](testing.md#required-tests) にある。
-- `common/` には、1 コンポーネントにつき 1 ディレクトリを作らず、ファイルを平らに並べる。`index.ts` を置かない。
+- `shared/ui/` と `layouts/` には、1 コンポーネントにつき 1 ディレクトリを作らず、ファイルを平らに並べる。`index.ts` を置かない。
 - section の中も平らに並べ、`internal/` のようなサブディレクトリを作らない。
 - 各 app で UI を独自に作らない。
 - 共有していない utility の関数を散在させない。
@@ -208,15 +208,15 @@ content 層の方式は、内容の性質で選ぶ。
 
 文言、連絡先、ナビの項目、番号の置き場は、次のとおりにする。後のタスクが 1 か所を直せば済むようにするためである。
 
-| 対象           | 置き場                                | 規則                                                                                                                                                                                                                        |
-| -------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 文言           | `src/content/<feature>.ts`            | ページと section の見出し、リード、ボタンの文言、キャプションを、コンポーネントに直接書かない。改行が描画に出る文言は、`\n` を含む文字列で持つ                                                                              |
-| 連絡先         | `src/domain/contact.ts`               | 電話、FAX、メールの値を、このファイルの 1 か所だけに書く。受付時間もここに置く。リンク（`tel:`、`mailto:`）と「TEL … ／ FAX …」の行は、`contactInfo` から組む。ほかのファイルに値を書かない                                 |
-| ナビの項目     | `src/content/navigation.ts`           | ヘッダーとフッターが読む。項目の追加、並べ替え、リンク先の変更は、このファイルだけを直す。ヘッダーの項目は `data-testid` を持つ                                                                                             |
-| section の番号 | 番号を並べる側                        | section を並べるページ（`src/pages/*.astro`）が props で渡す。section と `content` 層は、番号を持たない                                                                                                                     |
-| 問い合わせの帯 | `components/common/ContactBand.astro` | 複数の route に出るので、`common/` に 1 つだけ置き、ページが呼ぶ。section の中に帯を作らない。見出しとリードはページが渡し、ボタン、電話、受付時間は `domain/contact.ts` から、ボタンの文言は `content/contact.ts` から読む |
-| reveal の対象  | 要素の `data-reveal` 属性             | 現れる動きの対象は、この属性 1 つで指す。クラスの名前を `BaseLayout.astro` の script と `components.css` に並べない                                                                                                         |
-| 写真           | `content` 層の `id`                   | section が、配列の順でなく、`features` の `id` をキーにして画像を引く                                                                                                                                                       |
+| 対象           | 置き場                      | 規則                                                                                                                                                                                                                                      |
+| -------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 文言           | `src/content/<feature>.ts`  | ページと section の見出し、リード、ボタンの文言、キャプションを、コンポーネントに直接書かない。改行が描画に出る文言は、`\n` を含む文字列で持つ                                                                                            |
+| 連絡先         | `src/domain/contact.ts`     | 電話、FAX、メールの値を、このファイルの 1 か所だけに書く。受付時間もここに置く。リンク（`tel:`、`mailto:`）と「TEL … ／ FAX …」の行は、`contactInfo` から組む。ほかのファイルに値を書かない                                               |
+| ナビの項目     | `src/layouts/navigation.ts` | ヘッダーとフッターが読む。項目の追加、並べ替え、リンク先の変更は、このファイルだけを直す。ヘッダーの項目は `data-testid` を持つ                                                                                                           |
+| section の番号 | 番号を並べる側              | section を並べるページ（`src/pages/*.astro`）が props で渡す。section と `content` 層は、番号を持たない                                                                                                                                   |
+| 問い合わせの帯 | `layouts/ContactBand.astro` | 複数の route に出るので、`layouts/` に 1 つだけ置き、ページが呼ぶ。section の中に帯を作らない。見出しとリードはページが渡し、ボタン、電話、受付時間は `domain/contact.ts` から、ボタンの文言は `layouts/contact-band-content.ts` から読む |
+| reveal の対象  | 要素の `data-reveal` 属性   | 現れる動きの対象は、この属性 1 つで指す。クラスの名前を `BaseLayout.astro` の script と `components.css` に並べない                                                                                                                       |
+| 写真           | `content` 層の `id`         | section が、配列の順でなく、`features` の `id` をキーにして画像を引く                                                                                                                                                                     |
 
 - 番号の並びは「ページが持つ」ことで決まる。section を並べ替えるときも、足すときも、直すのはページだけにする。
 - 項目の中の連番（`features[].number`、フローの `step`）は、その項目の内容の一部なので、`content` 層に置く。
