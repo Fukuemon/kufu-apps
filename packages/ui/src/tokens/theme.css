@@ -1,11 +1,13 @@
 /*
  * セマンティックトークンとプリミティブトークンを、Tailwind CSS v4 のユーティリティにする。
  * 色は Tailwind のデフォルトを消し、ここに書いた名前だけを使えるようにする。色はセマンティックトークンだけを参照する。
- * 使う側の CSS は `@import "tailwindcss";` の後にこのファイルを読み込む。
+ * 使う側の CSS は、tailwindcss の theme.css と utilities.css を読み込んだ後にこのファイルを読み込む。preflight.css は読まない。
  */
 
 @import "./tokens.css";
 @import "./surface-inverse.css";
+@import "../styles/reset.css";
+@import "../styles/shared.css";
 
 /* 使う側の Tailwind に、packages/ui のコンポーネントが使うクラスを生成させる */
 @source "../base";
@@ -87,56 +89,6 @@
   --radius-8: var(--kufu-primitive-border-radius-8);
   --radius-md: calc(var(--kufu-primitive-border-radius-4) * 0.8);
   --radius-lg: var(--kufu-primitive-border-radius-4);
-}
-
-/*
- * 見出しの要素の折り返し。規則は packages/ui/design/tokens.md の「文字のスタイル」にある。
- * Chromium は、auto-phrase を lang が ja か ko の文字だけに働かせる。対応しないブラウザは、この宣言を無視する。
- * 出典: https://github.com/mdn/browser-compat-data の css.properties.word-break.auto-phrase
- * @layer base に置き、break-keep のような要素ごとのユーティリティが上書きできるようにする。
- */
-@layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    word-break: auto-phrase;
-    text-wrap: balance;
-  }
-}
-
-/*
- * フォーカスの表示。操作できる要素は、このユーティリティだけでフォーカスの表示を付ける（FOCUS-ONE）。
- * DADS の黒の outline（4px、2px 離す）と、その間を埋める Yellow-300 の 2px の影の 2 重にする。
- * outline の太さと位置はコンポーネントごとに変えない。
- * 影は box-shadow で描く。同じ要素に、@layer の外の CSS か、詳細度の高いセレクタで box-shadow を付けると、黄の影が上書きされて消える。
- */
-@utility focus-ring {
-  &:focus-visible {
-    outline: 4px solid var(--kufu-color-focus-outline);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 2px var(--kufu-color-focus-halo);
-  }
-}
-
-/*
- * 動きを減らす設定のときの止め方。画面とコンポーネントのコードに、この設定の条件を書かない（MOTION-REDUCE）。
- * アニメーションは全て止め、遷移は透明度だけを残す。時間を 0 にする書き方は、残す透明度の変化も止めるので使わない。
- * app の CSS が書いた animation、transition、scroll-behavior より優先させるため、!important を付ける。
- */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto !important;
-  }
-
-  *,
-  ::before,
-  ::after {
-    animation: none !important;
-    transition-property: opacity !important;
-  }
 }
 
 /* 写真の上に重ねる色。テーマ変数の --color-overlay-photo が background-color を、このユーティリティが background-image を塗り、2 枚を重ねた濃さで描く */

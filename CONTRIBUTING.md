@@ -59,7 +59,12 @@ testid の形と付け方は、[画面仕様書の規約](docs/screens/rules.md#
 - `primitive.json` と `semantic.json`: プリミティブトークンとセマンティックトークンの値。値はここで直す。
 - `tokens.css`: 2 つの JSON から生成する CSS。手で直さない。
 - `surface-inverse.css`: 暗い面（`.surface-inverse`）のセマンティックトークン。手で書く。
-- `theme.css`: Tailwind CSS のテーマ変数。手で書く。
+- `theme.css`: Tailwind CSS のテーマ変数。手で書く。`tokens.css`、`surface-inverse.css` と、`packages/ui/src/styles/` の 2 つの CSS を読み込む。
+
+共有の CSS は `packages/ui/src/styles/` にあり、手で書く。
+
+- `reset.css`: 要素の初期化。Tailwind CSS の preflight を写したもので、`@layer base` に置く。
+- `shared.css`: 見出しの折り返し、フォーカスの表示（`focus-ring`）、動きを減らす設定での止め方。
 
 JSON を直したら、次のコマンドで `tokens.css` を作り直し、JSON と同じコミットに入れる。
 

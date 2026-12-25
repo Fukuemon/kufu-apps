@@ -307,10 +307,10 @@ await test("動きを減らす設定の条件を、MOTION-REDUCE と一緒に出
   assert.match(r.stdout, /7 か所/);
 });
 
-await test("トークンの層の動きの止め方と、動きのユーティリティは MOTION-REDUCE で 0", () => {
+await test("共有の CSS のフォーカスの表示と動きの止め方、動きのユーティリティは 0", () => {
   const r = run({
-    "packages/ui/src/tokens/theme.css":
-      "@media (prefers-reduced-motion: reduce) {\n  * {\n    animation: none !important;\n  }\n}\n",
+    "packages/ui/src/styles/shared.css":
+      "@utility focus-ring {\n  &:focus-visible {\n    outline: 4px solid;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  * {\n    animation: none !important;\n  }\n}\n",
     [`${UI}/a.tsx`]: '<div className="transition-opacity animate-none" />\n',
   });
   assert.equal(r.status, 0, r.stdout + r.stderr);
