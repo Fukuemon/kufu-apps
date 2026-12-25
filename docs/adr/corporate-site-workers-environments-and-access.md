@@ -12,7 +12,7 @@
 - 独自ドメインを取るまでは、Access のログインを付けた `workers.dev` の URL を確認用に使う。
   - 独自ドメインが決まるまでは、`wrangler.jsonc` の `workers_dev` と `preview_urls` を `true` にする。
 - 初回は Worker の箱（`cloudflare_worker`）だけを先に作る。Access を有効にしてから、deploy 用の token を登録して配信する。
-  - Cloudflare の画面で Access を先に有効にできないときは、deploy 用の token を登録せず、配信しないで、オーナーに尋ね直す。
+  - Cloudflare の画面で Access を先に有効にできないときは、deploy 用の token を登録せず、配信しない。オーナーに尋ね直す。
 
 ## 理由（Why）
 
