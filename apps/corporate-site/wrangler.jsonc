@@ -13,9 +13,10 @@
   "observability": {
     "enabled": true,
   },
-  // 配信先は Terraform が管理する custom domain に限る
-  "workers_dev": false,
-  "preview_urls": false,
+  // constraint: 独自ドメインが無い間は、workers.dev のほかに Preview の URL が無い。ログイン（Access）を付けて使い、
+  // ドメインが決まったら 2 つとも false にする（docs/adr/corporate-site-workers-environments-and-access.md）
+  "workers_dev": true,
+  "preview_urls": true,
   // Workers Previews（wrangler preview）用の設定。変数や binding が増えたときにここへ書く
   "previews": {},
 }

@@ -53,11 +53,12 @@ jobs:
           missing=""
           [ "$HAS_TF_TOKEN" = "true" ] || missing="$missing TF_CLOUDFLARE_API_TOKEN"
           [ "$HAS_ACCOUNT_ID" = "true" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
-          [ "$HAS_ZONE_ID" = "true" ] || missing="$missing CLOUDFLARE_ZONE_ID"
           [ "$HAS_R2_KEY_ID" = "true" ] || missing="$missing R2_ACCESS_KEY_ID"
           [ "$HAS_R2_SECRET" = "true" ] || missing="$missing R2_SECRET_ACCESS_KEY"
           [ "$HAS_R2_BUCKET" = "true" ] || missing="$missing R2_STATE_BUCKET"
-          [ -n "$SITE_DOMAIN" ] || missing="$missing SITE_DOMAIN(var)"
+          if [ -n "$SITE_DOMAIN" ] && [ "$HAS_ZONE_ID" != "true" ]; then
+            missing="$missing CLOUDFLARE_ZONE_ID"
+          fi
           if [ -n "$missing" ]; then
             echo "::error::未設定のシークレットまたは変数があります:$missing"
             exit 1
@@ -88,12 +89,8 @@ jobs:
           TF_VAR_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TF_VAR_zone_id: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           TF_VAR_site_domain: ${{ vars.SITE_DOMAIN }}
-          PREVIEW_HOSTNAME: ${{ vars.PREVIEW_HOSTNAME }}
           SCOPE: ${{ inputs.scope }}
         run: |
-          if [ -n "$PREVIEW_HOSTNAME" ]; then
-            export TF_VAR_preview_hostname="$PREVIEW_HOSTNAME"
-          fi
           if [ "$SCOPE" = "worker-only" ]; then
             pnpm run infra:plan -input=false -target=cloudflare_worker.corporate_site -out=tfplan
           else
