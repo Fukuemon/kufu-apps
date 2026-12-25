@@ -80,7 +80,7 @@ package の間の依存の向きは次のとおり。
 - 循環する依存、宣言していない依存、devDependency の実行時のコードへの流入を禁じる。
   - チェックはルートの `.dependency-cruiser.cjs` が行う。
 
-app の中の依存の向きは、[層と置き場](conventions/code-layers.md) の表のとおりにする。
+app の中の依存の向きは、[層と置き場](conventions/code-layers.md) の表のとおりにする。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
 - `pages` は、画面のコンポーネントを再輸出する機能の `index.ts` と、ページが渡す文言の `content.ts` だけを import する。
