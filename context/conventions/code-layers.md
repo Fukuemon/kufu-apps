@@ -43,7 +43,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 Composition Root は層の外に置く。層を import してよく、層からは import しない。
 
 - `pages/`: 画面のコンポーネントを re-export する機能の `index.ts` と、ページが渡す文言用の `content.ts` を import する。
-- `layouts/`: 全ページに共通の layout、ヘッダー、フッター、ナビゲーションの項目と、複数のページの末尾に配置する問い合わせの帯を置く。
+- `layouts/`: 全ページに共通の layout、ヘッダー、フッター、ナビゲーションの項目と、複数のページの末尾に配置する問い合わせの帯を置く。帯の文言の `contact-band-content.ts` と、フッターの文言の `footer-content.ts` も置く。
 - `content.config.ts`: Content Collection を定義する。
 
 ## Role Files
@@ -61,6 +61,9 @@ lint の規則は `scripts/lint/fvsa-rule.mjs` にある。agent-harness から�
 - `compositionRoot`: `pages`、`layouts`、`content.config.ts`
 - `roles`（`fvsa/role-files`）: 名前が `view`、パターンが `*.astro` の 1 つ。`compositionForbidRoles` は `view`
 
+対象の拡張子は、`ts`、`tsx`、`astro`、`js`、`jsx`、`mjs`、`mts` である。  
+import の別名（`tsconfig.json` の `paths` など）を足すときは、規則の `aliases` にも渡す。渡さないと、別名の import は層の判定から外れる。
+
 lint の規則は、ルートの `pnpm check` と CI の lint job で動作する。  
 lint の規則は実行場所からのパスで層の置き場を判定するため、lint はリポジトリのルートから実行する。  
 ほかの場所から lint を実行すると、違反があっても指摘が出ないことがある。
@@ -70,3 +73,4 @@ lint では検出できないため、レビューで確認する項目は次の
 - `index.ts` が画面のコンポーネントだけを re-export すること
 - `site-home` の配下のディレクトリに `index.ts` を置かないこと
 - ページが `site-home` の配下のディレクトリの `content.ts` を import しないこと
+- ページが、機能の `index.ts` と `content.ts` のほかの `.ts` を import しないこと

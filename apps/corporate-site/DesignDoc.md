@@ -157,6 +157,7 @@ flowchart TD
 ### section の構成
 
 画面、section、使うページの対応は次のとおり。
+画面の列は画面 ID で示す。section に分けない画面は、section のディレクトリを「なし」にする。
 画面ごとの公開面は、`features/<画面 ID>/index.ts` が再輸出する画面のコンポーネントである。
 ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 

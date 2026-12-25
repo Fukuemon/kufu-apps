@@ -21,7 +21,7 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
 - コンポーネントのファイルの名前は PascalCase にする。例は `Button.tsx`、`UserCard.tsx`。
 - presentation のコンポーネントに `Presentation` の接尾辞を付けない。`<Component>.astro` がそのまま presentation である。
 - section の名前は、route の名前ではなくドメインで付ける。
-  - 1 つのドメインが複数の section を持つときは、接頭辞で表す。例は `products-category`、`products-detail`。取扱製品の画面は、ディレクトリが `features/product-list/`、title の `<Section>` が `ProductsDetail` である。お問い合わせの画面は `features/contact-info/` と `Contact` である。
+  - 1 つのドメインが複数の section を持つときは、接頭辞で表す。例は `products-category`。
 
 ### コンポーネントの名前の組み方
 
@@ -64,6 +64,7 @@ title は物理的な配置から機械的に決め、story を作るときに�
 - app の story: `Sections/<Section>/<Component>` か `Common/<Component>`
 - `packages/ui` の story: `コンポーネント/Base/<名前>`。はじめにとトークンのページを含む題の決め方は、[カタログの文書](../packages/ui/design/catalog.md#題の決め方) にある。
 - `<Section>` は、section のディレクトリの名前（kebab-case）を PascalCase にしたものにする。例は `products-category` から `ProductsCategory`。ほかの変換の規則は使わない。
+  - 例外は 2 つある。`features/product-list/` の `<Section>` は `ProductsDetail`、`features/contact-info/` の `<Section>` は `Contact` にする。title を変えると VRT の画像の名前が変わるためである。
 
 ## Comments
 
@@ -139,7 +140,7 @@ ADR: [workspace の package はソースを export し、ビルドの成果物�
   - corporate-site は `astro check`、packages と `e2e` は `tsc --noEmit` を実行する。ルートは `tsc` を実行しない。
   - package はソースを export するので、利用者の `typecheck` が、import した package のソースも一緒に確認する。
   - TypeScript の project references は入れない。CI の型のチェックが 60 秒を超えたときか、`dist/` を export する package ができたときに、入れるかを決め直す。
-- `check`、`knip`、`depcruise` は、package のタスクではなくリポジトリのタスクとして、ルートで直接実行する。`check` は `vp check` の後に `pnpm -r check` を実行する。
+- `check`、`knip`、`depcruise` は、package のタスクではなくリポジトリのタスクとして、ルートで直接実行する。`check` は、corporate-site の `astro sync`、`vp check`、デザインと CSS のチェック、`pnpm -r check` の順に実行する。
 - `e2e` と `vrt:route:run` は、ルートの script から `pnpm --filter @kufu/e2e` で、E2E の workspace の script を呼ぶ。
 - Storybook の起動はルートから対象へ委ねる。
   - `storybook` は共有と app の両方を並べて起動する。`storybook:ui` は `packages/ui` を、`storybook:corporate` は `apps/corporate-site` を対象にする。
