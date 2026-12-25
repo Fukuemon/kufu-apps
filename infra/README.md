@@ -32,11 +32,28 @@ token と key の値は macOS のキーチェーンに置き、ファイルに�
 ログインを付ける前に公開の URL ができないよう、次の順で進める。
 
 1. 手元で `infra/bootstrap/` を apply し、state 用の R2 バケットを作る。
-2. **Terraform Apply** を `scope=worker-only` で実行し、`cloudflare_worker` の箱だけを作る。
-3. Cloudflare dashboard の Worker `kufu-corporate-site` で、**Access** の **All traffic** を有効にする。有効にできないときは、ここで止める。
-4. Worker `kufu-corporate-site` の **Domains** タブで、Preview の `workers.dev` URL を有効にする。
-5. deploy 用の token を、対象の Worker だけの Editor で作り、GitHub の secret に登録する。
-6. **Preview Corporate Site** で `develop` の Preview を配信し、ログインの画面が出ることを確認する。
+2. GitHub に `infra` environment を作り、承認者と、使えるブランチを `develop` と `main` だけにする制限を付ける。管理者が保護を迂回できる設定は外す。設定を確認してから、apply 用の secret を登録する。先に **Terraform Apply** を実行すると、保護の無い environment ができる。
+3. **Terraform Apply** を `scope=worker-only` で実行し、`cloudflare_worker` の箱だけを作る。
+4. Cloudflare dashboard の Worker `kufu-corporate-site` で、**Access** の **All traffic** を有効にする。有効にできないときは、ここで止める。
+5. Worker `kufu-corporate-site` の **Domains** タブで、Preview の `workers.dev` URL を有効にする。
+6. deploy 用の token を、対象の Worker だけの Editor で作り、GitHub の secret に登録する。
+7. **Preview Corporate Site** で `develop` の Preview を配信し、ログインの画面が出ることを確認する。
+
+## apply の削除と置き換え
+
+**Terraform Apply** の `mode=apply` は、plan に削除か置き換えがあると失敗する。内容を `mode=plan` のログで確認し、許可するときだけ `allow_destroy` を `true` にして起動する。
+
+## 残った Preview を削除する
+
+コンフリクトのある PR を閉じると workflow が動かず、`pr-<番号>` の Preview が残る。削除の job が失敗したときも残る。このときは、手元で次を実行する。
+
+```sh
+(
+  export CLOUDFLARE_API_TOKEN="$(security find-generic-password -a "$USER" -s kufu-apps-cf-deploy-token -w)"
+  export CLOUDFLARE_ACCOUNT_ID="$(security find-generic-password -a "$USER" -s kufu-apps-cf-account-id -w)"
+  pnpm --filter @kufu/corporate-site exec wrangler preview delete --name "pr-<番号>"
+)
+```
 
 ## 検証コマンド
 
