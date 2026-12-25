@@ -429,12 +429,13 @@ async function compareTarget(
       );
       await read("menu");
       await interact("menu ");
-      await both(({ page }) =>
-        page
+      // constraint: Storybook では Astro の <script> が動かず、ボタンを押してもメニューは開かない。開いた側だけを閉じる(2026-12-25 に story common-siteheader の幅 375 の比較で確認)
+      await both(async ({ page }) => {
+        const opened = page
           .locator('[aria-controls][aria-expanded="true"]')
-          .first()
-          .dispatchEvent("click"),
-      );
+          .first();
+        if ((await opened.count()) > 0) await opened.dispatchEvent("click");
+      });
     }
 
     if ((await before.page.locator("details").count()) > 0) {
@@ -478,6 +479,12 @@ async function openPage(
       throw new Error(`Storybook が描画に失敗した: ${url}`);
     }
     if (kind === "docs") await page.waitForSelector("#storybook-docs *");
+    if (kind === "story") {
+      // constraint: Storybook 10.6 は play が終わる前に sb-show-main を付ける。描画の段階が finished になるまで待つ(2026-12-25 にカルーセルの story の幅 767 の同じビルドの比較と、ビルドの描画の段階の順で確認)
+      await page.waitForFunction(
+        'window.__STORYBOOK_PREVIEW__?.currentRender?.phase === "finished"',
+      );
+    }
   }
   await page.evaluate(async () => {
     await new Promise<void>((done) => {
