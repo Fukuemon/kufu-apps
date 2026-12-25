@@ -1,11 +1,8 @@
 import { companyProfile } from "../domain/company.js";
 import { contactInfo } from "../domain/contact.js";
 
-/** 会社の情報を載せる画面とフッターの文言。業務の事実は domain/company.ts が持つ。 */
+/** 会社の情報を載せる画面の文言。業務の事実は domain/company.ts が持つ。 */
 export const companyContent = {
-  footerSummary:
-    "機械工具と関連機器の販売、各種別作加工、小規模工事。兵庫県加古郡稲美町より、製造現場の調達と加工、設備の工事を支えます。",
-  tagline: "機械工具と関連機器 / 販売・加工・小規模工事",
   rows: [
     ["会社名", "有限会社フクウラ"],
     ["代表者", "代表取締役 福浦 崇志"],

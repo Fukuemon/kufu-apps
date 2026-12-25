@@ -20,7 +20,7 @@
         "src/pages/**/*.astro",
         ".storybook/{main,preview}.ts",
         "src/**/*.stories.@(ts|tsx)",
-        "src/components/**/*.astro",
+        "src/{components,features,layouts,shared}/**/*.astro",
         "scripts/*.mjs"
       ],
       "project": [
