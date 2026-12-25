@@ -1,16 +1,16 @@
 {
   "../../node_modules/.pnpm/@storybook+addon-docs@10.6.3_@types+react-dom@19.2.3_@types+react@19.2.14__@types+react_87794acbca1786d7c0ab1a34c3da2705/node_modules/@storybook/addon-docs/dist/_browser-chunks/Color-6AOWCN3U.js": {
-    "file": "_astro/Color-6AOWCN3U-DKz-8KaM.js",
+    "file": "_astro/Color-6AOWCN3U-BwuPPSNU.js",
     "name": "Color-6AOWCN3U",
     "src": "../../node_modules/.pnpm/@storybook+addon-docs@10.6.3_@types+react-dom@19.2.3_@types+react@19.2.14__@types+react_87794acbca1786d7c0ab1a34c3da2705/node_modules/@storybook/addon-docs/dist/_browser-chunks/Color-6AOWCN3U.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js",
       "_react-BC7ezz8_.js",
-      "_iframe-CRN_hji1.js",
+      "_iframe-BUJg_Txd.js",
       "_chunk-QQBDHPVZ-DGKYZDIn.js",
       "_theming-qY_-uOmC.js",
-      "_DocsRenderer-JROSPFPF-D6ysuOdP.js"
+      "_DocsRenderer-JROSPFPF-DLC1WdGU.js"
     ]
   },
   "../../node_modules/.pnpm/storybook@10.6.3_@types+react@19.2.14_prettier@3.8.3_react-dom@19.2.6_react@19.2.6__rea_8f663095bf851be08dce105855de4e12/node_modules/storybook/dist/_browser-chunks/WithTooltip-CDUNV5IS.js": {
@@ -52,7 +52,7 @@
     ]
   },
   "../../node_modules/.pnpm/storybook@10.6.3_@types+react@19.2.14_prettier@3.8.3_react-dom@19.2.6_react@19.2.6__rea_8f663095bf851be08dce105855de4e12/node_modules/storybook/dist/components/index.js": {
-    "file": "_astro/components-BUoi9DaX.js",
+    "file": "_astro/components-CcnoVFde.js",
     "name": "components",
     "src": "../../node_modules/.pnpm/storybook@10.6.3_@types+react@19.2.14_prettier@3.8.3_react-dom@19.2.6_react@19.2.6__rea_8f663095bf851be08dce105855de4e12/node_modules/storybook/dist/components/index.js",
     "isDynamicEntry": true,
@@ -60,7 +60,7 @@
       "_react-BC7ezz8_.js",
       "_chunk-W22LQPXL-D8ZN2z49.js",
       "_react-dom-B9pKCCmH.js",
-      "_DocsRenderer-JROSPFPF-D6ysuOdP.js"
+      "_DocsRenderer-JROSPFPF-DLC1WdGU.js"
     ]
   },
   "../../node_modules/.pnpm/storybook@10.6.3_@types+react@19.2.14_prettier@3.8.3_react-dom@19.2.6_react@19.2.6__rea_8f663095bf851be08dce105855de4e12/node_modules/storybook/dist/mocking-utils/mocker-runtime.js": {
@@ -73,8 +73,8 @@
       "_preload-helper-2GovK0wV.js"
     ]
   },
-  "_DocsRenderer-JROSPFPF-D6ysuOdP.js": {
-    "file": "_astro/DocsRenderer-JROSPFPF-D6ysuOdP.js",
+  "_DocsRenderer-JROSPFPF-DLC1WdGU.js": {
+    "file": "_astro/DocsRenderer-JROSPFPF-DLC1WdGU.js",
     "name": "DocsRenderer-JROSPFPF",
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js",
@@ -139,8 +139,8 @@
       "_react-dom-B9pKCCmH.js"
     ]
   },
-  "_iframe-CRN_hji1.js": {
-    "file": "_astro/iframe-CRN_hji1.js",
+  "_iframe-BUJg_Txd.js": {
+    "file": "_astro/iframe-BUJg_Txd.js",
     "name": "iframe",
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js",
@@ -148,26 +148,26 @@
       "_react-BC7ezz8_.js"
     ],
     "dynamicImports": [
-      "src/components/common/ContactBand.stories.ts",
-      "src/components/common/ContactCtaLink.stories.ts",
-      "src/components/common/SectionHeading.stories.ts",
-      "src/components/common/SiteFooter.stories.ts",
-      "src/components/common/SiteHeader.stories.ts",
-      "src/components/sections/business/BusinessFeatureRow.stories.ts",
-      "src/components/sections/business/BusinessSection.stories.ts",
-      "src/components/sections/company/CompanySection.stories.ts",
-      "src/components/sections/consultation/ConsultationSection.stories.ts",
-      "src/components/sections/contact/ContactSection.stories.ts",
-      "src/components/sections/hero/Hero.stories.ts",
-      "src/components/sections/products-category/FeaturedCategoryCard.stories.ts",
-      "src/components/sections/products-category/FeaturedCategoryCarousel.stories.ts",
-      "src/components/sections/products-category/ProductsCategorySection.stories.ts",
-      "src/components/sections/products-detail/ProductsCategoryAccordionList.stories.ts",
-      "src/components/sections/products-detail/ProductsDetailSection.stories.ts",
-      "src/components/sections/products-detail/ProductsHero.stories.ts",
-      "src/components/sections/products-detail/ProductsSidebarNav.stories.ts",
+      "src/features/contact-info/ContactSection.stories.ts",
+      "src/features/product-list/ProductsCategoryAccordionList.stories.ts",
+      "src/features/product-list/ProductsDetailSection.stories.ts",
+      "src/features/product-list/ProductsHero.stories.ts",
+      "src/features/product-list/ProductsSidebarNav.stories.ts",
+      "src/features/site-home/business/BusinessFeatureRow.stories.ts",
+      "src/features/site-home/business/BusinessSection.stories.ts",
+      "src/features/site-home/company/CompanySection.stories.ts",
+      "src/features/site-home/consultation/ConsultationSection.stories.ts",
+      "src/features/site-home/hero/Hero.stories.ts",
+      "src/features/site-home/products-category/FeaturedCategoryCard.stories.ts",
+      "src/features/site-home/products-category/FeaturedCategoryCarousel.stories.ts",
+      "src/features/site-home/products-category/ProductsCategorySection.stories.ts",
+      "src/layouts/ContactBand.stories.ts",
+      "src/layouts/SiteFooter.stories.ts",
+      "src/layouts/SiteHeader.stories.ts",
+      "src/shared/ui/ContactCtaLink.stories.ts",
+      "src/shared/ui/SectionHeading.stories.ts",
       "_react-18-Dx7pkHY2.js",
-      "_DocsRenderer-JROSPFPF-D6ysuOdP.js"
+      "_DocsRenderer-JROSPFPF-DLC1WdGU.js"
     ],
     "css": [
       "_astro/iframe-PL2RMivj.css"
@@ -230,171 +230,171 @@
     ]
   },
   "iframe.html": {
-    "file": "_astro/iframe-DFyPadCd.js",
+    "file": "_astro/iframe-BH_xMjX8.js",
     "name": "iframe",
     "src": "iframe.html",
     "isEntry": true,
     "imports": [
-      "_iframe-CRN_hji1.js"
+      "_iframe-BUJg_Txd.js"
     ]
   },
-  "src/components/common/ContactBand.stories.ts": {
-    "file": "_astro/ContactBand.stories-B7sfwt6l.js",
-    "name": "ContactBand.stories",
-    "src": "src/components/common/ContactBand.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/common/ContactCtaLink.stories.ts": {
-    "file": "_astro/ContactCtaLink.stories-4SsJ40ON.js",
-    "name": "ContactCtaLink.stories",
-    "src": "src/components/common/ContactCtaLink.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/common/SectionHeading.stories.ts": {
-    "file": "_astro/SectionHeading.stories-bTv_JbUH.js",
-    "name": "SectionHeading.stories",
-    "src": "src/components/common/SectionHeading.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/common/SiteFooter.stories.ts": {
-    "file": "_astro/SiteFooter.stories-DlzOjelh.js",
-    "name": "SiteFooter.stories",
-    "src": "src/components/common/SiteFooter.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/common/SiteHeader.stories.ts": {
-    "file": "_astro/SiteHeader.stories-DLPBkuh1.js",
-    "name": "SiteHeader.stories",
-    "src": "src/components/common/SiteHeader.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/business/BusinessFeatureRow.stories.ts": {
-    "file": "_astro/BusinessFeatureRow.stories-DptIXRlX.js",
-    "name": "BusinessFeatureRow.stories",
-    "src": "src/components/sections/business/BusinessFeatureRow.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/business/BusinessSection.stories.ts": {
-    "file": "_astro/BusinessSection.stories-BejpdKsD.js",
-    "name": "BusinessSection.stories",
-    "src": "src/components/sections/business/BusinessSection.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/company/CompanySection.stories.ts": {
-    "file": "_astro/CompanySection.stories-BjMSa4LO.js",
-    "name": "CompanySection.stories",
-    "src": "src/components/sections/company/CompanySection.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/consultation/ConsultationSection.stories.ts": {
-    "file": "_astro/ConsultationSection.stories-STo3npZb.js",
-    "name": "ConsultationSection.stories",
-    "src": "src/components/sections/consultation/ConsultationSection.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/contact/ContactSection.stories.ts": {
-    "file": "_astro/ContactSection.stories-mLH0wxj-.js",
+  "src/features/contact-info/ContactSection.stories.ts": {
+    "file": "_astro/ContactSection.stories-D6bwvzMk.js",
     "name": "ContactSection.stories",
-    "src": "src/components/sections/contact/ContactSection.stories.ts",
+    "src": "src/features/contact-info/ContactSection.stories.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js"
     ]
   },
-  "src/components/sections/hero/Hero.stories.ts": {
-    "file": "_astro/Hero.stories-BKDCNRER.js",
-    "name": "Hero.stories",
-    "src": "src/components/sections/hero/Hero.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/products-category/FeaturedCategoryCard.stories.ts": {
-    "file": "_astro/FeaturedCategoryCard.stories-D4XSu2Hg.js",
-    "name": "FeaturedCategoryCard.stories",
-    "src": "src/components/sections/products-category/FeaturedCategoryCard.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/products-category/FeaturedCategoryCarousel.stories.ts": {
-    "file": "_astro/FeaturedCategoryCarousel.stories-BXwMGGiI.js",
-    "name": "FeaturedCategoryCarousel.stories",
-    "src": "src/components/sections/products-category/FeaturedCategoryCarousel.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/products-category/ProductsCategorySection.stories.ts": {
-    "file": "_astro/ProductsCategorySection.stories-B3FRMy1L.js",
-    "name": "ProductsCategorySection.stories",
-    "src": "src/components/sections/products-category/ProductsCategorySection.stories.ts",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-sJBDdmOt.js"
-    ]
-  },
-  "src/components/sections/products-detail/ProductsCategoryAccordionList.stories.ts": {
-    "file": "_astro/ProductsCategoryAccordionList.stories-CVbW50kf.js",
+  "src/features/product-list/ProductsCategoryAccordionList.stories.ts": {
+    "file": "_astro/ProductsCategoryAccordionList.stories-zV2iJap7.js",
     "name": "ProductsCategoryAccordionList.stories",
-    "src": "src/components/sections/products-detail/ProductsCategoryAccordionList.stories.ts",
+    "src": "src/features/product-list/ProductsCategoryAccordionList.stories.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js"
     ]
   },
-  "src/components/sections/products-detail/ProductsDetailSection.stories.ts": {
-    "file": "_astro/ProductsDetailSection.stories-Bf_G2rt2.js",
+  "src/features/product-list/ProductsDetailSection.stories.ts": {
+    "file": "_astro/ProductsDetailSection.stories-BvUTr3zU.js",
     "name": "ProductsDetailSection.stories",
-    "src": "src/components/sections/products-detail/ProductsDetailSection.stories.ts",
+    "src": "src/features/product-list/ProductsDetailSection.stories.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js"
     ]
   },
-  "src/components/sections/products-detail/ProductsHero.stories.ts": {
-    "file": "_astro/ProductsHero.stories-DW1M2nrC.js",
+  "src/features/product-list/ProductsHero.stories.ts": {
+    "file": "_astro/ProductsHero.stories-Bc3YMnY6.js",
     "name": "ProductsHero.stories",
-    "src": "src/components/sections/products-detail/ProductsHero.stories.ts",
+    "src": "src/features/product-list/ProductsHero.stories.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js"
     ]
   },
-  "src/components/sections/products-detail/ProductsSidebarNav.stories.ts": {
-    "file": "_astro/ProductsSidebarNav.stories-CwUd4G-q.js",
+  "src/features/product-list/ProductsSidebarNav.stories.ts": {
+    "file": "_astro/ProductsSidebarNav.stories-CZOu6Str.js",
     "name": "ProductsSidebarNav.stories",
-    "src": "src/components/sections/products-detail/ProductsSidebarNav.stories.ts",
+    "src": "src/features/product-list/ProductsSidebarNav.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/business/BusinessFeatureRow.stories.ts": {
+    "file": "_astro/BusinessFeatureRow.stories-nTayJGlM.js",
+    "name": "BusinessFeatureRow.stories",
+    "src": "src/features/site-home/business/BusinessFeatureRow.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/business/BusinessSection.stories.ts": {
+    "file": "_astro/BusinessSection.stories-BCqgF8Ph.js",
+    "name": "BusinessSection.stories",
+    "src": "src/features/site-home/business/BusinessSection.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/company/CompanySection.stories.ts": {
+    "file": "_astro/CompanySection.stories-NOHbh-Dg.js",
+    "name": "CompanySection.stories",
+    "src": "src/features/site-home/company/CompanySection.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/consultation/ConsultationSection.stories.ts": {
+    "file": "_astro/ConsultationSection.stories-CmDwkDyo.js",
+    "name": "ConsultationSection.stories",
+    "src": "src/features/site-home/consultation/ConsultationSection.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/hero/Hero.stories.ts": {
+    "file": "_astro/Hero.stories-CayA4yZz.js",
+    "name": "Hero.stories",
+    "src": "src/features/site-home/hero/Hero.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/products-category/FeaturedCategoryCard.stories.ts": {
+    "file": "_astro/FeaturedCategoryCard.stories-CBOTLZzn.js",
+    "name": "FeaturedCategoryCard.stories",
+    "src": "src/features/site-home/products-category/FeaturedCategoryCard.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/products-category/FeaturedCategoryCarousel.stories.ts": {
+    "file": "_astro/FeaturedCategoryCarousel.stories-D9pWOSRB.js",
+    "name": "FeaturedCategoryCarousel.stories",
+    "src": "src/features/site-home/products-category/FeaturedCategoryCarousel.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/features/site-home/products-category/ProductsCategorySection.stories.ts": {
+    "file": "_astro/ProductsCategorySection.stories-BTz_MUx1.js",
+    "name": "ProductsCategorySection.stories",
+    "src": "src/features/site-home/products-category/ProductsCategorySection.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/layouts/ContactBand.stories.ts": {
+    "file": "_astro/ContactBand.stories-CIW-tMg2.js",
+    "name": "ContactBand.stories",
+    "src": "src/layouts/ContactBand.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/layouts/SiteFooter.stories.ts": {
+    "file": "_astro/SiteFooter.stories-Djf0I3Tr.js",
+    "name": "SiteFooter.stories",
+    "src": "src/layouts/SiteFooter.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/layouts/SiteHeader.stories.ts": {
+    "file": "_astro/SiteHeader.stories-EV12W1A6.js",
+    "name": "SiteHeader.stories",
+    "src": "src/layouts/SiteHeader.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/shared/ui/ContactCtaLink.stories.ts": {
+    "file": "_astro/ContactCtaLink.stories-DVa6bYS4.js",
+    "name": "ContactCtaLink.stories",
+    "src": "src/shared/ui/ContactCtaLink.stories.ts",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-sJBDdmOt.js"
+    ]
+  },
+  "src/shared/ui/SectionHeading.stories.ts": {
+    "file": "_astro/SectionHeading.stories-DstBzEUk.js",
+    "name": "SectionHeading.stories",
+    "src": "src/shared/ui/SectionHeading.stories.ts",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-sJBDdmOt.js"
