@@ -156,24 +156,23 @@ flowchart TD
 
 ### section の構成
 
-section と、その公開面、使うページの対応は次のとおり。  
-section の名前はドメインで付けるので、ページとの対応はディレクトリから読めず、この表で表す。  
+画面、section、使うページの対応は次のとおり。
+画面ごとの公開面は、`features/<画面 ID>/index.ts` が再輸出する画面のコンポーネントである。
 ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 
-| section             | 公開面（`index.ts` が再輸出する） | 内部の presentation                                                                     | 使うページ  |
-| ------------------- | --------------------------------- | --------------------------------------------------------------------------------------- | ----------- |
-| `hero`              | `Hero.astro`                      | なし                                                                                    | `/`         |
-| `business`          | `BusinessSection.astro`           | `BusinessFeatureRow.astro`                                                              | `/`         |
-| `company`           | `CompanySection.astro`            | なし                                                                                    | `/`         |
-| `consultation`      | `ConsultationSection.astro`       | なし                                                                                    | `/`         |
-| `products-category` | `ProductsCategorySection.astro`   | `FeaturedCategoryCarousel.astro`、`FeaturedCategoryCard.astro`                          | `/`         |
-| `product-list`      | `ProductsDetailSection.astro`     | `ProductsHero.astro`、`ProductsSidebarNav.astro`、`ProductsCategoryAccordionList.astro` | `/products` |
-| `contact-info`      | `ContactSection.astro`            | なし                                                                                    | `/contact`  |
+| 画面（公開するコンポーネント）                  | section のディレクトリ | section のコンポーネント        | 内部の presentation                                                                     | 使うページ  |
+| ----------------------------------------------- | ---------------------- | ------------------------------- | --------------------------------------------------------------------------------------- | ----------- |
+| `site-home`（`SiteHome.astro`）                 | `hero`                 | `Hero.astro`                    | なし                                                                                    | `/`         |
+| `site-home`                                     | `consultation`         | `ConsultationSection.astro`     | なし                                                                                    | `/`         |
+| `site-home`                                     | `business`             | `BusinessSection.astro`         | `BusinessFeatureRow.astro`                                                              | `/`         |
+| `site-home`                                     | `products-category`    | `ProductsCategorySection.astro` | `FeaturedCategoryCarousel.astro`、`FeaturedCategoryCard.astro`                          | `/`         |
+| `site-home`                                     | `company`              | `CompanySection.astro`          | なし                                                                                    | `/`         |
+| `product-list`（`ProductsDetailSection.astro`） | なし                   | `ProductsDetailSection.astro`   | `ProductsHero.astro`、`ProductsSidebarNav.astro`、`ProductsCategoryAccordionList.astro` | `/products` |
+| `contact-info`（`ContactSection.astro`）        | なし                   | `ContactSection.astro`          | なし                                                                                    | `/contact`  |
 
-- 複数の section で使うコンポーネントは `src/shared/ui/` に、全ページの layout、ヘッダー、フッターと問い合わせの帯は `src/layouts/` に平らに置く。
+- 複数の機能か `site-home` の複数の section で使うコンポーネントは `src/shared/ui/` に、全ページの layout、ヘッダー、フッターと問い合わせの帯は `src/layouts/` に平らに置く。
   - 例は `BaseLayout`、`SiteHeader`、`SiteFooter`、`SectionHeading`、`ContactCtaLink`、`ContactBand`。
-- `products-category` は products のドメインのデータ（`productCategories` と `categoryMakers` の collection）を扱うが、載せる先は `/` である。
-  - ドメインと載せるページが一致しないので、ディレクトリはドメインで分け、ページとの対応はこの表で表す。
+- `products-category` は products のドメインのデータ（`productCategories` と `categoryMakers` の collection）を扱うが、載せる先はトップなので、`site-home` の下に置く。
 
 ### コンテンツの一次情報
 
