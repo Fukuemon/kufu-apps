@@ -3,6 +3,11 @@ import type { CDPSession, JSHandle, Page } from "@playwright/test";
 /** 要素を指す CSS のセレクタ（html>body:nth-of-type(1)>div:nth-of-type(2)）を作る、ページの中の関数。 */
 export type PathOf = JSHandle<(element: Element) => string>;
 
+/** 要素か疑似要素の、プロパティと値を読む、ページの中の関数。 */
+export type StyleOf = JSHandle<
+  (element: Element, pseudo: string) => Record<string, string>
+>;
+
 /** 1 つの要素か疑似要素の、computed style の要約。key は「要素のパス 疑似要素」。 */
 type Digest = readonly [key: string, hash: string];
 
@@ -29,6 +34,34 @@ export function createPathOf(page: Page): Promise<PathOf> {
     }
     return [current.localName, ...parts].join(">");
   });
+}
+
+/**
+ * ページの中に、要素か疑似要素のプロパティと値を読む関数を置く。ページを読み直したら作り直す。
+ * カスタムプロパティは読まず、値の中の origin は取り除く。
+ * 要素の margin は、使われた px ではなく、計算値（auto や %）を読む。
+ */
+export function createStyleOf(page: Page): Promise<StyleOf> {
+  return page.evaluateHandle(
+    () =>
+      (element: Element, pseudo: string): Record<string, string> => {
+        const style = getComputedStyle(element, pseudo || null);
+        // constraint: Chromium の getComputedStyle は、レイアウトが正しくても auto の margin に 0px を返すことがあり、待っても変わらない。computedStyleMap() の計算値はレイアウトによらない(2026-12-25 に、同じビルドのトップページを幅 1535 と 1536 で読み、再レイアウトすると値が直ることで確認)
+        // limit: computedStyleMap() は疑似要素を読めないので、疑似要素の margin は getComputedStyle で読む。直す条件: 同じビルドの比較で疑似要素の margin が違うとき
+        const computed = pseudo ? null : element.computedStyleMap();
+        const declarations: Record<string, string> = {};
+        for (let i = 0; i < style.length; i += 1) {
+          const name = style.item(i);
+          if (name.startsWith("--")) continue;
+          const value =
+            computed && name.startsWith("margin-")
+              ? String(computed.get(name))
+              : style.getPropertyValue(name);
+          declarations[name] = value.replaceAll(location.origin, "");
+        }
+        return declarations;
+      },
+  );
 }
 
 /**
@@ -62,7 +95,6 @@ export async function settle(page: Page): Promise<void> {
 
 /**
  * 要素と疑似要素の computed style を読み、要約の一覧を返す。
- * カスタムプロパティは読まない。
  *
  * @param roots 読む範囲のセレクタ。html と body は、範囲の外でも読む
  * @param scope 指定すると、このパスの要素の子孫と祖先だけを読む
@@ -70,11 +102,12 @@ export async function settle(page: Page): Promise<void> {
 export function readDigests(
   page: Page,
   pathOf: PathOf,
+  styleOf: StyleOf,
   roots: readonly string[],
   scope: string | null,
 ): Promise<Digest[]> {
   return page.evaluate(
-    ({ toPath, rootSelectors, scopePath }) => {
+    ({ toPath, readStyle, rootSelectors, scopePath }) => {
       const elements = new Set<Element>();
       const scopeElement = scopePath ? document.querySelector(scopePath) : null;
       if (scopePath && !scopeElement) return [];
@@ -140,48 +173,41 @@ export function readDigests(
         }
         const path = toPath(element);
         for (const pseudo of pseudosOf(element)) {
-          const style = getComputedStyle(element, pseudo || null);
           let text = "";
-          for (let i = 0; i < style.length; i += 1) {
-            const name = style.item(i);
-            if (name.startsWith("--")) continue;
-            text += `${name}:${style.getPropertyValue(name)};`;
+          for (const [name, value] of Object.entries(
+            readStyle(element, pseudo),
+          )) {
+            text += `${name}:${value};`;
           }
-          digests.push([
-            `${path} ${pseudo}`,
-            hash(text.replaceAll(location.origin, "")),
-          ]);
+          digests.push([`${path} ${pseudo}`, hash(text)]);
         }
       }
       return digests;
     },
-    { toPath: pathOf, rootSelectors: [...roots], scopePath: scope },
+    {
+      toPath: pathOf,
+      readStyle: styleOf,
+      rootSelectors: [...roots],
+      scopePath: scope,
+    },
   );
 }
 
 /** readDigests の key が指す要素か疑似要素の、プロパティと値を返す。要素が無ければ null を返す。 */
 export function readDeclarations(
   page: Page,
+  styleOf: StyleOf,
   key: string,
 ): Promise<Record<string, string> | null> {
-  return page.evaluate((target) => {
-    const separator = target.indexOf(" ");
-    const element = document.querySelector(target.slice(0, separator));
-    if (!element) return null;
-    const style = getComputedStyle(
-      element,
-      target.slice(separator + 1) || null,
-    );
-    const declarations: Record<string, string> = {};
-    for (let i = 0; i < style.length; i += 1) {
-      const name = style.item(i);
-      if (name.startsWith("--")) continue;
-      declarations[name] = style
-        .getPropertyValue(name)
-        .replaceAll(location.origin, "");
-    }
-    return declarations;
-  }, key);
+  return page.evaluate(
+    ({ readStyle, target }) => {
+      const separator = target.indexOf(" ");
+      const element = document.querySelector(target.slice(0, separator));
+      if (!element) return null;
+      return readStyle(element, target.slice(separator + 1));
+    },
+    { readStyle: styleOf, target: key },
+  );
 }
 
 /**

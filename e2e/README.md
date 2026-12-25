@@ -64,4 +64,6 @@ node e2e/computed-style/compare.mts <移す前> <移した後> --only /contact -
 
 違いがあると終了コード 1 で終わり、`.ai-out/computed-style/report.json` に要素、状態、プロパティ、前後の値を書き出す。
 要素はタグと順番で対応させるので、DOM の構造を変えた箇所は、要素の増減として出る。
+要素の `margin` は、使われた px ではなく、計算値を比べる。`mx-auto` の値は `auto` と出る。
+Chromium の `getComputedStyle` が、`auto` の `margin` に `0px` を返すことがあるためである。
 比べる状態と比べないものは、スクリプトの先頭の説明にある。

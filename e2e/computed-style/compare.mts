@@ -16,6 +16,7 @@
  * 比べないもの: カスタムプロパティ、::-webkit- で始まる疑似要素、複数の要素を同時に hover した状態、
  * :active、要素を足したり消したりする JavaScript の操作のうち上に無いもの。
  * 画面に入ると現れる要素は、動きを減らす設定で読み込み直して全て現れた状態にする。
+ * 要素の margin は、使われた px ではなく、計算値（auto や %）を比べる。理由は probe.mts の createStyleOf にある。
  *
  * 終了コード: 0 は違いが無い、1 は違いがある、2 は引数か保存先が正しくないか、ページを開けない
  */
@@ -35,13 +36,14 @@ import type { Browser, CDPSession, Page } from "@playwright/test";
 
 import {
   createPathOf,
+  createStyleOf,
   findHosts,
   forcePseudoState,
   readDeclarations,
   readDigests,
   settle,
 } from "./probe.mts";
-import type { PathOf } from "./probe.mts";
+import type { PathOf, StyleOf } from "./probe.mts";
 import { serve } from "./serve.mts";
 import type { StaticServer } from "./serve.mts";
 
@@ -78,7 +80,13 @@ type Difference = {
   after: string;
 };
 
-type Side = { page: Page; cdp: CDPSession; url: string; pathOf: PathOf };
+type Side = {
+  page: Page;
+  cdp: CDPSession;
+  url: string;
+  pathOf: PathOf;
+  styleOf: StyleOf;
+};
 
 type Result = { reads: number; mismatched: number; details: Difference[] };
 
@@ -278,7 +286,13 @@ async function compareTarget(
     const cdp = await context.newCDPSession(page);
     await cdp.send("DOM.enable");
     await cdp.send("CSS.enable");
-    return { page, cdp, url, pathOf: await createPathOf(page) };
+    return {
+      page,
+      cdp,
+      url,
+      pathOf: await createPathOf(page),
+      styleOf: await createStyleOf(page),
+    };
   };
 
   try {
@@ -289,10 +303,14 @@ async function compareTarget(
     const digestBoth = async (scope: string | null) => {
       await both(({ page }) => settle(page));
       return Promise.all([
-        readDigests(before.page, before.pathOf, roots, scope).then(
-          (digests) => new Map(digests),
-        ),
-        readDigests(after.page, after.pathOf, roots, scope).then(
+        readDigests(
+          before.page,
+          before.pathOf,
+          before.styleOf,
+          roots,
+          scope,
+        ).then((digests) => new Map(digests)),
+        readDigests(after.page, after.pathOf, after.styleOf, roots, scope).then(
           (digests) => new Map(digests),
         ),
       ]);
@@ -316,8 +334,8 @@ async function compareTarget(
         if (detailed >= DETAILS_PER_STATE) continue;
         detailed += 1;
         const [left, right] = await Promise.all([
-          readDeclarations(before.page, key),
-          readDeclarations(after.page, key),
+          readDeclarations(before.page, before.styleOf, key),
+          readDeclarations(after.page, after.styleOf, key),
         ]);
         const difference = {
           target: `${target.build} ${target.name}`,
@@ -392,6 +410,7 @@ async function compareTarget(
       await side.page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(side.page, side.url, target.kind);
       side.pathOf = await createPathOf(side.page);
+      side.styleOf = await createStyleOf(side.page);
     });
     await read("reduced-motion");
     await both(({ page }) =>
