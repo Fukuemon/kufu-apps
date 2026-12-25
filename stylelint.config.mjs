@@ -10,11 +10,22 @@
 const BREAKPOINTS = ["40rem", "48rem", "760px", "64rem", "80rem", "96rem"];
 
 /**
- * font-size と font に書ける値。文字の大きさはセマンティックトークンで指定する。
+ * font-size に書ける値。文字の大きさはセマンティックトークンで指定する。
  * var() の予備の値（カンマから後ろ）は、大きさを直に書けるので許さない。
  */
 const TOKEN_OR_INHERITED = [
   "/^var\\(\\s*--[^,]*\\)$/",
+  "inherit",
+  "initial",
+  "unset",
+];
+
+/** font の中の 1 つの値。予備の値の無い var() だけにする。 */
+const TOKEN_VAR = "var\\(\\s*--[\\w-]+\\s*\\)";
+
+/** font に書ける値。直接書いた大きさを混ぜられないように、var() を空白か / で並べた形だけにする。 */
+const TOKENS_OR_INHERITED = [
+  new RegExp(`^${TOKEN_VAR}(?:(?:\\s*/\\s*|\\s+)${TOKEN_VAR})*$`),
   "inherit",
   "initial",
   "unset",
@@ -81,22 +92,24 @@ export default {
       },
     ],
     "at-rule-disallowed-list": [
-      ["/^layer$/i", "/^keyframes$/i"],
+      ["/^layer$/i", "/^keyframes$/i", "/^import$/i"],
       {
         /** 違反した at-rule の名前に合わせて、理由か置き場を示す文を返す。 */
-        message: (atRule) =>
-          atRule.toLowerCase().includes("layer")
-            ? "*.module.css は @layer の外に書く"
-            : "@keyframes は app の共有の CSS に置く",
+        message: (atRule) => {
+          const name = atRule.toLowerCase();
+          if (name.includes("layer"))
+            return "*.module.css は @layer の外に書く";
+          if (name.includes("import"))
+            return "*.module.css に @import を書かない。別のファイルの class は composes で使う";
+          return "@keyframes は app の共有の CSS に置く";
+        },
       },
     ],
-    /** どの名前にも一致しない形にして、@import の layer(名前) を止める。名前の無い layer は見ない。 */
-    "layer-name-pattern": [
-      "(?!)",
-      { message: "*.module.css は @layer の外に書く" },
-    ],
     "declaration-property-value-allowed-list": [
-      { "/^font(-size)?$/i": TOKEN_OR_INHERITED },
+      {
+        "/^font-size$/i": TOKEN_OR_INHERITED,
+        "/^font$/i": TOKENS_OR_INHERITED,
+      },
       {
         /** 許していない font-size か font の宣言を、プロパティと値を添えて知らせる文を返す。 */
         message: (property, value) =>
