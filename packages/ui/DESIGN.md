@@ -92,7 +92,7 @@ DADS の指針から外れる規則は、この節に並べない。その規則
     - 悪い例: 必須の欄を、印の文字を出さずに見出しの色だけで示す。
 - `TEXT-MIN-SIZE`: 14px より小さい文字を使わない。本文と操作の文字は 16px にし、14px は補足だけに使う。文字の大きさは、トークンの文書の「文字」の表のユーティリティだけで書く。Tailwind のデフォルトの名前（`text-sm`、`text-base` など）と、任意値（`text-[0.8125rem]`、`text-[clamp(...)]`）は書かない。
   - 例外: 12px の `eyebrow` だけを置く。DADS は 14 CSS px 未満を原則として認めない。`eyebrow` は、番号と、値の種類のラベル（Tel、Fax、E-mail）と、ロゴに添えた欧文の社名（FUKUURA）だけに使う。どれも短い欧文と数字で、文として読ませないため、外す。社名はロゴの一部として残す（[Kufu の見た目の ADR](../../docs/adr/kufu-identity-japanese-labels.md)）。文、操作の文字、和文のラベルと補足には使わない。
-  - 確認: `pnpm check:design` の中の `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`。`eyebrow` の使い道は、レビューで見る。`*.module.css` の `font-size` と `font` は、`pnpm check:css` で確認する。`*.module.css` の `font-size` と `font` には、`var()` の予備の値を書けない。`font` は、`var()` を空白か `/` で並べた形か、`inherit`、`initial`、`unset` だけで書く。行の高さを数字で書くときは、`font-size` と `line-height` に分ける。
+  - 確認: `pnpm check:design` の中の `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`。`eyebrow` の使い道は、レビューで見る。`*.module.css` の `font-size` と `font` は、`pnpm check:css` で確認する。`*.module.css` の `font-size` と `font` には、`var()` の予備の値を書けない。`font` は `var()` を空白か `/` で区切って並べた形、または `inherit`、`initial`、`unset` だけで書く。行の高さを数字で書くときは、`font-size` と `line-height` に分けて書く。
 - `PRIMARY-ACTION-ONE`: 主のボタンは、1 つの画面かダイアログに 1 つまでにする。
   - 確認: レビューで、画面の主の操作が 1 つに決まるかを見る。ヘッダーの導線のように、全てのページに共通の領域のボタンを数えるかは、「決まっていない選択」にある。
     - 良い例: 問い合わせのフォームで、送信のボタンだけを塗りのボタンにする。
