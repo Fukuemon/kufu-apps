@@ -16,6 +16,7 @@ const setViewport = page.viewport.bind(page);
 /**
  * `@storybook/addon-vitest` 10.6 が story ごとに呼ぶ 1200x900 を上書きし、
  * 撮影幅 1280px・最小高さ 10px（storycap-testrun が内容に合わせて伸ばす）を保つ。
+ * vitest.config.ts の viewport とそろえる。描画側の幅を決めるのはこちらである。
  */
 page.viewport = () => setViewport(1280, 10);
 

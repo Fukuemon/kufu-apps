@@ -81,7 +81,7 @@ const patterns = [
 const isExcluded = (abs) =>
   excluded.some((e) => abs === e || abs.startsWith(e + sep));
 
-/** パスの `statSync` を実行し、壊れたシンボリックリンク等で読めない場合は終了コード 2 で止める。 */
+/** パスの `statSync` を実行し、壊れたシンボリックリンク等で読めない場合は、読めなかったファイルを通ったことにしないよう、終了コード 2 で止める。 */
 const statOrExit = (p) => {
   try {
     return statSync(p);

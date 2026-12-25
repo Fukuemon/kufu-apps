@@ -108,6 +108,7 @@ async function captureCorporate() {
 
 /**
  * 撮影した画像と baseline を reg-cli で比較し終了コードを返す。
+ * 方針は docs/adr/visual-regression-testing-policy.md にある。
  * 許容差分ピクセル数は 0、角丸のアンチエイリアス揺れ（1 チャンネル ±1）を吸収するため `matchingThreshold` を 0.02 にする。
  */
 function compare(target) {

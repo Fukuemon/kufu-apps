@@ -42,6 +42,7 @@ function fail(message, hint) {
 
 /**
  * コンテナ内で個別の volume に隠す `node_modules` のマウント先パス一覧を返す。
+ * workspace は glob で指定しているので、実ディレクトリから組み立てる。
  * 隠し損ねると Linux 向け依存がホスト側の bind mount へ書き込まれる。
  */
 function workspaceModulePaths() {

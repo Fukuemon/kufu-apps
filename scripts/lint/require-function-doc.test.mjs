@@ -146,6 +146,21 @@ await test("有効なケース: JSDoc と本文のある関数と、無名コー
       "export const makeAdder = (a: number) => (b: number) => a + b;",
       "export { plain, arrow, fnExpr, afterDirective, handler };",
     ].join("\n"),
+    "valid-comments.ts": [
+      "/** 理由のコメントを挟んだ関数。 */",
+      "// constraint: 外部の API がこの形を求める(2026-12-25 に確認)",
+      "export function afterConstraint() { return 1; }",
+      "/** ブロック形の抑制コメントを挟んだ関数。 */",
+      "/* oxlint-disable-next-line no-unused-vars */",
+      "export const afterBlockDirective = () => 2;",
+      "/** 型の抑制コメントを挟んだ関数。 */",
+      "// @ts-expect-error: 抑制の例",
+      "export const afterTsDirective = () => 3;",
+      "/** as で包んだ関数。 */",
+      "export const wrappedAs = (() => 4) as () => number;",
+      "/** satisfies で包んだ関数。 */",
+      "export const wrappedSatisfies = (() => 5) satisfies () => number;",
+    ].join("\n"),
     "valid-default.ts": [
       "/** デフォルト公開のアロー関数。 */",
       "export default () => 1;",
@@ -197,6 +212,15 @@ await test("無効なケース: コメントの無い関数を型・ファイル
       "export { noDoc, blockCommentOnly, tripleStar, assignFn };",
     ].join("\n"),
     "missing-default.ts": "export default () => 1;\n",
+    "missing-gap.ts": [
+      "/** ファイルの先頭の説明。 */",
+      "",
+      "export function afterFileHeader() { return 1; }",
+    ].join("\n"),
+    "missing-wrapped.ts": [
+      "export const wrappedAs = (() => 1) as () => number;",
+      "export const wrappedSatisfies = (() => 2) satisfies () => number;",
+    ].join("\n"),
     "missing.tsx": "export const Badge = () => <span>ok</span>;\n",
     "missing.astro": [
       "---",
@@ -214,6 +238,9 @@ await test("無効なケース: コメントの無い関数を型・ファイル
     diagnostics.map((d) => [d.file, d.line, d.code]),
     [
       ["missing-default.ts", 1, "kufu(require-function-doc)"],
+      ["missing-gap.ts", 3, "kufu(require-function-doc)"],
+      ["missing-wrapped.ts", 1, "kufu(require-function-doc)"],
+      ["missing-wrapped.ts", 2, "kufu(require-function-doc)"],
       ["missing.astro", 2, "kufu(require-function-doc)"],
       ["missing.astro", 6, "kufu(require-function-doc)"],
       ["missing.ts", 1, "kufu(require-function-doc)"],

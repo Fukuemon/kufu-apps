@@ -74,6 +74,7 @@ const RULES = [
     label: "14px より小さい文字か、テーマ変数に無い文字の大きさ",
     /**
      * Tailwind 既定サイズ（`text-xs`〜`text-9xl`、行高付きを含む）や長さ任意値の文字サイズ指定かを判定する。
+     * 既定の大きさは theme.css で消したので CSS にならず、親の大きさで描かれる。
      * `text-smoke` 等の色名や `length:` の無い `text-[var(--x)]` は対象外とする。
      */
     test: (variants, utility) =>
@@ -88,7 +89,7 @@ const excluded = EXCLUDES.map((p) => resolve(p));
 const isExcluded = (abs) =>
   excluded.some((e) => abs === e || abs.startsWith(e + sep));
 
-/** パスの `statSync` を実行し、壊れたシンボリックリンク等で読めない場合は終了コード 2 で止める。 */
+/** パスの `statSync` を実行し、壊れたシンボリックリンク等で読めない場合は、読めなかったファイルを通ったことにしないよう、終了コード 2 で止める。 */
 const statOrExit = (p) => {
   try {
     return statSync(p);
@@ -151,6 +152,8 @@ for (const p of paths.length ? paths : TARGETS) collect(p);
 
 /**
  * 1 行のソースを、`[]` と `()` の入れ子を保ちながら空白・引用符・区切り記号でクラス候補トークン配列へ分割する。
+ * 任意値は空白を含まないので、空白と引用符はいつでも区切りにする。
+ * 関数の呼び出し（cn("text-xs", x)）の ( の後ろを 1 語にまとめないためである。
  * `=`・`<`・`>` は属性値前後（`class:text-xs={small}` 等）で区切るために扱う。
  */
 const tokenize = (line) => {

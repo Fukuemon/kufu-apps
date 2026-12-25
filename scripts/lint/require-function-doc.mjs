@@ -2,9 +2,6 @@
  * 関数に JSDoc コメント（/** ... *\/）と説明の本文があるかを検査する oxlint の JS プラグイン規則。
  */
 
-const DIRECTIVE_COMMENT =
-  /^\s*(?:oxlint-disable(?:-next-line)?|eslint-disable(?:-next-line)?|@ts-(?:expect-error|ignore|nocheck))\b/;
-
 const TYPE_WRAPPER_TYPES = new Set([
   "TSAsExpression",
   "TSSatisfiesExpression",
@@ -99,27 +96,20 @@ function resolveNamedFunctionTargets(node) {
 
 /**
  * 対象ノードの直前に付いた JSDoc コメントを返す。
- * 抑制コメント（`oxlint-disable-next-line` 等）が間にある場合は、その手前までたどる。
+ * JSDoc でないコメントは読み飛ばす。JSDoc の終わりの行と、次のコメントか対象の始まりの行が
+ * 2 行以上離れているときは、その対象の説明とみなさない。
  */
 function findLeadingJsdoc(sourceCode, targets) {
   for (const target of targets) {
-    const comments = sourceCode.getCommentsBefore(target);
-    if (!comments || comments.length === 0) continue;
+    const comments = sourceCode.getCommentsBefore(target) ?? [];
+    let nextStartLine = target.loc.start.line;
 
-    for (let i = comments.length - 1; i >= 0; i -= 1) {
-      const comment = comments[i];
-      if (!comment) continue;
-      if (comment.type === "Line" && DIRECTIVE_COMMENT.test(comment.value)) {
-        continue;
+    for (const comment of comments.toReversed()) {
+      if (comment.type === "Block" && /^\*(?!\*)/u.test(comment.value)) {
+        if (nextStartLine - comment.loc.end.line <= 1) return comment;
+        break;
       }
-      if (
-        comment.type === "Block" &&
-        comment.value.startsWith("*") &&
-        !comment.value.startsWith("**")
-      ) {
-        return comment;
-      }
-      break;
+      nextStartLine = comment.loc.start.line;
     }
   }
 

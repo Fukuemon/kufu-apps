@@ -94,12 +94,8 @@ export default defineConfig({
         rules: { "import/no-default-export": "off" },
       },
       {
-        // 配布元から写したファイルは配布元と diff で比べるため、関数のコメント規則の対象から外す
-        files: [
-          "e2e/lint/e2e-authoring-rule.mjs",
-          "e2e/screens/helpers/**",
-          "docs/screens/_template/**",
-        ],
+        // constraint: 配布元から写したファイルは配布元と diff で比べるので、関数のコメントを足さない(2026-12-25 に、除外を外した vp lint がこの 2 か所を 30 件指摘することを確認)
+        files: ["e2e/lint/e2e-authoring-rule.mjs", "e2e/screens/helpers/**"],
         rules: {
           "kufu/require-function-doc": "off",
           "jsdoc/require-param-description": "off",
