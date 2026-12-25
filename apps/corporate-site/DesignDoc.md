@@ -40,7 +40,8 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
   - 表示だけの UI は、`@kufu/ui` のコンポーネントを `client:*` なしで静的に描画する。
   - ADR: [corporate-site の island の方針](../../docs/adr/corporate-site-island-policy.md)
 - 画像、フォント、スクリプトは、性能予算を意識して管理する。
-- コンポーネントは `components/sections/<section>/` の 1 階層に並べ、各 section の公開面は `index.ts` の再輸出だけにする。
+- `site-home` のコンポーネントは `components/sections/<section>/` の 1 階層に置く。  
+  取扱製品とお問い合わせは `features/product-list/` と `features/contact-info/` に置く。各 section の公開面は `index.ts` の再輸出だけにする。
   - 層と依存の向き、共有へ移す条件は [context/codebase.md](../../context/codebase.md#app-の中の層) にある。
   - ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 - `src/styles/` のファイルの分け方は [context/codebase.md](../../context/codebase.md#スタイルのファイル) にある。
@@ -166,8 +167,8 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 | `company`           | `CompanySection.astro`            | なし                                                                                    | `/`         |
 | `consultation`      | `ConsultationSection.astro`       | なし                                                                                    | `/`         |
 | `products-category` | `ProductsCategorySection.astro`   | `FeaturedCategoryCarousel.astro`、`FeaturedCategoryCard.astro`                          | `/`         |
-| `products-detail`   | `ProductsDetailSection.astro`     | `ProductsHero.astro`、`ProductsSidebarNav.astro`、`ProductsCategoryAccordionList.astro` | `/products` |
-| `contact`           | `ContactSection.astro`            | なし                                                                                    | `/contact`  |
+| `product-list`      | `ProductsDetailSection.astro`     | `ProductsHero.astro`、`ProductsSidebarNav.astro`、`ProductsCategoryAccordionList.astro` | `/products` |
+| `contact-info`      | `ContactSection.astro`            | なし                                                                                    | `/contact`  |
 
 - 複数の section で使うコンポーネントは `src/shared/ui/` に、全ページの layout、ヘッダー、フッターと問い合わせの帯は `src/layouts/` に平らに置く。
   - 例は `BaseLayout`、`SiteHeader`、`SiteFooter`、`SectionHeading`、`ContactCtaLink`、`ContactBand`。
@@ -246,7 +247,7 @@ sequenceDiagram
 ## Interface
 
 - route: `src/pages/index.astro`、`src/pages/products.astro`、`src/pages/contact.astro`
-- section: `src/components/sections/<section>/index.ts`
+- section: `src/components/sections/<section>/index.ts`。取扱製品とお問い合わせは `src/features/<画面 ID>/index.ts`
 - 共有の site のコンポーネント: `src/shared/ui/`。layout、ヘッダー、フッター、問い合わせの帯: `src/layouts/`
 - 内容のデータ: 画面の文言は `src/content/`、業務の事実は `src/domain/`、製品のデータと読み取りの関数は `src/infrastructure/`。collection の定義は `src/content.config.ts`、一次情報への参照は `src/domain/source-references.ts`
 - スタイルの entry: `src/styles/globals.css`

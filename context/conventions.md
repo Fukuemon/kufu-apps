@@ -21,7 +21,7 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
 - コンポーネントのファイルの名前は PascalCase にする。例は `Button.tsx`、`UserCard.tsx`。
 - presentation のコンポーネントに `Presentation` の接尾辞を付けない。`<Component>.astro` がそのまま presentation である。
 - section の名前は、route の名前ではなくドメインで付ける。
-  - 1 つのドメインが複数の section を持つときは、接頭辞で表す。例は `products-category`、`products-detail`。
+  - 1 つのドメインが複数の section を持つときは、接頭辞で表す。例は `products-category`、`products-detail`。取扱製品の画面は、ディレクトリが `features/product-list/`、title の `<Section>` が `ProductsDetail` である。お問い合わせの画面は `features/contact-info/` と `Contact` である。
 
 ### コンポーネントの名前の組み方
 
