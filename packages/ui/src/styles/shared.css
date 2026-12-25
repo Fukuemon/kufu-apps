@@ -38,7 +38,7 @@
  * 動きを減らす設定のときの止め方。画面とコンポーネントのコードに、この設定の条件を書かない（MOTION-REDUCE）。
  * アニメーションは全て止め、遷移は透明度だけを残す。時間を 0 にする書き方は、残す透明度の変化も止めるので使わない。
  * app の CSS が書いた animation、transition、scroll-behavior より優先させるため、!important を付ける。
- * transition のユーティリティを上書きするので、ユーティリティが残る間は @layer に入れない。
+ * @layer に入れないのは、ADR の移行の間の決まり（docs/adr/styling-css-modules.md）に従い、今の置き場を変えないためである。
  */
 @media (prefers-reduced-motion: reduce) {
   :root {
