@@ -36,12 +36,14 @@ if (targetArg && !(targetArg in TARGETS)) {
 }
 const targets = targetArg ? [targetArg] : Object.keys(TARGETS);
 
+/** エラーメッセージと任意の案内を標準エラーへ出し、終了コード 1 で停止する。 */
 function fail(message, hint) {
   console.error(`\n[vrt] ${message}`);
   if (hint) console.error(`      ${hint}`);
   process.exit(1);
 }
 
+/** コマンドをリポジトリルートで同期実行し、終了コードを返す。`allowFailure` が偽なら非ゼロ終了で即停止する。 */
 function run(command, commandArgs, options = {}) {
   const result = spawnSync(command, commandArgs, {
     cwd: repoRoot,
@@ -59,6 +61,7 @@ function run(command, commandArgs, options = {}) {
   return result.status ?? 1;
 }
 
+/** Storybook の `index.json` が応答するまで 300ms 間隔で待機する。`timeoutMs`（既定 60000ms）を超えたら停止する。 */
 async function waitForPort(port, timeoutMs = 60_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
@@ -74,11 +77,12 @@ async function waitForPort(port, timeoutMs = 60_000) {
   );
 }
 
-// addon-vitest は Vite で story を変換して描画するため、静的ビルドを使わない。
+/** `@kufu/ui` の story を Vitest 経由で撮影する。addon-vitest が変換して描画するため静的ビルドを使わない。 */
 function captureUi() {
   run("pnpm", ["--filter", "@kufu/ui", "vrt:capture"]);
 }
 
+/** `@kufu/corporate-site` の Storybook を静的ビルドして 6012 番ポートで配信し、test-runner で撮影する。 */
 async function captureCorporate() {
   run("pnpm", ["--filter", "@kufu/corporate-site", "storybook:build"]);
   const server = spawn(
@@ -102,8 +106,10 @@ async function captureCorporate() {
   }
 }
 
-// 許容 diff は 0 (docs/adr/visual-regression-testing-policy.md)。matchingThreshold だけ 0.02 にしているのは、角丸の
-// アンチエイリアスが 1 チャンネルあたり ±1 で揺れるため。差分ピクセル数は 0 のまま。
+/**
+ * 撮影した画像と baseline を reg-cli で比較し終了コードを返す。
+ * 許容差分ピクセル数は 0、角丸のアンチエイリアス揺れ（1 チャンネル ±1）を吸収するため `matchingThreshold` を 0.02 にする。
+ */
 function compare(target) {
   const actual = join(repoRoot, ".vrt/actual", target);
   const baseline = join(repoRoot, "vrt/baseline", target);

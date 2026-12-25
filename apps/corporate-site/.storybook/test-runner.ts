@@ -18,6 +18,10 @@ const VRT_STYLE = `
   * { caret-color: transparent !important; }
 `;
 
+/**
+ * `parameters.vrt.viewport` から撮影用の幅と高さ（px）を読む。
+ * 未指定なら `DEFAULT_VIEWPORT` を返し、形が不正なら例外を投げる。
+ */
 function readViewport(vrt: unknown): { width: number; height: number } {
   if (typeof vrt !== "object" || vrt === null || !("viewport" in vrt)) {
     return DEFAULT_VIEWPORT;
@@ -39,6 +43,7 @@ function readViewport(vrt: unknown): { width: number; height: number } {
 }
 
 const config: TestRunnerConfig = {
+  /** story の描画前に viewport を合わせ、動きを減らす設定と VRT 用のスタイルを適用する。 */
   async preVisit(page, context) {
     const story = await getStoryContext(page, context);
     await page.setViewportSize(readViewport(story.parameters["vrt"]));
@@ -48,6 +53,7 @@ const config: TestRunnerConfig = {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addStyleTag({ content: VRT_STYLE });
   },
+  /** 描画後の story のスクリーンショットを `.vrt/actual/corporate-site` へ保存する。 */
   async postVisit(page, context) {
     await screenshot(page, context, {
       output: {

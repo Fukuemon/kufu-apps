@@ -24,6 +24,7 @@ export const SECTION_PUBLIC_FILES = {
   contact: "ContactSection.astro",
 };
 
+/** 指定ディレクトリ配下を再帰的にたどり、検査対象の拡張子を持つファイルのパス一覧を返す。 */
 function walk(dir, files = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -42,6 +43,7 @@ const IMPORT_PATTERNS = [
   /^import\s+["']([^"']+)["']/gm, // side-effect import
 ];
 
+/** コメント行を除いたソースから、静的・動的・side-effect の import 先パスを抽出する。 */
 function importSpecifiers(source) {
   const code = source.replace(/^\s*(\/\/|\*).*$/gm, ""); // 行コメントへの誤一致を防ぐ
   const specs = [];
@@ -53,6 +55,7 @@ function importSpecifiers(source) {
   return specs;
 }
 
+/** 相対指定の import パスを `srcDir` 基準の POSIX 形式パスへ解決する。相対でないか `srcDir` の外を指す場合は null を返す。 */
 function resolveRelative(fromFile, spec, srcDir) {
   if (!spec.startsWith(".")) return null;
   const abs = path.resolve(path.dirname(fromFile), spec);
@@ -61,6 +64,7 @@ function resolveRelative(fromFile, spec, srcDir) {
   return rel.split(path.sep).join("/");
 }
 
+/** `srcDir` 基準のパスが `components/sections/<name>` 配下なら section 名と残りパスを返し、それ以外は null を返す。 */
 function sectionOf(relPath) {
   const match = relPath.match(/^components\/sections\/([^/]+)(\/|$)/);
   return match
@@ -69,7 +73,9 @@ function sectionOf(relPath) {
 }
 
 /**
- * @param {string} srcDir
+ * `srcDir` 配下の import を調べ、section 境界の規約に反する箇所のメッセージ一覧を返す。
+ *
+ * @param {string} srcDir 検査対象とするソースのルートディレクトリ
  * @param {Record<string, string>} sectionPublicFiles section 名 → 公開してよいファイル
  * @returns {string[]} 違反メッセージ
  */

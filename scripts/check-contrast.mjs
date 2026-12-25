@@ -139,6 +139,7 @@ if (conditional.length) {
 }
 
 const failures = [];
+/** 指定した前景・背景トークン組のコントラスト比を計算し、`minimum` 未満や色解決エラーを `failures` へ記録する。 */
 const check = (pairs, minimum) => {
   for (const [fg, bg] of pairs) {
     try {
@@ -160,30 +161,33 @@ if (failures.length) {
 }
 console.log(`${TEXT_PAIRS.length + NON_TEXT_PAIRS.length} 組が基準に届いた`);
 
-// ブロックの入れ子をたどり、:root のブロックの宣言を properties に、ほかのブロックのセマンティックトークンの宣言を conditional に入れる
+/** ブロックの入れ子をたどり、`:root`（または `--root` 指定）の変数宣言を `declarations` へ、ほかの条件付きセマンティックトークンを `conditional` へ集める。 */
 function readDeclarations(css, source) {
   const blocks = [];
   let text = "";
-  // @layer は条件ではないので、ブロックの名前から外す
+  /** `@layer` を除いた現在のブロック入れ子名を空白区切りで返す。 */
   const key = () => blocks.filter((b) => !/^@layer\b/.test(b)).join(" ");
-  // 外側のブロックが @layer だけで、一番内側のセレクタの並びに :root があるときだけ、条件のない値とみなす
+  /** 外側のブロックが `@layer` のみで、最内セレクタの並びに `:root` を含む無条件ブロックかを返す。 */
   const isPlainRoot = () =>
     blocks.slice(0, -1).every((b) => /^@layer\b/.test(b)) &&
     blocks
       .at(-1)
       .split(",")
       .some((s) => s.trim() === ":root");
+  /** 現在のブロックが無条件の `:root` または `--root` 指定に一致するかを判定し、一致した `--root` を記録する。 */
   const isRoot = () => {
     if (isPlainRoot()) return true;
     if (!roots.includes(key())) return false;
     matchedRoots.add(key());
     return true;
   };
+  /** 現在いる `@layer` の入れ子名をドット区切りで返す。 */
   const layerName = () =>
     blocks
       .filter((b) => /^@layer\b/.test(b))
       .map(nameOf)
       .join(".");
+  /** 蓄積した 1 文を `@layer` 宣言またはカスタムプロパティ宣言として処理し、バッファを空にする。 */
   const flush = () => {
     const statement = /^@layer\s+([^{]+)$/.exec(text.trim());
     if (statement)
@@ -224,22 +228,28 @@ function readDeclarations(css, source) {
   }
 }
 
+/** `@layer` ブロック見出しからレイヤー名だけを取り出す。 */
 function nameOf(block) {
   return block.replace(/^@layer\s*/, "").trim();
 }
 
+/** 初出のレイヤー名を出現順リスト `layers` へ登録する。 */
 function order(name) {
   if (name && !layers.includes(name)) layers.push(name);
 }
 
-// CSS のカスケードの順。通常の宣言は、layer の中より layer の外が、前の layer より後の layer が勝つ。!important は全部の通常の宣言に勝ち、layer の順が逆になる。
-// 入れ子の layer は、名前を . でつないだ 1 つの layer として順に並べる。親と子の layer の順の細かい規則は扱わない
+/**
+ * CSS のカスケード優先順位を数値化して返す。
+ * 通常宣言は後の layer と layer 外が強く、`!important` は全通常宣言に勝ち layer 順が逆になる。
+ * 入れ子の layer はドット連結の 1 レイヤーとして扱い、親子間の細かい規則は扱わない。
+ */
 function cascadeRank(layer, important) {
   const base = layers.length + 1;
   const position = layer ? layers.indexOf(layer) : base;
   return important ? 2 * base + (layer ? base - position : 0) : position;
 }
 
+/** ソース指定を絶対パスへ解決する。絶対・相対パス以外は `--resolve-from` 配下の `package.json` から解決する。 */
 function locate(source) {
   if (isAbsolute(source) || source.startsWith(".")) return resolve(source);
   return createRequire(join(resolve(resolveFrom), "package.json")).resolve(
@@ -247,7 +257,7 @@ function locate(source) {
   );
 }
 
-// var() の参照をたどり、6 桁の 16 進の色にする。参照の先がなければフォールバックを使う
+/** `var()` の参照を最大 `MAX_DEPTH` 段までたどり、6 桁の 16 進色（`#rrggbb`）を返す。参照先が無ければフォールバックを使い、循環・未定義・非 16 進は例外を投げる。 */
 function color(token) {
   let value = `var(${PREFIX}${token})`;
   const seen = new Set();
@@ -271,6 +281,7 @@ function color(token) {
   return value;
 }
 
+/** 6 桁の 16 進色から WCAG の相対輝度（0〜1）を算出する。 */
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -279,6 +290,7 @@ function luminance(hex) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+/** 2 つの 16 進色の WCAG コントラスト比（1〜21）を算出する。 */
 function contrast(a, b) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);

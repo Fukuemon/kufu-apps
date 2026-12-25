@@ -12,10 +12,11 @@ const VRT_STYLE = `
   * { caret-color: transparent !important; }
 `;
 
-// vitest.config.ts の viewport と揃える。描画側の幅を決めるのはこちら。
-// @storybook/addon-vitest 10.6 は、story ごとに page.viewport を 1200x900 で呼ぶ。
-// 呼び出しを固定の値に置き換え、幅と高さ (storycap-testrun が内容に合わせて伸ばす) を保つ。
 const setViewport = page.viewport.bind(page);
+/**
+ * `@storybook/addon-vitest` 10.6 が story ごとに呼ぶ 1200x900 を上書きし、
+ * 撮影幅 1280px・最小高さ 10px（storycap-testrun が内容に合わせて伸ばす）を保つ。
+ */
 page.viewport = () => setViewport(1280, 10);
 
 // storybook-addon-pseudo-states は、hover と押下の見た目を、#storybook-root に付けるクラスと、
