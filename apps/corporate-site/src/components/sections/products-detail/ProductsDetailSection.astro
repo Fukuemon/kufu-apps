@@ -1,18 +1,16 @@
 ---
-import { getCollection } from "astro:content";
-
 import ProductsCategoryAccordionList from "./ProductsCategoryAccordionList.astro";
 import ProductsHero from "./ProductsHero.astro";
 import ProductsSidebarNav from "./ProductsSidebarNav.astro";
 import { productGroups } from "../../../domain/product-groups.js";
 import { productsIndexContent } from "../../../content/products.js";
+import {
+  getCategoryMakers,
+  getProductCategories,
+} from "../../../infrastructure/product-catalog.js";
 
-const productCategories = (await getCollection("productCategories")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const categoryMakers = (await getCollection("categoryMakers")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const productCategories = await getProductCategories();
+const categoryMakers = await getCategoryMakers();
 
 const makersByCategory = new Map(
   categoryMakers.map((entry) => [entry.data.categoryId, entry]),
