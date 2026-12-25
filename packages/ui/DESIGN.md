@@ -123,18 +123,18 @@ DADS の指針から外れる規則は、この節に並べない。その規則
 
 チェックが見ないものは、レビューで見るか、見ていないものとして報告する。`check-utilities.mjs` の `--doc` は、規則の ID がこの文書にコードスパンで出るかを見る。
 
-| ID                     | 確認の方法                         | チェックが見ないもの                                                                                                                 |
-| ---------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `COLOR-TOKEN`          | `check-raw-values.mjs`             | 文字、角丸、影、動きの時間と緩急の値                                                                                                 |
-| `STATE-NOT-COLOR-ONLY` | レビュー                           |                                                                                                                                      |
-| `TEXT-MIN-SIZE`        | `check-utilities.mjs` と stylelint | クラスの名前を文字列の連結で組み立てた書き方。`*.module.css` でない CSS に書いた `font-size`。`eyebrow` を文や操作の文字に使った箇所 |
-| `PRIMARY-ACTION-ONE`   | レビュー                           |                                                                                                                                      |
-| `FOCUS-ONE`            | `check-utilities.mjs` と stylelint | クラスの名前を文字列の連結で組み立てた書き方。`focus-ring` を付け忘れた操作できる要素。JavaScript で描いたフォーカスの表示           |
-| `TARGET-SIZE`          | `packages/ui` の story の play     | corporate-site の画面で作る押せる要素。見た目の外に広げた押せる領域                                                                  |
-| `SPACING-SCALE`        | レビュー                           |                                                                                                                                      |
-| `LAYOUT-OVERFLOW`      | レビュー                           |                                                                                                                                      |
-| `MOTION-TOKEN`         | レビュー                           |                                                                                                                                      |
-| `MOTION-REDUCE`        | `check-utilities.mjs` とレビュー   | `theme.css` の止め方が動きを止めるか。`design-system-allow` で外した JavaScript の条件。クラスの名前を文字列の連結で組み立てた書き方 |
+| ID                     | 確認の方法                         | チェックが見ないもの                                                                                                                  |
+| ---------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `COLOR-TOKEN`          | `check-raw-values.mjs`             | 文字、角丸、影、動きの時間と緩急の値                                                                                                  |
+| `STATE-NOT-COLOR-ONLY` | レビュー                           |                                                                                                                                       |
+| `TEXT-MIN-SIZE`        | `check-utilities.mjs` と stylelint | クラスの名前を文字列の連結で組み立てた書き方。`*.module.css` でない CSS に書いた `font-size`。`eyebrow` を文や操作の文字に使った箇所  |
+| `PRIMARY-ACTION-ONE`   | レビュー                           |                                                                                                                                       |
+| `FOCUS-ONE`            | `check-utilities.mjs` と stylelint | クラスの名前を文字列の連結で組み立てた書き方。`focus-ring` を付け忘れた操作できる要素。JavaScript で描いたフォーカスの表示            |
+| `TARGET-SIZE`          | `packages/ui` の story の play     | corporate-site の画面で作る押せる要素。見た目の外に広げた押せる領域                                                                   |
+| `SPACING-SCALE`        | レビュー                           |                                                                                                                                       |
+| `LAYOUT-OVERFLOW`      | レビュー                           |                                                                                                                                       |
+| `MOTION-TOKEN`         | レビュー                           |                                                                                                                                       |
+| `MOTION-REDUCE`        | `check-utilities.mjs` とレビュー   | `shared.css` の止め方が動きを止めるか。`design-system-allow` で外した JavaScript の条件。クラスの名前を文字列の連結で組み立てた書き方 |
 
 ## 画面を作るときの手順
 
