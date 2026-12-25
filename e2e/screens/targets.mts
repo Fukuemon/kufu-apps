@@ -46,6 +46,7 @@ const SITE = "apps/corporate-site/src";
 /** 0 件の状態を作るための、どのカテゴリの名前にもメーカーの名前にも当たらない語。 */
 const NO_MATCH_QUERY = "該当しない検索語";
 
+/** 狭い画面で閉じた索引を必要なら開いたうえで、該当しない検索語を入力し 0 件表示の状態を作る。 */
 const searchNoMatch = async (page: Page) => {
   const input = page.getByTestId("product-list-search");
   // constraint: 幅の狭い画面では索引が閉じているので、利用者と同じように見出しを押して開く

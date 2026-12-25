@@ -14,6 +14,7 @@ export const productsCategoryLinks = (page: Page): Locator =>
 export const productsCategoryArticles = (page: Page): Locator =>
   page.locator('article[data-testid^="product-list-category-"]');
 
+/** カテゴリ・メーカー名で絞り込む検索入力欄を返す。 */
 export const productsSearchBox = (page: Page): Locator =>
   page.getByRole("searchbox", { name: "カテゴリ・メーカー名で検索" });
 

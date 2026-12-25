@@ -31,6 +31,7 @@ const volumeScope = createHash("sha256")
   .digest("hex")
   .slice(0, 10);
 
+/** エラーメッセージと任意の案内を標準エラーへ出し、終了コード 1 で停止する。 */
 function fail(message, hint) {
   console.error(`\n[vrt] ${message}`);
   if (hint) {
@@ -39,8 +40,11 @@ function fail(message, hint) {
   process.exit(1);
 }
 
-// workspace は glob 指定のため実ディレクトリから組み立てる。隠し損ねると container の
-// install が Linux 向けの依存をホストの bind mount へ書き込む。
+/**
+ * コンテナ内で個別の volume に隠す `node_modules` のマウント先パス一覧を返す。
+ * workspace は glob で指定しているので、実ディレクトリから組み立てる。
+ * 隠し損ねると Linux 向け依存がホスト側の bind mount へ書き込まれる。
+ */
 function workspaceModulePaths() {
   const paths = ["/work/node_modules"];
   for (const group of ["apps", "packages"]) {

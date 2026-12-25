@@ -18,6 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  /** 標準の複数行入力欄のタップ領域が最小サイズ基準を満たすことを検証する。 */
   play: async ({ canvasElement }) => {
     await expectTargetSize(within(canvasElement).getByRole("textbox"));
   },
@@ -47,7 +48,7 @@ export const LongValue: Story = {
 // マウスを乗せた状態。storybook-addon-pseudo-states で :hover の見た目を出す。
 export const Hover: Story = {
   parameters: { pseudo: { hover: true } },
-  // 枠の色の transition が終わるのを待つ
+  /** 枠線の色変化 transition が終わるまで 400ms 待つ。 */
   play: async () => {
     await new Promise((resolve) => setTimeout(resolve, 400));
   },
@@ -55,6 +56,7 @@ export const Hover: Story = {
 
 // Tab キーでフォーカスした状態。focus-ring の表示を、VRT で見る。
 export const Focused: Story = {
+  /** Tab キーで複数行入力欄にフォーカスを当て、transition 完了まで 400ms 待つ。 */
   play: async ({ canvasElement }) => {
     await userEvent.tab();
     await expect(within(canvasElement).getByRole("textbox")).toHaveFocus();

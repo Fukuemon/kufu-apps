@@ -1,5 +1,6 @@
 import ProductsSidebarNav from "./ProductsSidebarNav.astro";
 
+/** story 用の製品カテゴリエントリを生成する。 */
 const category = (id: string, order: number, name: string) => ({
   id,
   collection: "productCategories" as const,

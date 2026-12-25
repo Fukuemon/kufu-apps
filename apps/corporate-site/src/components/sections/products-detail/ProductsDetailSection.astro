@@ -126,6 +126,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
   //     [data-products-empty] #products-category-groups : ProductsCategoryAccordionList.astro
   //   - [data-products-backtop] : このファイル (assembly 層)
   // 上記コンポーネントの data-* / id と、幅の条件と `q` の名前を変更する場合は、このスクリプトと上の is:inline のスクリプトも合わせて更新する。
+  /** 検索語と比較対象の文字列を小文字化・NFKC 正規化し、空白を取り除いて返す。 */
   const normalize = (value: string) =>
     value.toLowerCase().normalize("NFKC").replace(/\s+/g, "");
 
@@ -149,7 +150,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     if (event.matches && nav) nav.open = true;
   });
 
-  // 検索: カテゴリ名 / メーカー名で絞り込み、一致した accordion を開く
+  /** カテゴリ名とメーカー名で一覧を絞り込み、一致したカテゴリのアコーディオンを開いて件数表示と空表示を更新する。 */
   const applyFilter = (raw: string) => {
     const query = normalize(raw);
     let matchCount = 0;
@@ -208,9 +209,11 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
 
   const searchParam = "q";
 
+  /** 現在 URL の `q` クエリパラメーターを読み、未指定なら空文字を返す。 */
   const readSearchFromUrl = () =>
     new URL(window.location.href).searchParams.get(searchParam) ?? "";
 
+  /** URL の `q` を検索入力欄へ反映し、一覧の絞り込みを実行する。 */
   const applySearchFromUrl = () => {
     if (!search) return;
 
@@ -219,6 +222,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     applyFilter(value);
   };
 
+  /** 入力した検索語を現在 URL の `q` パラメーターへ `replaceState` で反映する。空ならパラメーターを削除する。 */
   const writeSearchToUrl = (value: string) => {
     const url = new URL(window.location.href);
     const query = value.trim();

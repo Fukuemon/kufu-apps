@@ -128,7 +128,11 @@ async function render(
               {
                 destination: basename(out),
                 format: "css/variables",
-                options: { outputReferences: true, fileHeader: () => header },
+                options: {
+                  outputReferences: true,
+                  /** 生成 CSS の先頭コメント行（再生成コマンドとライセンス表記）を返す。 */
+                  fileHeader: () => header,
+                },
               },
             ],
           },
@@ -183,6 +187,7 @@ function noticeLines(extension: unknown): string[] {
   return ["", ...sourceText.split("\n"), "", ...license.split("\n")];
 }
 
+/** 値が null でないオブジェクトかを判定する型ガード。 */
 function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === "object" && value !== null;
 }
@@ -221,6 +226,7 @@ function tokenProblems(
  * @returns カレントディレクトリからの相対で書いたコマンド
  */
 function commandLine(out: string, sources: readonly string[]): string {
+  /** パスをカレントディレクトリ基準の相対パスへ正規化する。空なら `"."` を返す。 */
   const fromCwd = (p: string): string =>
     relative(process.cwd(), resolve(p)) || ".";
   return [
@@ -232,6 +238,7 @@ function commandLine(out: string, sources: readonly string[]): string {
   ].join(" ");
 }
 
+/** エラーメッセージを標準エラーへ出し、終了コード 2 でプロセスを終了する。 */
 function fail(message: string): never {
   console.error(message);
   return process.exit(EXIT_ERROR);
