@@ -90,6 +90,16 @@ pnpm check:design
 
 チェックから外している組と理由は、[packages/ui/design/tokens.md](packages/ui/design/tokens.md) にある。
 
+`*.module.css` の書き方は、次のコマンドで確認する。`pnpm check` と CI も、このコマンドを流す。
+
+```sh
+pnpm check:css
+```
+
+規則は [stylelint.config.mjs](stylelint.config.mjs) にある。行を外すときは、`/* stylelint-disable-next-line <規則名> -- <理由> */` のように理由を書く。
+
+画面とコンポーネントを `.module.css` に移す変更では、移す前と後の computed style も比べる。手順は [e2e/README.md](e2e/README.md#computed-style-の比較) にある。
+
 ## 画面仕様書を直すとき
 
 画面仕様書は `docs/screens/` にあり、1 画面を 1 つの Markdown で書く。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、画面の一覧と ID の規則は [docs/screens/index.md](docs/screens/index.md) に、進める順はスキル write-screen-spec にある。

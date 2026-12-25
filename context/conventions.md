@@ -192,6 +192,10 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
   - markup の構造ごと分岐する見た目の variant は、条件分岐のまま保つ。
   - variant のない固定の class のコンポーネントは、Tailwind の utility を直接書いてよい。
 - motion のトークンは役割で名前を付ける（`--kufu-motion-fast` など）。値と 1 対 1 の数値のトークンは作らない。
+- `*.module.css` の書き方は、`pnpm check:css`（`stylelint.config.mjs`）が確認する。
+  - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
+- `*.module.css` の class は、`styles["root"]` の形で読む。
+  - 型の宣言が index signature なので、`styles.root` は型のチェックが失敗する。値の型は `string | undefined` になり、無い class の名前は型のチェックで止まらない。
 - app の Storybook でも Tailwind を適用するため、`.storybook/preview.ts` で `globals.css` を import する。
   - `@storybook-astro/framework` は `astro.config.mjs` の Vite plugin を読み込むので、Tailwind v4 は Astro と同じ `@tailwindcss/vite` の設定で動く。
 

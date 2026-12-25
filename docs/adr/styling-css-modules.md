@@ -55,6 +55,7 @@
 ## 見直す条件
 
 - Tailwind CSS を外し終えたとき。Tailwind CSS が残る間の規則と、移す変更の確認の項目を消す。
+  - `scripts/check-utilities.mjs` を消すときは、フォーカスのセレクタの中の `outline`、`box-shadow`、`border` を stylelint で止める。同じスクリプトが `*.module.css` で止めている `prefers-reduced-motion` の条件の移し先も決める。
 - `@custom-media` を主要なブラウザが変換なしで読めるようになったとき。
 
 ## 関連

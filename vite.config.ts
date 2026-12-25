@@ -81,10 +81,11 @@ export default defineConfig({
         // constraint: Storybook の main.ts は、設定を default export にする(出典: https://storybook.js.org/docs/api/main-config/main-config)
         // constraint: Storybook の test-runner.ts は、設定を default export にする(出典: https://github.com/storybookjs/test-runner/blob/next/README.md)
         // constraint: Vite、Vitest、Astro、Playwright、commitlint は、設定を default export で読み込む(2026-12-25 に各設定ファイルの形で確認)
+        // constraint: stylelint は、設定を default export で読み込む(出典: https://stylelint.io/user-guide/configure)
         files: [
           "**/*.stories.{ts,tsx}",
           "**/.storybook/{main,preview,test-runner}.ts",
-          "**/{astro,commitlint,playwright,vite,vitest}.config.{ts,mjs}",
+          "**/{astro,commitlint,playwright,stylelint,vite,vitest}.config.{ts,mjs}",
         ],
         rules: { "import/no-default-export": "off" },
       },

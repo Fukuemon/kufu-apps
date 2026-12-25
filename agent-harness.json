@@ -24,7 +24,9 @@
       "contact": "問い合わせ"
     }
   },
-  "design_system": {},
+  "design_system": {
+    "tokens_css": "packages/ui/src/tokens/tokens.css"
+  },
   "workflow": {
     "presets": {
       "feature": {
