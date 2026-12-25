@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import { businessContent } from "./business.js";
-import categoryMakers from "./category-makers.json";
-import { companyProfile } from "./company.js";
-import { contactInfo } from "./contact.js";
+import categoryMakers from "../infrastructure/category-makers.json";
+import { companyProfile } from "../domain/company.js";
+import { contactInfo } from "../domain/contact.js";
 import { heroContent } from "./hero.js";
-import productCategories from "./product-categories.json";
+import productCategories from "../infrastructure/product-categories.json";
 import { servicePillars } from "./services.js";
 import {
   companyProfileSource,
   manufacturersSource,
-} from "./source-references.js";
+} from "../domain/source-references.js";
 
 describe("corporate site content data", () => {
   it("keeps product categories and makers aligned as one source", () => {

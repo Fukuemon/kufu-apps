@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 import ProductsCategoryAccordionList from "./ProductsCategoryAccordionList.astro";
 import ProductsHero from "./ProductsHero.astro";
 import ProductsSidebarNav from "./ProductsSidebarNav.astro";
-import { productGroups } from "../../../content/product-groups.js";
+import { productGroups } from "../../../domain/product-groups.js";
 import { productsIndexContent } from "../../../content/products.js";
 
 const productCategories = (await getCollection("productCategories")).sort(
