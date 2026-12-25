@@ -1,4 +1,4 @@
-# corporate-site の開発環境を `develop` の Preview にし、公開まで本番と Preview を Cloudflare Access で保護する（案）
+# corporate-site の開発環境を `develop` の Preview にし、公開まで本番と Preview を Cloudflare Access で保護する
 
 ## 決定
 

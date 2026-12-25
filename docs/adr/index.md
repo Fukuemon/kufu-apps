@@ -19,7 +19,7 @@
 | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | [infra-monorepo-workers-terraform-wrangler](infra-monorepo-workers-terraform-wrangler.md)           | infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する |
 | [subdomains-and-workers](subdomains-and-workers.md)                                                 | サブドメインに分ける規則を決め、1 つの配信物を 1 つの Worker とホスト名に割り当てる                                                  |
-| [corporate-site-workers-environments-and-access](corporate-site-workers-environments-and-access.md) | corporate-site の開発環境を `develop` の Preview にし、公開まで本番と Preview を Cloudflare Access で保護する（案）                  |
+| [corporate-site-workers-environments-and-access](corporate-site-workers-environments-and-access.md) | corporate-site の開発環境を `develop` の Preview にし、公開まで本番と Preview を Cloudflare Access で保護する                        |
 
 ## リポジトリとツールチェーン
 
