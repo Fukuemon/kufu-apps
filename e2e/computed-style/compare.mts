@@ -88,7 +88,13 @@ type Side = {
   styleOf: StyleOf;
 };
 
-type Result = { reads: number; mismatched: number; details: Difference[] };
+type Result = {
+  reads: number;
+  mismatched: number;
+  details: Difference[];
+  /** 前と後の CSS のファイルの中身が全て同じビルドの名前。 */
+  identicalBuilds: string[];
+};
 
 /**
  * 引数を読み、保存か比較を実行する。
@@ -206,6 +212,25 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+/** ディレクトリの CSS のファイルの中身を、並べ替えて返す。ファイルの名前は見ない。 */
+function readStyleSheets(directory: string): string[] {
+  return readdirSync(directory, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(directory, file), "utf8"))
+    .sort();
+}
+
+/** CSS のファイルがあり、前と後で中身が全て同じかを返す。 */
+function hasSameStyleSheets(before: string, after: string): boolean {
+  const first = readStyleSheets(before);
+  const second = readStyleSheets(after);
+  return (
+    first.length > 0 &&
+    first.length === second.length &&
+    first.every((content, index) => content === second[index])
+  );
+}
+
 /** 配信を始め、全てのページと story を全ての幅で比べる。 */
 async function compare(
   before: string,
@@ -228,8 +253,27 @@ async function compare(
       ),
     ),
   );
-  const browser = await chromium.launch();
-  const result: Result = { reads: 0, mismatched: 0, details: [] };
+  /** 全ての配信を終える。 */
+  const closeServers = () => {
+    for (const server of servers.values()) {
+      server.before.close();
+      server.after.close();
+    }
+  };
+  const browser = await chromium.launch().catch((error: unknown) => {
+    closeServers();
+    throw error;
+  });
+  const result: Result = {
+    reads: 0,
+    mismatched: 0,
+    details: [],
+    identicalBuilds: BUILDS.map(({ name }) => name).filter(
+      (name) =>
+        targets.some((target) => target.build === name) &&
+        hasSameStyleSheets(join(before, name), join(after, name)),
+    ),
+  };
   const queue = targets.flatMap((target) =>
     widths.map((width) => ({ target, width })),
   );
@@ -260,10 +304,7 @@ async function compare(
     await Promise.all(Array.from({ length: jobs }, worker));
   } finally {
     await browser.close();
-    for (const server of servers.values()) {
-      server.before.close();
-      server.after.close();
-    }
+    closeServers();
   }
   return result;
 }
@@ -376,7 +417,7 @@ async function compareTarget(
     };
 
     const tried = new Set<string>();
-    /** hover とフォーカスを 1 要素ずつ当てて比べる。同じページと幅で当てた要素は飛ばす。state は状態の名前の前置きである。 */
+    /** hover とフォーカスを 1 要素ずつ当てて比べる。同じページと幅で当てた要素は飛ばすが、summary と [aria-expanded] の要素は状態ごとに当てる。state は状態の名前の前置きである。 */
     const interact = async (state: string) => {
       const [first, second] = await Promise.all(
         [before, after].map(({ page, pathOf }) =>
@@ -384,6 +425,7 @@ async function compareTarget(
         ),
       );
       if (!first || !second) return;
+      const toggles = new Set([...first.toggles, ...second.toggles]);
       const cases = [
         { pseudo: "hover", self: ["hover"], ancestors: ["hover"] },
         {
@@ -394,8 +436,9 @@ async function compareTarget(
       ] as const;
       for (const { pseudo, self, ancestors } of cases) {
         for (const path of new Set([...first[pseudo], ...second[pseudo]])) {
-          if (tried.has(`${pseudo} ${path}`)) continue;
-          tried.add(`${pseudo} ${path}`);
+          const key = `${toggles.has(path) ? state : ""}${pseudo} ${path}`;
+          if (tried.has(key)) continue;
+          tried.add(key);
           const releases = await Promise.all(
             [before, after].map(({ cdp }) =>
               forcePseudoState(cdp, path, [...self], [...ancestors]),
@@ -551,6 +594,11 @@ function report(result: Result, out: string): void {
   console.log(
     `${result.reads} 回読み、違いのある要素は ${result.mismatched} 件。詳細: ${out}`,
   );
+  if (result.identicalBuilds.length > 0) {
+    console.log(
+      `同じビルドを比べている（前と後の CSS が全て同じ）: ${result.identicalBuilds.join(", ")}`,
+    );
+  }
   if (result.mismatched > 0) process.exitCode = 1;
 }
 

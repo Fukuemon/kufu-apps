@@ -12,7 +12,7 @@ export type StyleOf = JSHandle<
 type Digest = readonly [key: string, hash: string];
 
 /** ページの中の、hover とフォーカスを当てる要素のパス。 */
-type Hosts = { hover: string[]; focus: string[] };
+type Hosts = { hover: string[]; focus: string[]; toggles: string[] };
 
 /**
  * ページの中に、要素のパスを作る関数を置く。ページを読み直したら作り直す。
@@ -283,6 +283,9 @@ export function findHosts(
       return {
         hover: [...hover].filter(inRoots).map(toPath),
         focus: [...document.querySelectorAll(focusable)]
+          .filter(inRoots)
+          .map(toPath),
+        toggles: [...document.querySelectorAll("summary, [aria-expanded]")]
           .filter(inRoots)
           .map(toPath),
       };
