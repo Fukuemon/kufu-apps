@@ -9,10 +9,10 @@
 - 存在しないパスには `not_found_handling: "404-page"` で 404 を返す。404 ページは別の issue #141 で扱う。
 - 独自ドメインは Kufu 専用のドメインを取る。取る時期はこの ADR では決めない。ドメイン名は未定。
   - ドメインは Terraform の変数 `site_domain` で渡す。`site_domain` が空の間は、独自ドメインのリソースを作らない。
-- 仮の判断として、独自ドメインが決まるまでは、Access のログインを付けて `workers.dev` の URL を使う。
+- 独自ドメインを取るまでは、Access のログインを付けた `workers.dev` の URL を確認用に使う。
   - 独自ドメインが決まるまでは、`wrangler.jsonc` の `workers_dev` と `preview_urls` を `true` にする。
 - 初回は Worker の箱（`cloudflare_worker`）だけを先に作る。Access を有効にしてから、deploy 用の token を登録して配信する。
-  - Access を有効にできないときは、deploy 用の token を登録しない。
+  - Cloudflare の画面で Access を先に有効にできないときは、deploy 用の token を登録せず、配信しないで、オーナーに尋ね直す。
 
 ## 理由（Why）
 
