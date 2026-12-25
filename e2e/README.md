@@ -16,6 +16,7 @@ e2e/
 ├── tests/
 │   ├── specs/<機能>/<振る舞い>.e2e.ts
 │   └── selectors/        # role、文言、CSS のセレクタでの指し方
+├── computed-style/       # 移行の間だけ置く、computed style の比較
 └── corporate-site/       # route の VRT（route-vrt.spec.ts）と baseline
 ```
 
@@ -35,3 +36,32 @@ E2E のテストのコードは `packages/*` に置かない。
 ## VRT
 
 route の VRT は [README.md](../README.md) の「route 側」のセクションにある。
+
+## computed style の比較
+
+`computed-style/compare.mts` は、画面とコンポーネントを `.module.css` に移す変更で、移す前と後のビルドの computed style を比べる。
+VRT が撮らない状態と幅の違いを見つけるためのもので、CI では流さない。Tailwind CSS を外す変更で、ディレクトリごと消す。
+
+1. 移す前のコミットでビルドし、成果物を保存する。
+2. 移した後のコミットで同じようにビルドし、別の保存先に保存する。
+3. 2 つの保存先を比べる。
+
+```sh
+pnpm build
+pnpm storybook:build
+node e2e/computed-style/compare.mts --save .ai-out/computed-style/before
+# 移した後のコミットで、もう一度ビルドする
+node e2e/computed-style/compare.mts --save .ai-out/computed-style/after
+node e2e/computed-style/compare.mts .ai-out/computed-style/before .ai-out/computed-style/after
+```
+
+`--save` は、保存先に前の成果物が残っていると失敗する。
+全ページと全 story を比べると時間がかかるので、直している間は `--only` と `--widths` で絞る。
+
+```sh
+node e2e/computed-style/compare.mts <移す前> <移した後> --only /contact --widths 375,1280
+```
+
+違いがあると終了コード 1 で終わり、`.ai-out/computed-style/report.json` に要素、状態、プロパティ、前後の値を書き出す。
+要素はタグと順番で対応させるので、DOM の構造を変えた箇所は、要素の増減として出る。
+比べる状態と比べないものは、スクリプトの先頭の説明にある。

@@ -25,6 +25,7 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 - pnpm workspace: package を管理する。
 - Astro: コーポレートサイトの framework として使う。
 - TypeScript: 言語として使う。
+- stylelint: `*.module.css` の書き方を確認する。設定はルートの `stylelint.config.mjs` にある。
 - Vite+（`vite-plus`）: 同梱の oxfmt で整形し、同梱の oxlint で lint を掛ける。設定はルートの `vite.config.ts` の `fmt` と `lint` にある。
   - 型を使う規則は、`lint.options.typeAware` で掛ける。
   - Markdown も整形の対象にする。
