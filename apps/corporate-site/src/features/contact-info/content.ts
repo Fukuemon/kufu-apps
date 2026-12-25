@@ -11,7 +11,7 @@ export const contactPageContent = {
     address: "所在地",
   },
   notice: {
-    hours: contactInfo.hours,
+    hours: `受付時間 / ${contactInfo.hours}`,
     estimate:
       "お見積りはお電話・FAX・メールでも承ります。図面がある場合はメール添付いただくとスムーズです。",
   },
