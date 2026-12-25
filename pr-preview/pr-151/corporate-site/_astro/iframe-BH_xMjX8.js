@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BUJg_Txd.js";e();
