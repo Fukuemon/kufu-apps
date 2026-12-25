@@ -228,7 +228,7 @@ content 層の方式は、内容の性質で選ぶ。
 - デザインシステムの規則として app をまたいで働かせるスタイルは、`packages/ui/src/styles/` に置き、`@kufu/ui/theme.css` が読み込む。app に固有の要素の base のスタイルは、app の `base.css` に置く。
   - 要素の初期化は `reset.css` に置き、`@layer base` に入れる。
   - 見出しの折り返し、フォーカスの表示、動きを減らす設定の止め方は `shared.css` に置く。
-  - 動きを減らす設定の止め方は、ADR の移行の間の決まりに従って今の置き場を変えず、`@layer` に入れない。
+  - 動きを減らす設定の止め方は、ADR で定めた移行の間の決まりに従って、今の置き場を変えず、`@layer` に入れない。
 - corporate-site は、app の Tailwind v4 の entry `src/styles/globals.css` を持つ。
   - entry は `tailwindcss` の `theme.css` と `utilities.css` だけを読み、preflight を読まない。`packages/ui` の Storybook の `preview.css` も同じにする。
   - ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)
