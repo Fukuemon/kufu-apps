@@ -1,17 +1,19 @@
 import { companyProfile } from "../../../domain/company.js";
 import { contactInfo } from "../../../domain/contact.js";
+import { companyProfileSource } from "../../../domain/source-references.js";
 
 /** 会社の情報を載せる画面の文言。業務の事実は domain/company.ts が持つ。 */
 export const companyContent = {
+  sourceReferences: [companyProfileSource],
   rows: [
-    ["会社名", "有限会社フクウラ"],
-    ["代表者", "代表取締役 福浦 崇志"],
-    ["資本金", "300万円"],
+    ["会社名", companyProfile.name],
+    ["代表者", companyProfile.representative],
+    ["資本金", companyProfile.capital],
     [
       "事業内容",
       "機械工具・関連機器の販売／各種機械加工・樹脂成型・板金溶接・ゴム製品加工／小規模工事",
     ],
-    ["創立", "1996年（平成8年）6月"],
+    ["創立", companyProfile.founded],
     ["所在地", companyProfile.address],
     ["電話 / FAX", contactInfo.telFax],
     ["E-mail", contactInfo.email],
