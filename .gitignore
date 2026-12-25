@@ -17,6 +17,13 @@ __pycache__/
 storybook-static
 .storybook-pages
 .vrt
+.wrangler/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
 
 
 # APM dependencies

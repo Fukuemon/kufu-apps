@@ -28,7 +28,13 @@
     "vrt:route:run": "pnpm --filter @kufu/e2e vrt:route:run",
     "knip": "knip",
     "depcruise": "dependency-cruiser .",
-    "check:specs": "bash scripts/check-specs-residue.sh"
+    "check:specs": "bash scripts/check-specs-residue.sh",
+    "infra:init": "terraform -chdir=infra/cloudflare init",
+    "infra:plan": "terraform -chdir=infra/cloudflare plan",
+    "infra:apply": "terraform -chdir=infra/cloudflare apply",
+    "infra:check": "bash scripts/check-infra.sh",
+    "infra:bootstrap:init": "terraform -chdir=infra/bootstrap init",
+    "infra:bootstrap:apply": "terraform -chdir=infra/bootstrap apply"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",

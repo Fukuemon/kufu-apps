@@ -30,6 +30,7 @@
       "project": ["src/**/*.{ts,tsx,css}"]
     }
   },
+  "ignoreBinaries": ["terraform"],
   "ignoreDependencies": [
     "textlint-rule-no-mix-dearu-desumasu",
     "textlint-rule-preset-ai-words-ja",
