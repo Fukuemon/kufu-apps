@@ -20,8 +20,6 @@ export const SECTION_PUBLIC_FILES = {
   company: "CompanySection.astro",
   consultation: "ConsultationSection.astro",
   "products-category": "ProductsCategorySection.astro",
-  "products-detail": "ProductsDetailSection.astro",
-  contact: "ContactSection.astro",
 };
 
 /** 指定ディレクトリ配下を再帰的にたどり、検査対象の拡張子を持つファイルのパス一覧を返す。 */

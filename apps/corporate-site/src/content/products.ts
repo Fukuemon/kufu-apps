@@ -11,29 +11,3 @@ export const productsCategoryContent = {
     href: "/products",
   },
 } as const;
-
-export const productsHeroContent = {
-  breadcrumb: { home: "トップ", current: "取扱製品" },
-  title: "製造現場に必要な製品を、確かなメーカー網で。",
-  lead: "駆動・伝動、空圧・油圧、工具、測定、搬送、工場設備まで。全18カテゴリ・延べ約320社の取扱メーカーから、製品の選定と調達に応えます。",
-  primaryCta: { label: "製品について相談する", href: "/contact" },
-  secondaryCta: {
-    label: "カテゴリ一覧を見る",
-    href: "#products-nav",
-  },
-  imageAlt: "機械工具・関連機器",
-  mediaCaption: {
-    title: "機械工具・関連機器",
-    sub: "駆動・伝動 / 工具・測定 / 搬送 / 工場設備",
-  },
-} as const;
-
-export const productsIndexContent = {
-  title: "取扱製品カテゴリ",
-  lead: "製造現場の調達で相談が多い領域を18のカテゴリに整理し、各カテゴリの取扱メーカーを一覧にまとめています。",
-} as const;
-
-export const productsContactBandContent = {
-  title: "掲載のないメーカー・型番も確認します。",
-  lead: "メーカー名、型番、数量、希望納期が分かる場合は、問い合わせ時にご記入ください。代替品や別作加工の可否も含めて確認します。",
-} as const;

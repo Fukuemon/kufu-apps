@@ -42,7 +42,7 @@ ADR: [デザインの基準を実装にする](../docs/adr/design-source-of-trut
 ### app の中の層
 
 Astro の app は、`content`、section、`shared/ui/`、`layouts/`、`pages` に分ける。  
-section は `components/sections/<section>/` の 1 階層に並べ、route の層を作らない。  
+`site-home` の section は `components/sections/<section>/` の 1 階層に並べ、取扱製品とお問い合わせは `features/<画面 ID>/` に置く。  
 IA を変えてもディレクトリを動かさずに済むよう、構造をページの構成から切り離すためである。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
