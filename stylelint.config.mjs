@@ -39,6 +39,7 @@ export default {
     "at-rule-disallowed-list": [
       ["layer", "keyframes"],
       {
+        /** 違反した at-rule の名前に合わせて、理由か置き場を示す文を返す。 */
         message: (atRule) =>
           atRule.includes("layer")
             ? "*.module.css は @layer の外に書く"
@@ -48,6 +49,7 @@ export default {
     "declaration-property-value-allowed-list": [
       { "font-size": TOKEN_OR_INHERITED, font: TOKEN_OR_INHERITED },
       {
+        /** 許していない font-size か font の宣言を、プロパティと値を添えて知らせる文を返す。 */
         message: (property, value) =>
           `TEXT-MIN-SIZE 文字の大きさはトークンの var(--…) で指定する (${property}: ${value})`,
       },
@@ -55,6 +57,7 @@ export default {
     "declaration-property-value-disallowed-list": [
       { "/^outline(-style|-width)?$/": ["/(^|\\s)(none|0(px)?)(\\s|$)/"] },
       {
+        /** フォーカスの表示を消す outline の宣言を、プロパティと値を添えて知らせる文を返す。 */
         message: (property, value) =>
           `FOCUS-ONE フォーカスの表示を消さない (${property}: ${value})`,
       },

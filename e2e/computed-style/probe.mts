@@ -134,6 +134,7 @@ export function readDigests(
         }
       }
 
+      /** 要素の種類と属性から、読む対象を返す。空文字列は要素そのもので、ほかは疑似要素である。 */
       const pseudosOf = (element: Element): string[] => {
         const pseudos = ["", "::before", "::after"];
         const name = element.localName;
@@ -155,6 +156,7 @@ export function readDigests(
         }
         return pseudos;
       };
+      /** 宣言の文字列を、比較に使う短い要約にする。暗号の用途には使わない。 */
       const hash = (text: string): string => {
         let first = 0x811c9dc5;
         let second = 0x01000193;
@@ -223,6 +225,7 @@ export function findHosts(
     ({ toPath, rootSelectors }) => {
       const focusable =
         "a[href], area[href], button, input, select, textarea, summary, [tabindex], [contenteditable]";
+      /** 要素が roots の範囲にあり、描かれているかを返す。 */
       const inRoots = (element: Element) =>
         rootSelectors.some((selector) => element.closest(selector)) &&
         element.getClientRects().length > 0;
@@ -251,6 +254,7 @@ export function findHosts(
       const hover = new Set<Element>(
         document.querySelectorAll(`${focusable}, label`),
       );
+      /** 複合セレクタに合う要素を、hover の対象に足す。要素を選べないセレクタは飛ばす。 */
       const add = (compound: string) => {
         try {
           for (const element of document.querySelectorAll(compound)) {
@@ -260,6 +264,7 @@ export function findHosts(
           // limit: 疑似要素のように要素を選べない複合セレクタは飛ばす。直す条件: そのセレクタの hover を比べる必要が出たとき
         }
       };
+      /** CSS の規則を入れ子までたどり、:hover の付いた要素を集める。parent は外側の規則のセレクタで、& の置き換えに使う。 */
       const visit = (rules: CSSRuleList, parent: string) => {
         for (const rule of rules) {
           if (rule instanceof CSSStyleRule) {
@@ -310,6 +315,7 @@ export async function forcePseudoState(
     if (nodeId === 0) return async () => {};
     nodeIds.push(nodeId);
   }
+  /** 祖先と要素のそれぞれに、指定の疑似クラスを当てる。空の配列を渡すと解除する。 */
   const apply = async (selfStates: string[], ancestorStates: string[]) => {
     for (const [index, nodeId] of nodeIds.entries()) {
       await cdp.send("CSS.forcePseudoState", {

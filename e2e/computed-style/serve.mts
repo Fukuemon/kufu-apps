@@ -49,6 +49,7 @@ export async function serve(directory: string): Promise<StaticServer> {
   }
   return {
     origin: `http://127.0.0.1:${address.port}`,
+    /** 接続中のものも切って、配信を終える。 */
     close: () => {
       server.closeAllConnections();
       server.close();

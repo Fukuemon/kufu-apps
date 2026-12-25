@@ -147,6 +147,7 @@ function save(destination: string): void {
 
 /** 2 つの保存先のページと story の一覧を作る。片方にしか無いものがあれば失敗する。 */
 function listTargets(before: string, after: string): Target[] {
+  /** 1 つの保存先にある、全てのビルドのページと story の一覧を返す。ビルドのディレクトリが無ければ失敗する。 */
   const targetsIn = (root: string): Target[] =>
     BUILDS.flatMap(({ name }) => {
       const directory = join(root, name);
@@ -157,6 +158,7 @@ function listTargets(before: string, after: string): Target[] {
     });
   const beforeTargets = targetsIn(before);
   const afterTargets = targetsIn(after);
+  /** ビルドの名前とページの名前を合わせた、照合のキーの集合を返す。 */
   const keys = (targets: Target[]) =>
     new Set(targets.map((target) => `${target.build} ${target.name}`));
   const beforeKeys = keys(beforeTargets);
@@ -199,6 +201,7 @@ function listStories(build: string, directory: string): Target[] {
   });
 }
 
+/** プロパティを読める、null でないオブジェクトかを判定する。配列も true になる。 */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -232,6 +235,7 @@ async function compare(
   );
   const total = queue.length;
   let done = 0;
+  /** queue が空になるまで、ページと幅の組を 1 つずつ取り出して比べる。 */
   const worker = async () => {
     for (let job = queue.shift(); job; job = queue.shift()) {
       const server = servers.get(job.target.build);
@@ -280,6 +284,7 @@ async function compareTarget(
   const context = await browser.newContext({
     viewport: { width, height: HEIGHT },
   });
+  /** 1 つのビルドのページを開き、CDP のセッションと、ページの中で使う関数を用意する。 */
   const open = async (url: string): Promise<Side> => {
     const page = await context.newPage();
     await openPage(page, url, target.kind);
@@ -297,9 +302,11 @@ async function compareTarget(
 
   try {
     const [before, after] = await Promise.all([open(urls[0]), open(urls[1])]);
+    /** 移す前と後の両方に、同じ操作を同時に行う。 */
     const both = async (action: (side: Side) => Promise<unknown>) => {
       await Promise.all([action(before), action(after)]);
     };
+    /** 遷移を終わらせてから、両方の要素の要約を読む。scope は読む範囲のパスで、null は全体である。 */
     const digestBoth = async (scope: string | null) => {
       await both(({ page }) => settle(page));
       return Promise.all([
@@ -315,6 +322,7 @@ async function compareTarget(
         ),
       ]);
     };
+    /** 今の状態を両方で読んで比べ、違いを result に足す。state は違いの一覧に出す状態の名前である。 */
     const read = async (state: string, scope: string | null = null) => {
       let [first, second] = await digestBoth(scope);
       const same =
@@ -368,6 +376,7 @@ async function compareTarget(
     };
 
     const tried = new Set<string>();
+    /** hover とフォーカスを 1 要素ずつ当てて比べる。同じページと幅で当てた要素は飛ばす。state は状態の名前の前置きである。 */
     const interact = async (state: string) => {
       const [first, second] = await Promise.all(
         [before, after].map(({ page, pathOf }) =>
@@ -439,6 +448,7 @@ async function compareTarget(
     }
 
     if ((await before.page.locator("details").count()) > 0) {
+      /** 全ての details の開閉を入れ替える。 */
       const flip = (page: Page) =>
         page.evaluate(() => {
           for (const details of document.querySelectorAll("details")) {
@@ -493,6 +503,7 @@ async function openPage(
         window.clearTimeout(timer);
         timer = window.setTimeout(finish, 200);
       });
+      /** DOM の監視を止めて、待ちを終える。 */
       function finish() {
         observer.disconnect();
         done();
