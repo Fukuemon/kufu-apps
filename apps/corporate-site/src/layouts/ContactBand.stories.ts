@@ -1,6 +1,6 @@
 import ContactBand from "./ContactBand.astro";
-import { contactPageContent } from "../content/contact.js";
-import { productsContactBandContent } from "../content/products.js";
+import { contactPageContent } from "../features/contact-info/content.js";
+import { productsContactBandContent } from "../features/product-list/content.js";
 
 const meta = {
   title: "Common/ContactBand",

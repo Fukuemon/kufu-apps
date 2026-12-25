@@ -1,4 +1,4 @@
-import { contactInfo } from "../domain/contact.js";
+import { contactInfo } from "../../domain/contact.js";
 
 export const contactPageContent = {
   breadcrumb: { home: "トップ", current: "お問い合わせ" },
