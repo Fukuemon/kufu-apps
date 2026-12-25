@@ -62,7 +62,8 @@ lint の規則は `scripts/lint/fvsa-rule.mjs` にある。agent-harness から�
 - `roles`（`fvsa/role-files`）: 名前が `view`、パターンが `*.astro` の 1 つ。`compositionForbidRoles` は `view`
 
 対象の拡張子は、`ts`、`tsx`、`astro`、`js`、`jsx`、`mjs`、`mts` である。  
-import の別名（`tsconfig.json` の `paths` など）を足すときは、規則の `aliases` にも渡す。渡さないと、別名の import は層の判定から外れる。
+`tsconfig.json` の `paths` などで import の別名を足すときは、規則の `aliases` にも渡す。  
+渡さないと、別名の import は層の判定から外れる。
 
 lint の規則は、ルートの `pnpm check` と CI の lint job で動作する。  
 lint の規則は実行場所からのパスで層の置き場を判定するため、lint はリポジトリのルートから実行する。  
