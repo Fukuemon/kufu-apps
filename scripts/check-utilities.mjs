@@ -19,8 +19,8 @@ import { extname, join, relative, resolve, sep } from "node:path";
 
 // 画面とコンポーネントのコードの置き場
 const TARGETS = ["./apps/corporate-site/src", "./packages/ui/src"];
-// トークンの層のファイルと生成物のように、原則の外にある置き場
-const EXCLUDES = ["./packages/ui/src/tokens"];
+// トークンの層のファイルと生成物、共有の CSS のように、原則の外にある置き場
+const EXCLUDES = ["./packages/ui/src/tokens", "./packages/ui/src/styles"];
 const EXTENSIONS = [
   ".css",
   ".scss",
@@ -44,7 +44,7 @@ const RULES = [
   {
     id: "MOTION-REDUCE",
     label: "画面とコンポーネントのコードの、動きを減らす設定の条件",
-    // 止め方は theme.css（EXCLUDES の tokens の下）の 1 か所に置く。次の 2 つを見る。
+    // 止め方は packages/ui/src/styles/shared.css（EXCLUDES の下）の 1 か所に置く。次の 2 つを見る。
     //   motion-reduce: と motion-safe: の変種（not-motion-safe: のように前に付けたものを含む）と、任意の変種に書いた prefers-reduced-motion の付いたユーティリティ
     //   CSS の @media と JavaScript の matchMedia に書いた prefers-reduced-motion の条件（( の後ろの 1 語として読む）
     test: (variants, utility) =>

@@ -27,7 +27,7 @@
       "ignore": ["scripts/__fixtures__/**"]
     },
     "packages/ui": {
-      "project": ["src/**/*.{ts,tsx,css}"]
+      "project": ["src/**/*.{ts,tsx,css}", ".storybook/**/*.{ts,css}"]
     }
   },
   "ignoreDependencies": [

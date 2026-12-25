@@ -297,7 +297,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     sectionObserver.observe(categoryGroups);
 
     backtop.addEventListener("click", () => {
-      // behavior を書かず、html の scroll-behavior に従わせる。動きを減らす設定のときは theme.css が滑らかなスクロールを止める
+      // behavior を書かず、html の scroll-behavior に従わせる。動きを減らす設定のときは packages/ui の shared.css が滑らかなスクロールを止める
       // 索引を閉じていても移れるよう、閉じても描画される索引の外枠へ移る
       nav.scrollIntoView({ block: "start" });
     });
