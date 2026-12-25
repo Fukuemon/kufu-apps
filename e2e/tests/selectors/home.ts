@@ -13,6 +13,7 @@ export const carouselCategoryCard = (
   name: string,
 ): Locator => carousel.getByRole("link", { name });
 
+/** カルーセル内の「前のカテゴリ」ボタンを返す。 */
 export const carouselPrevButton = (carousel: Locator): Locator =>
   carousel.getByRole("button", { name: "前のカテゴリ" });
 
@@ -22,6 +23,7 @@ export const carouselArrowIncludingHidden = (
   name: "前のカテゴリ" | "次のカテゴリ",
 ): Locator => carousel.getByRole("button", { name, includeHidden: true });
 
+/** カルーセル内の「次のカテゴリ」ボタンを返す。 */
 export const carouselNextButton = (carousel: Locator): Locator =>
   carousel.getByRole("button", { name: "次のカテゴリ" });
 

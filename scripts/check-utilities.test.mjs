@@ -12,7 +12,7 @@ const script = fileURLToPath(new URL("./check-utilities.mjs", import.meta.url));
 const UI = "packages/ui/src";
 const SITE = "apps/corporate-site/src";
 
-// files の { 相対パス: 中身 } を一時のディレクトリに書き、そこで script を流す。TARGETS の 2 つの置き場は、いつも作る
+/** `files` の `{ 相対パス: 中身 }` を一時ディレクトリへ書き出し、`check-utilities.mjs` を実行する。`TARGETS` の 2 箇所は毎回作る。 */
 const run = (files, args = []) => {
   const dir = mkdtempSync(join(tmpdir(), "check-utilities-"));
   for (const target of [UI, SITE])

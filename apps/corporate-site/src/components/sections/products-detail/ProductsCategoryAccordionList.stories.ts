@@ -1,5 +1,6 @@
 import ProductsCategoryAccordionList from "./ProductsCategoryAccordionList.astro";
 
+/** story 用の製品カテゴリエントリを生成する。 */
 const category = (id: string, order: number, name: string) => ({
   id,
   collection: "productCategories" as const,
@@ -15,6 +16,7 @@ const category = (id: string, order: number, name: string) => ({
   },
 });
 
+/** story 用のカテゴリ別メーカー一覧エントリを生成する。 */
 const makers = (categoryId: string, makerNames: string[]) => ({
   id: `${categoryId}-makers`,
   collection: "categoryMakers" as const,
