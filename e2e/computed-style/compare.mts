@@ -457,7 +457,7 @@ async function compareTarget(
 
     await read("load");
 
-    // 現れる動きは通知の順で結果が変わるので、動きを減らす設定で読み込み直して、全て現れた状態にする
+    // constraint: 現れる動きは IntersectionObserver の通知の順で結果が変わるので、動きを減らす設定で読み込み直して全て現れた状態にする(2026-12-25 に、同じビルドの比較で通知の時機により違いが出ることを確認)
     await both(async (side) => {
       await side.page.emulateMedia({ reducedMotion: "reduce" });
       await openPage(side.page, side.url, target.kind);
