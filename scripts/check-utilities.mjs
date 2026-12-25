@@ -19,8 +19,8 @@ import { extname, join, relative, resolve, sep } from "node:path";
 
 // 画面とコンポーネントのコードの置き場
 const TARGETS = ["./apps/corporate-site/src", "./packages/ui/src"];
-// トークンの層のファイルと生成物のように、原則の外にある置き場
-const EXCLUDES = ["./packages/ui/src/tokens"];
+// トークンの層のファイルと生成物、共有の CSS のように、原則の外にある置き場
+const EXCLUDES = ["./packages/ui/src/tokens", "./packages/ui/src/styles"];
 const EXTENSIONS = [
   ".css",
   ".scss",
@@ -46,7 +46,7 @@ const RULES = [
     label: "画面とコンポーネントのコードの、動きを減らす設定の条件",
     /**
      * `motion-reduce:`・`motion-safe:` 変種（前置き付きを含む）や、`prefers-reduced-motion` 条件を含むトークンかを判定する。
-     * 止め方は `theme.css`（`EXCLUDES` 配下）の 1 か所に置く。
+     * 止め方は `packages/ui/src/styles/shared.css`（`EXCLUDES` 配下）の 1 か所に置く。
      */
     test: (variants, utility) =>
       variants.some(

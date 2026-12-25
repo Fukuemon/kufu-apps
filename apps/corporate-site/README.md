@@ -11,8 +11,10 @@ Tailwind v4 entry. Design system rules (tokens, components, brand identity) are 
 `src/styles/` is split by role; `globals.css` is an import-only entry:
 
 ```css
-@import "tailwindcss";
-@import "@kufu/ui/theme.css"; /* tokens + shared @theme: token -> utility mapping */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@kufu/ui/theme.css"; /* tokens, shared CSS, and @theme: token -> utility mapping */
 @import "./base.css"; /* :root custom props + element-level base styles */
 @import "./components.css"; /* class selectors (being migrated to utilities) */
 @import "./animations.css"; /* site-specific @keyframes */
@@ -22,7 +24,9 @@ Fonts are loaded via `?url` preload in `BaseLayout.astro` (not imported here).
 Motion timing uses the tokens from `@kufu/ui` (`--kufu-motion-*` / `--kufu-ease*`);
 do not hard-code durations/easings.
 
-The `@theme` (token → utility) mapping lives once in `@kufu/ui/theme.css`.
+The `@theme` (token → utility) mapping lives once in `@kufu/ui/theme.css`, which also
+loads the element reset and shared styles from `packages/ui/src/styles/`. The entry does
+not import Tailwind's preflight.
 This app keeps a local CSS entry so it can define document-level base styles.
 Tailwind's Vite plugin discovers Astro pages,
 components, and Storybook stories through Vite's module graph; no app-local

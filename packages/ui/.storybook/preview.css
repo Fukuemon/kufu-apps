@@ -1,6 +1,8 @@
 /* @kufu/ui の Storybook の CSS の entry。 */
 
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 @import "../src/tokens/fonts.css";
 @import "../src/tokens/theme.css";
 

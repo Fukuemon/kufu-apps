@@ -225,8 +225,12 @@ content 層の方式は、内容の性質で選ぶ。
 ### スタイルのファイル
 
 - トークンを Tailwind の utility へ写す `@theme` は、`@kufu/ui/theme.css` だけに置く。app の entry がこれを import する。
-- デザインシステムの規則として app をまたいで働かせる要素の base のスタイル（例: 見出しの折り返し）と、動きを減らす設定の止め方は、`@kufu/ui/theme.css` に置く。app に固有の要素の base のスタイルは、app の `base.css` に置く。
+- デザインシステムの規則として app をまたいで働かせるスタイルは、`packages/ui/src/styles/` に置き、`@kufu/ui/theme.css` が読み込む。app に固有の要素の base のスタイルは、app の `base.css` に置く。
+  - 要素の初期化は `reset.css` に置き、`@layer base` に入れる。
+  - 見出しの折り返し、フォーカスの表示、動きを減らす設定の止め方は `shared.css` に置く。
+  - 動きを減らす設定の止め方は、ADR で定めた移行の間の決まりに従って、今の置き場を変えず、`@layer` に入れない。
 - corporate-site は、app の Tailwind v4 の entry `src/styles/globals.css` を持つ。
+  - entry は `tailwindcss` の `theme.css` と `utilities.css` だけを読み、preflight を読まない。`packages/ui` の Storybook の `preview.css` も同じにする。
   - ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)
 - Tailwind の走査は Vite plugin の module graph に任せ、app のソースへの `@source` を app に置かない。
   - `packages/ui` のソースの走査は、`@kufu/ui/theme.css`（実体は `packages/ui/src/tokens/theme.css`）が `@source "../base"` で指す。app の entry に書かない。

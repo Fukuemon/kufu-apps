@@ -1,0 +1,54 @@
+/*
+ * app をまたいで同じにする、見出しの折り返し、フォーカスの表示、動きを減らす設定での止め方。theme.css が読む。
+ */
+
+/*
+ * 見出しの要素の折り返し。規則は packages/ui/design/tokens.md の「文字のスタイル」にある。
+ * Chromium は、auto-phrase を lang が ja か ko の文字だけに働かせる。対応しないブラウザは、この宣言を無視する。
+ * 出典: https://github.com/mdn/browser-compat-data の css.properties.word-break.auto-phrase
+ * @layer base に置き、break-keep のような要素ごとのユーティリティが上書きできるようにする。
+ */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+}
+
+/*
+ * フォーカスの表示。操作できる要素は、このユーティリティだけでフォーカスの表示を付ける（FOCUS-ONE）。
+ * DADS の黒の outline（4px、2px 離す）と、その間を埋める Yellow-300 の 2px の影の 2 重にする。
+ * outline の太さと位置はコンポーネントごとに変えない。
+ * 影は box-shadow で描く。同じ要素に、@layer の外の CSS か、詳細度の高いセレクタで box-shadow を付けると、黄の影が上書きされて消える。
+ */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 4px solid var(--kufu-color-focus-outline);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--kufu-color-focus-halo);
+  }
+}
+
+/*
+ * 動きを減らす設定のときの止め方。画面とコンポーネントのコードに、この設定の条件を書かない（MOTION-REDUCE）。
+ * アニメーションは全て止め、遷移は透明度だけを残す。時間を 0 にする書き方は、残す透明度の変化も止めるので使わない。
+ * app の CSS が書いた animation、transition、scroll-behavior より優先させるため、!important を付ける。
+ * @layer に入れないのは、ADR の移行の間の決まり（docs/adr/styling-css-modules.md）に従い、今の置き場を変えないためである。
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-property: opacity !important;
+  }
+}
