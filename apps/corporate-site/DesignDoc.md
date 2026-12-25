@@ -20,7 +20,7 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 持つものは次のとおり。
 
 - `apps/corporate-site` の 3 つの route と、全ページに共通の layout
-- 掲載する内容のデータ（`src/content/`）と、一次情報の文書との対応
+- 掲載する内容のデータ（`src/content/`、`src/domain/`、`src/infrastructure/`）と、一次情報の文書との対応
 - コーポレートサイトの中で閉じる UI。section の中か `components/common/` に置く。
 - ブランドの表現の指針
 
@@ -183,8 +183,8 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 - `.ai-out/` は AI エージェントが取り込むための未追跡の作業場所で、一次情報にしない。
 - 取扱製品は、カテゴリ（18 区分）から、そのカテゴリの取扱メーカーの一覧へ進むモデルで示す。
   - 同じメーカーが複数のカテゴリに出ることは、取扱の範囲として認める。
-- コードが読むデータは Astro の Content Collection と `src/content/` に置き、一次情報から手で写して保つ。
-  - 写したデータには、元の一次情報のパスを書く（`src/content/source-references.ts`）。
+- コードが読むデータは、Astro の Content Collection（`src/infrastructure/`）、業務の事実（`src/domain/`）、画面の文言（`src/content/`）に分けて置き、一次情報から手で写して保つ。
+  - 写したデータには、元の一次情報のパスを書く（`src/domain/source-references.ts`）。
   - 食い違いは、pull request のレビューと表示の確認で見つける。
 - 18 カテゴリとメーカーの一覧は、`/` の索引と `/products` の両方に出るので、1 つのデータを両方のページが参照する。ページに直接書いて二重に管理しない。
 
@@ -248,7 +248,7 @@ sequenceDiagram
 - route: `src/pages/index.astro`、`src/pages/products.astro`、`src/pages/contact.astro`
 - section: `src/components/sections/<section>/index.ts`
 - 共有の site のコンポーネント: `src/components/common/`
-- 内容のデータ: `src/content/` と `src/content.config.ts`。一次情報への参照は `src/content/source-references.ts`
+- 内容のデータ: 画面の文言は `src/content/`、業務の事実は `src/domain/`、製品のデータと読み取りの関数は `src/infrastructure/`。collection の定義は `src/content.config.ts`、一次情報への参照は `src/domain/source-references.ts`
 - スタイルの entry: `src/styles/globals.css`
 - app の Storybook: `.storybook/`
 - E2E のための script: `build`、`preview`、`e2e:serve`。取り決めは [context/testing.md](../../context/testing.md#runtime-requirements) にある。

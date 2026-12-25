@@ -1,23 +1,11 @@
-import { contactInfo } from "./contact.js";
-import { companyProfileSource } from "./source-references.js";
+import { companyProfile } from "../domain/company.js";
+import { contactInfo } from "../domain/contact.js";
 
-const postalCode = "〒675-1114";
-const streetAddress = "兵庫県加古郡稲美町国安973番地の10";
-
-export const companyProfile = {
-  sourceReferences: [companyProfileSource],
-  name: "有限会社フクウラ",
-  nameRoman: "FUKUURA",
+/** 会社の情報を載せる画面とフッターの文言。業務の事実は domain/company.ts が持つ。 */
+export const companyContent = {
   footerSummary:
     "機械工具と関連機器の販売、各種別作加工、小規模工事。兵庫県加古郡稲美町より、製造現場の調達と加工、設備の工事を支えます。",
   tagline: "機械工具と関連機器 / 販売・加工・小規模工事",
-  postalCode,
-  streetAddress,
-  founded: "1996年（平成8年）6月",
-  capital: "300万円",
-  representative: "代表取締役 福浦 崇志",
-  address: `${postalCode} ${streetAddress}`,
-  philosophy: "「創意」と「誠意」で真心奉仕",
   rows: [
     ["会社名", "有限会社フクウラ"],
     ["代表者", "代表取締役 福浦 崇志"],
@@ -27,7 +15,7 @@ export const companyProfile = {
       "機械工具・関連機器の販売／各種機械加工・樹脂成型・板金溶接・ゴム製品加工／小規模工事",
     ],
     ["創立", "1996年（平成8年）6月"],
-    ["所在地", `${postalCode} ${streetAddress}`],
+    ["所在地", companyProfile.address],
     ["電話 / FAX", contactInfo.telFax],
     ["E-mail", contactInfo.email],
   ],
@@ -38,8 +26,6 @@ export const companyProfile = {
   profileSection: { title: "基本情報" },
   messageSection: { title: "ご挨拶" },
   portraitPlaceholder: "顔写真",
-  representativeName: "福浦 崇志",
-  representativeTitle: "代表取締役",
   accessSection: { title: "アクセス" },
   mapTitle: "有限会社フクウラ 所在地の地図",
   philosophyLead:

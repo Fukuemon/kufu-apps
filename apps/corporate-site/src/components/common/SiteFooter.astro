@@ -1,6 +1,7 @@
 ---
-import { companyProfile } from "../../content/company.js";
-import { contactInfo } from "../../content/contact.js";
+import { companyContent } from "../../content/company.js";
+import { companyProfile } from "../../domain/company.js";
+import { contactInfo } from "../../domain/contact.js";
 import { footerNav } from "../../content/navigation.js";
 ---
 
@@ -17,7 +18,7 @@ import { footerNav } from "../../content/navigation.js";
         {companyProfile.philosophy}
       </p>
       <p class="max-w-75 text-caption leading-[1.9] text-text-inverse-secondary">
-        {companyProfile.footerSummary}
+        {companyContent.footerSummary}
       </p>
     </div>
 

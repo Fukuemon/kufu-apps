@@ -1,18 +1,4 @@
-import { companyProfileSource } from "./source-references.js";
-
-const tel = "079-492-6465";
-const fax = "079-492-6429";
-const email = "fukuura@mist.ocn.ne.jp";
-
-export const contactInfo = {
-  sourceReferences: [companyProfileSource],
-  tel,
-  telHref: `tel:${tel.replaceAll("-", "")}`,
-  fax,
-  email,
-  emailHref: `mailto:${email}`,
-  telFax: `TEL ${tel} ／ FAX ${fax}`,
-} as const;
+import { contactInfo } from "../domain/contact.js";
 
 export const contactPageContent = {
   breadcrumb: { home: "トップ", current: "お問い合わせ" },
@@ -25,7 +11,7 @@ export const contactPageContent = {
     address: "所在地",
   },
   notice: {
-    hours: "受付時間 / 平日 9:00-18:00",
+    hours: contactInfo.hours,
     estimate:
       "お見積りはお電話・FAX・メールでも承ります。図面がある場合はメール添付いただくとスムーズです。",
   },
@@ -35,5 +21,5 @@ export const contactPageContent = {
 export const contactBandContent = {
   cta: { label: "お見積り・お問い合わせ", href: "/contact" },
   telLabel: "TEL",
-  hours: contactPageContent.notice.hours,
+  hours: contactInfo.hours,
 } as const;

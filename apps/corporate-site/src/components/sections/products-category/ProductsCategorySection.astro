@@ -1,9 +1,11 @@
 ---
-import { getCollection } from "astro:content";
-
 import SectionHeading from "../../common/SectionHeading.astro";
 import FeaturedCategoryCarousel from "./FeaturedCategoryCarousel.astro";
 import { productsCategoryContent } from "../../../content/products.js";
+import {
+  getCategoryMakers,
+  getProductCategories,
+} from "../../../infrastructure/product-catalog.js";
 
 export type Props = {
   number: string;
@@ -11,10 +13,8 @@ export type Props = {
 
 const { number } = Astro.props;
 
-const productCategories = (await getCollection("productCategories")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const categoryMakers = await getCollection("categoryMakers");
+const productCategories = await getProductCategories();
+const categoryMakers = await getCategoryMakers();
 const makerCountsByCategoryId = Object.fromEntries(
   categoryMakers.map((entry) => [entry.data.categoryId, entry.data.makers.length]),
 );

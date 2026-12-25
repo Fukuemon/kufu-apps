@@ -49,7 +49,7 @@ ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-
 ロジックと UI は、`content` 層、section assembly、presentation の 3 つで分ける。  
 末端のコンポーネントごとに Container を被せない。
 
-- `content` 層は、`src/content/<feature>.ts` か Content Collection に置き、表示する内容と静的なデータを持つ。
+- `content` 層は、`src/content/<feature>.ts` か Content Collection に置き、表示する内容と静的なデータを持つ。業務の事実は `src/domain/`、Content Collection のデータと読み取りの関数は `src/infrastructure/` に置く（[層と置き場](conventions/code-layers.md)）。
   - CMS や API へ差し替えるときの境界になる。
 - section assembly は `<Feature>Section.astro` で、section の単位で 1 つ作る。
   - `content` 層から取得し、presentation の props へ整形し、section の中の layout を組む。
@@ -208,15 +208,15 @@ content 層の方式は、内容の性質で選ぶ。
 
 文言、連絡先、ナビの項目、番号の置き場は、次のとおりにする。後のタスクが 1 か所を直せば済むようにするためである。
 
-| 対象           | 置き場                                | 規則                                                                                                                                                                               |
-| -------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 文言           | `src/content/<feature>.ts`            | ページと section の見出し、リード、ボタンの文言、キャプションを、コンポーネントに直接書かない。改行が描画に出る文言は、`\n` を含む文字列で持つ                                     |
-| 連絡先         | `src/content/contact.ts`              | 電話、FAX、メールの値を、このファイルの 1 か所だけに書く。リンク（`tel:`、`mailto:`）と「TEL … ／ FAX …」の行は、`contactInfo` から組む。ほかのファイルに値を書かない              |
-| ナビの項目     | `src/content/navigation.ts`           | ヘッダーとフッターが読む。項目の追加、並べ替え、リンク先の変更は、このファイルだけを直す。ヘッダーの項目は `data-testid` を持つ                                                    |
-| section の番号 | 番号を並べる側                        | section を並べるページ（`src/pages/*.astro`）が props で渡す。section と `content` 層は、番号を持たない                                                                            |
-| 問い合わせの帯 | `components/common/ContactBand.astro` | 複数の route に出るので、`common/` に 1 つだけ置き、ページが呼ぶ。section の中に帯を作らない。見出しとリードはページが渡し、ボタン、電話、受付時間は `content/contact.ts` から読む |
-| reveal の対象  | 要素の `data-reveal` 属性             | 現れる動きの対象は、この属性 1 つで指す。クラスの名前を `BaseLayout.astro` の script と `components.css` に並べない                                                                |
-| 写真           | `content` 層の `id`                   | section が、配列の順でなく、`features` の `id` をキーにして画像を引く                                                                                                              |
+| 対象           | 置き場                                | 規則                                                                                                                                                                                                                        |
+| -------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 文言           | `src/content/<feature>.ts`            | ページと section の見出し、リード、ボタンの文言、キャプションを、コンポーネントに直接書かない。改行が描画に出る文言は、`\n` を含む文字列で持つ                                                                              |
+| 連絡先         | `src/domain/contact.ts`               | 電話、FAX、メールの値を、このファイルの 1 か所だけに書く。受付時間もここに置く。リンク（`tel:`、`mailto:`）と「TEL … ／ FAX …」の行は、`contactInfo` から組む。ほかのファイルに値を書かない                                 |
+| ナビの項目     | `src/content/navigation.ts`           | ヘッダーとフッターが読む。項目の追加、並べ替え、リンク先の変更は、このファイルだけを直す。ヘッダーの項目は `data-testid` を持つ                                                                                             |
+| section の番号 | 番号を並べる側                        | section を並べるページ（`src/pages/*.astro`）が props で渡す。section と `content` 層は、番号を持たない                                                                                                                     |
+| 問い合わせの帯 | `components/common/ContactBand.astro` | 複数の route に出るので、`common/` に 1 つだけ置き、ページが呼ぶ。section の中に帯を作らない。見出しとリードはページが渡し、ボタン、電話、受付時間は `domain/contact.ts` から、ボタンの文言は `content/contact.ts` から読む |
+| reveal の対象  | 要素の `data-reveal` 属性             | 現れる動きの対象は、この属性 1 つで指す。クラスの名前を `BaseLayout.astro` の script と `components.css` に並べない                                                                                                         |
+| 写真           | `content` 層の `id`                   | section が、配列の順でなく、`features` の `id` をキーにして画像を引く                                                                                                                                                       |
 
 - 番号の並びは「ページが持つ」ことで決まる。section を並べ替えるときも、足すときも、直すのはページだけにする。
 - 項目の中の連番（`features[].number`、フローの `step`）は、その項目の内容の一部なので、`content` 層に置く。
