@@ -20,12 +20,19 @@ const TOKEN_OR_INHERITED = [
   "unset",
 ];
 
+/** 対応の取れた括弧を、入れ子 3 段まで読む正規表現の断片。 */
+const PARENS = [1, 2].reduce(
+  (inner) => `\\((?:[^()]|${inner})*\\)`,
+  "\\([^()]*\\)",
+);
+
 /**
  * outline の値のうち、word（正規表現の断片）を、値の 1 語か var() の予備の値に書いた形に一致する正規表現を返す。
- * rgb() や calc() などの引数の中の語には一致しない。大文字と小文字は区別しない。
+ * 値の 1 語は、rgb() や calc() などの引数の外にある語だけを指す。入れ子が 4 段以上の関数より後ろの語は見ない。
+ * 大文字と小文字は区別しない。
  */
 const outlineWord = (word) => [
-  new RegExp(`(?<!\\S)(?:${word})(?!\\S)(?![^()]*\\))`, "i"),
+  new RegExp(`^(?:[^()]|${PARENS})*?(?<!\\S)(?:${word})(?!\\S)`, "i"),
   new RegExp(
     `var\\(\\s*--[^\\s,()]+\\s*,(?:[^()]*\\s)?\\s*(?:${word})(?=[\\s)])`,
     "i",
@@ -40,7 +47,7 @@ const NO_STYLE = "none|initial|unset|inherit";
 
 /**
  * outline の枠を見えなくする値。プロパティごとに、書ける種類の値を並べる。
- * 16 進と関数で書く透明な色は、scripts/check-raw-values.mjs が色の値として止める。
+ * 16 進と rgb() などの色の関数で書く透明な色は、scripts/check-raw-values.mjs が色の値として止める。color-mix() は止まらない。
  */
 const INVISIBLE_OUTLINE = {
   "/^outline$/i": [NO_STYLE, ZERO, "transparent"].flatMap(outlineWord),
