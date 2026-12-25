@@ -1,5 +1,5 @@
-import { companyProfile } from "../domain/company.js";
-import { contactInfo } from "../domain/contact.js";
+import { companyProfile } from "../../../domain/company.js";
+import { contactInfo } from "../../../domain/contact.js";
 
 /** 会社の情報を載せる画面の文言。業務の事実は domain/company.ts が持つ。 */
 export const companyContent = {

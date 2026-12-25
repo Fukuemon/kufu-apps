@@ -1,4 +1,4 @@
-import { companyProfileSource } from "../domain/source-references.js";
+import { companyProfileSource } from "../../../domain/source-references.js";
 
 export const businessContent = {
   sourceReferences: [companyProfileSource],
