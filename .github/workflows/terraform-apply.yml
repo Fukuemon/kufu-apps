@@ -1,0 +1,122 @@
+name: Terraform Apply
+
+# 手動起動（workflow_dispatch）と infra environment の承認を必ず通す。
+# 差分の確認は mode=plan で起動して行い、確認後に mode=apply で起動し直す。
+#
+# plan と apply を 1 つの job に置く。plan file は変数の値と prior state を平文で持ち、
+# public リポジトリの artifact に上げると account ID と zone ID が漏れるため、runner 上に留める。
+#
+# infra/bootstrap/ は state をローカルに置く前提のため対象にしない。
+# 初回セットアップで Access を有効化する前に Worker の箱だけを作るときは scope=worker-only を使う。
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: plan で止めるか apply まで行うか
+        type: choice
+        options:
+          - plan
+          - apply
+        default: plan
+      scope:
+        description: all は全リソース、worker-only は Worker の箱だけを対象にする
+        type: choice
+        options:
+          - all
+          - worker-only
+        default: all
+      allow_destroy:
+        description: 削除か置き換えがある plan の apply を許可する
+        type: boolean
+        default: false
+
+concurrency:
+  group: terraform-cloudflare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform (${{ inputs.mode }} / ${{ inputs.scope }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: infra
+    steps:
+      - name: Check required secrets and variables
+        env:
+          HAS_TF_TOKEN: ${{ secrets.TF_CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          HAS_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID != '' }}
+          HAS_R2_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID != '' }}
+          HAS_R2_SECRET: ${{ secrets.R2_SECRET_ACCESS_KEY != '' }}
+          HAS_R2_BUCKET: ${{ secrets.R2_STATE_BUCKET != '' }}
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+        run: |
+          missing=""
+          [ "$HAS_TF_TOKEN" = "true" ] || missing="$missing TF_CLOUDFLARE_API_TOKEN"
+          [ "$HAS_ACCOUNT_ID" = "true" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ "$HAS_R2_KEY_ID" = "true" ] || missing="$missing R2_ACCESS_KEY_ID"
+          [ "$HAS_R2_SECRET" = "true" ] || missing="$missing R2_SECRET_ACCESS_KEY"
+          [ "$HAS_R2_BUCKET" = "true" ] || missing="$missing R2_STATE_BUCKET"
+          if [ -n "$SITE_DOMAIN" ] && [ "$HAS_ZONE_ID" != "true" ]; then
+            missing="$missing CLOUDFLARE_ZONE_ID"
+          fi
+          if [ -n "$missing" ]; then
+            echo "::error::未設定のシークレットまたは変数があります:$missing"
+            exit 1
+          fi
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.14.3
+          terraform_wrapper: false
+
+      - name: Terraform init
+        run: pnpm run infra:init -input=false -backend-config="bucket=${{ secrets.R2_STATE_BUCKET }}"
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+
+      - name: Terraform plan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.TF_CLOUDFLARE_API_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          TF_VAR_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TF_VAR_zone_id: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          TF_VAR_site_domain: ${{ vars.SITE_DOMAIN }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          if [ "$SCOPE" = "worker-only" ]; then
+            pnpm run infra:plan -input=false -target=cloudflare_worker.corporate_site -out=tfplan
+          else
+            pnpm run infra:plan -input=false -out=tfplan
+          fi
+
+      - name: Check deletions and replacements
+        env:
+          ALLOW_DESTROY: ${{ inputs.mode == 'plan' || inputs.allow_destroy }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          set -o pipefail
+          terraform -chdir=infra/cloudflare show -json tfplan | bash scripts/check-tfplan-destroy.sh "$ALLOW_DESTROY"
+
+      # 変数は plan file が持つため TF_VAR を渡さない
+      - name: Terraform apply
+        if: inputs.mode == 'apply'
+        run: pnpm run infra:apply -input=false tfplan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.TF_CLOUDFLARE_API_TOKEN }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com

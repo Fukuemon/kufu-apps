@@ -6,6 +6,8 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 127.0.0.1 --port 4321",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 127.0.0.1 --port 4321",
+    "deploy": "wrangler deploy",
+    "deploy:preview": "wrangler preview",
     "test": "vp test run",
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check",
     "e2e:serve": "pnpm build && pnpm preview --ignore-lock",
@@ -33,7 +35,8 @@
     "storybook": "10.6.3",
     "tailwindcss": "^4.3.1",
     "typescript": "^6.0.3",
-    "vite": "catalog:"
+    "vite": "catalog:",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": ">=22.23.4"

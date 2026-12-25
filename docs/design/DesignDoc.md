@@ -36,8 +36,6 @@ ADR: [コーポレートサイトを Astro の静的な生成で作る](../adr/a
 - CMS と API、認証、管理画面、業務のツール
 - Astro で完結できるコーポレートサイトの機能の React 化
 - 用途が決まらない `packages/ui` の抽象化と、汎用の UI のライブラリ
-- 本番の基盤を apply する仕組み。Terraform は別のリポジトリ `kufu-infra` が持つ。
-  - ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](../adr/infra-monorepo-workers-terraform-wrangler.md)
 
 ## Assumptions and Constraints
 
@@ -63,7 +61,7 @@ ADR: [コーポレートサイトを Astro の静的な生成で作る](../adr/a
 
 ```mermaid
 flowchart TD
-    Visitor["訪問者"] -->|"閲覧"| CF["Cloudflare Pages と CDN<br/>配信の先"]
+    Visitor["訪問者"] -->|"閲覧"| CF["Cloudflare Workers と CDN<br/>配信の先"]
     Corp["apps/corporate-site<br/>Astro の静的な生成"] -->|"build の artifact"| CF
     UI["packages/ui<br/>デザイントークン、共有の UI、Storybook"] --> Corp
     E2E["e2e（@kufu/e2e）<br/>公開の前の検証"] --> Corp
@@ -136,7 +134,7 @@ React の app の標準の候補は [CMS の Design Doc](features/cms/DesignDoc.
 - Astro で解決できるものを React の island にしない。
   - ADR: [corporate-site の island の方針](../adr/corporate-site-island-policy.md)
 - 基盤は Cloudflare の標準の機能で閉じ、独自のサーバーの運用を前提にしない。
-- Terraform は別のリポジトリで管理し、app のリポジトリに本番の基盤を apply する流れを持ち込まない。
+- Terraform のコードはリポジトリ直下の `infra/` に置き、本番への反映は手動起動の workflow と承認を通す。
   - ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](../adr/infra-monorepo-workers-terraform-wrangler.md)
 - AI エージェントは、Design Doc、ADR、package の境界を参照し、対象の外の実装を避ける。
 - デザインの基準は、実装のコードと Storybook にする。
@@ -156,6 +154,7 @@ React の app の標準の候補は [CMS の Design Doc](features/cms/DesignDoc.
 ├── packages/
 │   └── ui/               # デザイントークン、共有の UI、Storybook
 ├── e2e/                  # @kufu/e2e。Playwright の設定、E2E のテストのコード、書き方の規則、route の VRT
+├── infra/                # Cloudflare 基盤の Terraform（bootstrap と cloudflare）
 ├── docs/
 │   ├── PRD.md
 │   ├── design/

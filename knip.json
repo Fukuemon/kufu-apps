@@ -29,6 +29,7 @@
       "project": ["src/**/*.{ts,tsx,css}", ".storybook/**/*.{ts,css}"]
     }
   },
+  "ignoreBinaries": ["terraform"],
   // fvsa-rule.mjs は配布元のまま写すので、このリポジトリが使わない export を指摘しない
   "ignoreIssues": { "scripts/lint/fvsa-rule.mjs": ["exports", "unlisted"] },
   "ignoreDependencies": [
