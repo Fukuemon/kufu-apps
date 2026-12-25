@@ -4,5 +4,5 @@ import { contactInfo } from "../domain/contact.js";
 export const contactBandContent = {
   cta: { label: "お見積り・お問い合わせ", href: "/contact" },
   telLabel: "TEL",
-  hours: contactInfo.hours,
+  hours: `受付時間 / ${contactInfo.hours}`,
 } as const;
