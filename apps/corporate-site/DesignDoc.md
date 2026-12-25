@@ -20,8 +20,8 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 持つものは次のとおり。
 
 - `apps/corporate-site` の 3 つの route と、全ページに共通の layout
-- 掲載する内容のデータ（`src/content/`、`src/domain/`、`src/infrastructure/`）と、一次情報の文書との対応
-- コーポレートサイトの中で閉じる UI。section の中か、`src/shared/ui/` と `src/layouts/` に置く。
+- 掲載する内容のデータ（`src/features/` の `content.ts`、`src/domain/`、`src/infrastructure/`）と、一次情報の文書との対応
+- コーポレートサイトの中で閉じる UI。`src/features/` の中か、`src/shared/ui/` と `src/layouts/` に置く。
 - ブランドの表現の指針
 
 持たないものは次のとおり。
@@ -40,8 +40,8 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
   - 表示だけの UI は、`@kufu/ui` のコンポーネントを `client:*` なしで静的に描画する。
   - ADR: [corporate-site の island の方針](../../docs/adr/corporate-site-island-policy.md)
 - 画像、フォント、スクリプトは、性能予算を意識して管理する。
-- `site-home` のコンポーネントは `components/sections/<section>/` の 1 階層に置く。  
-  取扱製品とお問い合わせは `features/product-list/` と `features/contact-info/` に置く。各 section の公開面は `index.ts` の再輸出だけにする。
+- コンポーネントは、画面ごとの `features/<画面 ID>/` に置く。`site-home` の下は section ごとの `features/site-home/<section>/` に分け、`SiteHome.astro` が section を並べる。  
+  各画面の公開面は、`index.ts` の画面のコンポーネントの再輸出だけにする。
   - 層と依存の向き、共有へ移す条件は [context/codebase.md](../../context/codebase.md#app-の中の層) にある。
   - ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 - `src/styles/` のファイルの分け方は [context/codebase.md](../../context/codebase.md#スタイルのファイル) にある。
@@ -184,7 +184,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 - `.ai-out/` は AI エージェントが取り込むための未追跡の作業場所で、一次情報にしない。
 - 取扱製品は、カテゴリ（18 区分）から、そのカテゴリの取扱メーカーの一覧へ進むモデルで示す。
   - 同じメーカーが複数のカテゴリに出ることは、取扱の範囲として認める。
-- コードが読むデータは、Astro の Content Collection（`src/infrastructure/`）、業務の事実（`src/domain/`）、画面の文言（`src/content/`）に分けて置き、一次情報から手で写して保つ。
+- コードが読むデータは、Astro の Content Collection（`src/infrastructure/`）、業務の事実（`src/domain/`）、画面の文言（`src/features/` の `content.ts`）に分けて置く。どれも一次情報から手で写して保つ。
   - 写したデータには、元の一次情報のパスを書く（`src/domain/source-references.ts`）。
   - 食い違いは、pull request のレビューと表示の確認で見つける。
 - 18 カテゴリとメーカーの一覧は、`/` の索引と `/products` の両方に出るので、1 つのデータを両方のページが参照する。ページに直接書いて二重に管理しない。
@@ -247,13 +247,13 @@ sequenceDiagram
 ## Interface
 
 - route: `src/pages/index.astro`、`src/pages/products.astro`、`src/pages/contact.astro`
-- section: `src/components/sections/<section>/index.ts`。取扱製品とお問い合わせは `src/features/<画面 ID>/index.ts`
+- 画面: `src/features/<画面 ID>/index.ts`
 - 共有の site のコンポーネント: `src/shared/ui/`。layout、ヘッダー、フッター、問い合わせの帯: `src/layouts/`
-- 内容のデータ: 画面の文言は `src/content/`、業務の事実は `src/domain/`、製品のデータと読み取りの関数は `src/infrastructure/`。collection の定義は `src/content.config.ts`、一次情報への参照は `src/domain/source-references.ts`
+- 内容のデータ: 画面の文言は `src/features/` の `content.ts`、業務の事実は `src/domain/`、製品のデータと読み取りの関数は `src/infrastructure/`。collection の定義は `src/content.config.ts`、一次情報への参照は `src/domain/source-references.ts`
 - スタイルの entry: `src/styles/globals.css`
 - app の Storybook: `.storybook/`
 - E2E のための script: `build`、`preview`、`e2e:serve`。取り決めは [context/testing.md](../../context/testing.md#runtime-requirements) にある。
-- section の境界のチェック: `scripts/check-section-boundary.mjs`。`lint` に含まれる。
+- 層と境界のチェック: ルートの `vite.config.ts` の fvsa の lint の規則（[層と置き場](../../context/conventions/code-layers.md)）
 
 ## Verification
 
