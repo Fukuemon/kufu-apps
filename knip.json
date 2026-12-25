@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["scripts/lint/plugin.mjs"],
+      "entry": ["scripts/lint/plugin.mjs", "scripts/lint/fvsa-plugin.mjs"],
       "project": ["scripts/**/*.{mjs,mts}"],
       "ignoreDependencies": ["http-server", "reg-cli"]
     },
@@ -35,6 +35,8 @@
       "project": ["src/**/*.{ts,tsx,css}", ".storybook/**/*.{ts,css}"]
     }
   },
+  // fvsa-rule.mjs は配布元のまま写すので、このリポジトリが使わない export を指摘しない
+  "ignoreIssues": { "scripts/lint/fvsa-rule.mjs": ["exports", "unlisted"] },
   "ignoreDependencies": [
     "textlint-rule-no-mix-dearu-desumasu",
     "textlint-rule-preset-ai-words-ja",
