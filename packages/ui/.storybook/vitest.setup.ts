@@ -1,8 +1,15 @@
 import { screenshot } from "@storycap-testrun/browser";
 import { afterEach, beforeEach } from "vitest";
-import { page } from "vitest/browser";
+import { commands, page } from "vitest/browser";
 import { STORY_RENDERED } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
+
+declare module "vitest/browser" {
+  // oxlint-disable-next-line typescript/consistent-type-definitions -- declare module の型拡張には interface が必要
+  interface BrowserCommands {
+    resetPointer: () => Promise<void>;
+  }
+}
 
 // 撮影時だけ当てる。スクロールバーは表示の有無が撮影ごとに揺れ、キャレットは点滅する。
 // どちらも画像の端で差分になり、許容 diff 0 と両立しない (実測)。
@@ -30,6 +37,7 @@ document.body.id = "storybook-root";
 
 beforeEach(async () => {
   await page.viewport(1280, 2000);
+  await commands.resetPointer();
   addons.getChannel().emit(STORY_RENDERED);
 
   if (!document.getElementById("vrt-style")) {
