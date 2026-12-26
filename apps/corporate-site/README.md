@@ -50,7 +50,8 @@ Component design rules are defined in [../../context/codebase.md](../../context/
 - The home screen (`site-home`) has one directory per section (`src/features/site-home/<section>/`), arranged by `SiteHome.astro`.
 - Presentation components use `<Component>.astro` (no `Presentation` suffix) and are the primary app-local Storybook target.
 - Screen copy lives in `content.ts` next to the screen (per section for `site-home`), business facts in `src/domain/`, and collection data in `src/infrastructure/`. A `<Feature>Section.astro` assembles them into presentation.
-- Style components with Tailwind utilities backed by `@kufu/ui` tokens (`text-text`, `bg-surface-subtle`, `font-mono`, …) — no raw hex / color arbitrary values. Avoid scoped `<style>` blocks.
+- Components in `src/shared/ui/` and `src/layouts/` are styled in a `.module.css` file next to the component.
+- Style other components with Tailwind utilities backed by `@kufu/ui` tokens (`text-text`, `bg-surface-subtle`, `font-mono`, …) — no raw hex / color arbitrary values. Avoid scoped `<style>` blocks.
 
 Root Storybook entry:
 
