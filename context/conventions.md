@@ -204,7 +204,7 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
   - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
 - `*.module.css` の class は、`styles["root"]` の形で読む。
   - 型を作っていない状態では、型の宣言が index signature になり、`styles.root` の型のチェックが失敗するため。
-  - `packages/ui` と corporate-site では、無い class の名前を `pnpm typecheck` が止める。型の作り方は [CONTRIBUTING.md](../CONTRIBUTING.md#デザインシステムを直すとき) にある。
+  - `packages/ui` と corporate-site では、`pnpm typecheck` が存在しない class の名前をエラーにする。型の作り方は [CONTRIBUTING.md](../CONTRIBUTING.md#デザインシステムを直すとき) にある。
 - app の Storybook でも Tailwind を適用するため、`.storybook/preview.ts` で `globals.css` を import する。
   - `@storybook-astro/framework` は `astro.config.mjs` の Vite plugin を読み込むので、Tailwind v4 は Astro と同じ `@tailwindcss/vite` の設定で動く。
 
