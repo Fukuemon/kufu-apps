@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  /* ヒーロー系フルブリード画像 (home / products) で共有する値。
-     ここを変えると両方のブリード演出に反映される */
+  /* 右の画面の端まで広げるヒーロー画像の値。マスクはトップと取扱製品の両方が使う。
+     幅と最大幅は、トップの Hero だけが使う */
   --hero-bleed-width: 62vw;
   --hero-bleed-max-width: 74rem;
   --hero-bleed-mask: linear-gradient(

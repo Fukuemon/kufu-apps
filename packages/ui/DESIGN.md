@@ -82,7 +82,12 @@ DADS の指針から外れる規則は、この節に並べない。その規則
 ## 画面を作るときの原則
 
 原則にある「ユーティリティだけで書く」は、Tailwind CSS で書く corporate-site のコードの規則である。  
-`packages/ui` のコンポーネントと、corporate-site の `shared/ui/` と `layouts/` のコンポーネントでは、スタイルを隣の `.module.css` に書く。  
+次のコンポーネントでは、スタイルを隣の `.module.css` に書く。
+
+- `packages/ui` のコンポーネント
+- corporate-site の `shared/ui/`、`layouts/`、`features/contact-info/`
+- corporate-site の `features/site-home/` の `hero/`、`business/`、`company/`、`consultation/`
+
 `.module.css` では同じトークンを `var(--kufu-*)` で指定する。
 
 - ADR: [CSS Modules の ADR](../../docs/adr/styling-css-modules.md)
