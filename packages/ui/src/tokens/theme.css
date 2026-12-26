@@ -79,6 +79,8 @@
   --text-caption--line-height: var(--kufu-text-caption-line-height);
   --text-eyebrow: var(--kufu-text-eyebrow-font-size);
   --text-eyebrow--line-height: var(--kufu-text-eyebrow-line-height);
+  --text-arrow: var(--kufu-text-arrow-font-size);
+  --text-arrow--line-height: var(--kufu-text-arrow-line-height);
   --text-watermark-140: var(--kufu-text-watermark-140-font-size);
   --text-watermark-140--line-height: var(--kufu-text-watermark-140-line-height);
   --text-watermark-120: var(--kufu-text-watermark-120-font-size);

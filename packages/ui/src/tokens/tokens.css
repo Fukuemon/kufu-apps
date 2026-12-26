@@ -54,6 +54,7 @@
   --kufu-primitive-font-size-14: 0.875rem;
   --kufu-primitive-font-size-16: 1rem;
   --kufu-primitive-font-size-17: 1.0625rem;
+  --kufu-primitive-font-size-18: 1.125rem;
   --kufu-primitive-font-size-20: 1.25rem;
   --kufu-primitive-font-size-22: 1.375rem;
   --kufu-primitive-font-size-24: 1.5rem;
@@ -162,6 +163,8 @@
   --kufu-text-caption-line-height: var(--kufu-primitive-line-height-170);
   --kufu-text-eyebrow-font-size: var(--kufu-primitive-font-size-12);
   --kufu-text-eyebrow-line-height: var(--kufu-primitive-line-height-140);
+  --kufu-text-arrow-font-size: var(--kufu-primitive-font-size-18);
+  --kufu-text-arrow-line-height: var(--kufu-primitive-line-height-150);
   --kufu-text-watermark-140-font-size: var(--kufu-primitive-font-size-140);
   --kufu-text-watermark-140-line-height: var(--kufu-primitive-line-height-100);
   --kufu-text-watermark-120-font-size: var(--kufu-primitive-font-size-120);

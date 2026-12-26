@@ -314,6 +314,16 @@
           "$value": "{kufu.primitive.line-height.140}"
         }
       },
+      "arrow": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{kufu.primitive.font-size.18}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{kufu.primitive.line-height.150}"
+        }
+      },
       "watermark-140": {
         "font-size": {
           "$type": "dimension",

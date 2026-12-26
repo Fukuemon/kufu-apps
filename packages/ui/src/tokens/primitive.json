@@ -109,6 +109,14 @@
             }
           }
         },
+        "18": {
+          "$value": "1.125rem",
+          "$extensions": {
+            "agent-harness.design-system": {
+              "source": "@digital-go-jp/design-tokens@2.1.0 の dist/tokens.css"
+            }
+          }
+        },
         "20": {
           "$value": "1.25rem",
           "$extensions": {
