@@ -188,8 +188,9 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
   - `shared/ui/` と `layouts/`
   - `features/contact-info/`
   - `features/site-home/` の `hero/`、`business/`、`company/`、`consultation/`
-- corporate-site の製品の section の Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
-  - 製品の section は、`features/product-list/` と `features/site-home/products-category/` である。
+- corporate-site にある製品の section の Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。
+  - scoped な `<style>` と素の CSS は原則として使わない。
+  - 製品の section は `features/product-list/` と `features/site-home/products-category/` を指す。
 - 色とフォントは、セマンティックトークンの utility で指定する。
   - 例は `text-text`、`bg-surface-subtle`、`text-text-secondary`、`border-divider`、`font-mono`、`font-serif`。
 - 実装のコードにトークンの値を直接書かない。raw hex と、色の arbitrary value（`text-[#fff]` など）を書かない。
