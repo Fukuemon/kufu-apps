@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { NotFoundSection } from "../features/site-notfound";
+import { notFoundPageContent } from "../features/site-notfound/content.js";
+---
+
+<BaseLayout
+  title={notFoundPageContent.meta.title}
+  description={notFoundPageContent.meta.description}
+>
+  <NotFoundSection />
+</BaseLayout>
