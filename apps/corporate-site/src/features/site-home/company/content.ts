@@ -2,7 +2,7 @@ import { companyProfile } from "../../../domain/company.js";
 import { contactInfo } from "../../../domain/contact.js";
 import { companyProfileSource } from "../../../domain/source-references.js";
 
-/** 基本情報の表とアクセスの両方に出す、電話と FAX の行。 */
+/** 基本情報の表とアクセスの両方に出す電話と FAX の行。 */
 const telFax = `TEL ${contactInfo.tel} ／ FAX ${contactInfo.fax}`;
 
 /** 会社の情報を載せる画面の文言。業務の事実は domain/company.ts が持つ。 */
