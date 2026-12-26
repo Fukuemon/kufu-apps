@@ -27,10 +27,8 @@
    (面取りする事業の写真と、円形の流れの番号は対象外) */
 .products-control-btn,
 .featured-carousel-arrow,
-.products-accordion-icon,
 .products-backtop,
-.products-nav,
-#products-category-groups {
+.products-nav {
   border-radius: var(--radius-4);
 }
 
@@ -41,6 +39,11 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* 取扱製品のカテゴリは、section[id] より広くずらす */
+[data-category-item] {
+  scroll-margin-top: 7rem;
 }
 
 /* 固定ヘッダーぶんだけアンカー先頭をずらし、見出しが隠れないようにする */

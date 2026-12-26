@@ -201,7 +201,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
       }
     }
     if (empty) {
-      empty.classList.toggle("hidden", matchCount !== 0);
+      empty.hidden = matchCount !== 0;
     }
   };
 

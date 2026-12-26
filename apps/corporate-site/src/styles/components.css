@@ -87,31 +87,6 @@
   }
 }
 
-.products-accordion > summary {
-  list-style: none;
-}
-
-.products-accordion > summary::-webkit-details-marker {
-  display: none;
-}
-
-.products-accordion-summary:hover .font-serif {
-  color: var(--kufu-color-primary);
-}
-
-.products-accordion-icon {
-  transition:
-    transform var(--kufu-motion-fast) var(--kufu-ease),
-    border-color var(--kufu-motion-fast) var(--kufu-ease),
-    color var(--kufu-motion-fast) var(--kufu-ease);
-}
-
-.products-accordion[open] > summary .products-accordion-icon {
-  transform: rotate(45deg);
-  border-color: var(--kufu-color-primary);
-  color: var(--kufu-color-primary);
-}
-
 .products-control-btn {
   display: inline-flex;
   align-items: center;
