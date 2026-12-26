@@ -1,6 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
+import styles from "./ProductsCategoryAccordionList.module.css";
+
 export type Props = {
   categoryGroups: {
     eyebrow: string;
@@ -17,19 +19,19 @@ const { categoryGroups } = Astro.props;
 
 <div
   id="products-category-groups"
-  class="border border-divider bg-surface p-5 md:px-8 md:py-7"
+  class={styles["root"]}
 >
-  <p class="hidden text-body leading-[1.8] text-text-secondary" data-products-empty data-element="カテゴリとメーカーが無いことの文">
+  <p class={styles["empty"]} hidden data-products-empty data-element="カテゴリとメーカーが無いことの文">
     該当するカテゴリ・メーカーが見つかりませんでした。検索条件を変えてお試しください。
   </p>
   {
     categoryGroups.map((group) => (
-      <div class="products-group mt-11 grid first:mt-0" data-products-group>
-        <div class="grid gap-2 pb-1" data-group-heading>
-          <p class="font-mono text-eyebrow font-medium tracking-[0.18em] text-primary">
+      <div class={styles["group"]} data-products-group>
+        <div class={styles["heading"]} data-group-heading>
+          <p class={styles["eyebrow"]}>
             {group.eyebrow}
           </p>
-          <h3 class="font-serif text-heading-24 font-semibold leading-normal text-text md:text-heading-26">
+          <h3 class={styles["title"]}>
             {group.title}
           </h3>
         </div>
@@ -37,32 +39,32 @@ const { categoryGroups } = Astro.props;
           <article
             id={category.id}
             data-reveal
-            class="grid scroll-mt-28 border-t border-divider"
+            class={styles["category"]}
             data-testid={`product-list-category-${category.id}`}
             data-repeat={category.id}
             data-category-item
             data-category-name={category.data.name}
           >
-            <details class="products-accordion" open>
-              <summary class="focus-ring products-accordion-summary grid cursor-pointer grid-cols-[2.75rem_1fr_auto] items-center gap-3 py-5 md:gap-5 md:py-6" data-element="カテゴリの見出し" data-kind="操作" data-testid={`product-list-heading-${category.id}`} data-repeat={category.id}>
-                <span class="font-mono text-eyebrow font-medium tracking-[0.08em] text-primary">
+            <details class={styles["accordion"]} open>
+              <summary class:list={["focus-ring", styles["summary"]]} data-element="カテゴリの見出し" data-kind="操作" data-testid={`product-list-heading-${category.id}`} data-repeat={category.id}>
+                <span class={styles["number"]}>
                   {String(category.data.order).padStart(2, "0")}
                 </span>
-                <span class="grid gap-1">
-                  <span class="font-serif text-heading-20 font-semibold leading-[1.35] text-text">
+                <span class={styles["label"]}>
+                  <span class={styles["name"]}>
                     {category.data.name}
                   </span>
-                  <span class="text-caption font-medium text-primary">
+                  <span class={styles["count"]}>
                     取扱メーカー {makers.data.makers.length}社
                   </span>
                 </span>
-                <span class="products-accordion-icon inline-flex size-7 items-center justify-center border border-divider font-mono text-label text-text-secondary" aria-hidden="true">
+                <span class={styles["icon"]} aria-hidden="true">
                   +
                 </span>
               </summary>
-              <div class="pb-6 pl-14 md:pb-7 md:pl-16">
+              <div class={styles["panel"]}>
                 <ul
-                  class="columns-1 gap-7 sm:columns-2 lg:columns-3 list-none"
+                  class={styles["makers"]}
                   data-element="メーカーの一覧"
                   data-testid={`product-list-makers-${category.id}`}
                   data-repeat={category.id}
@@ -70,7 +72,7 @@ const { categoryGroups } = Astro.props;
                 >
                   {makers.data.makers.map((maker) => (
                     <li
-                      class="break-inside-avoid text-body leading-[1.95] text-text-secondary"
+                      class={styles["maker"]}
                       data-maker={maker}
                     >
                       {maker}

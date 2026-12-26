@@ -23,20 +23,6 @@
   }
 }
 
-/* 主要パネルとサイト固有のボタンに 4px の radius を付与
-   (面取りする事業の写真と、円形の流れの番号は対象外) */
-.products-control-btn,
-.featured-carousel-arrow,
-.products-accordion-icon,
-.products-backtop,
-.featured-category-card,
-.catalog-board,
-.products-summary-cta,
-.products-nav,
-#products-category-groups {
-  border-radius: var(--radius-4);
-}
-
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -44,6 +30,17 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* 取扱製品のカテゴリと索引は、section[id] と違う幅でずらす */
+@layer base {
+  [data-category-item] {
+    scroll-margin-top: 7rem;
+  }
+
+  [data-products-nav] {
+    scroll-margin-top: 6rem;
+  }
 }
 
 /* 固定ヘッダーぶんだけアンカー先頭をずらし、見出しが隠れないようにする */
@@ -59,7 +56,7 @@ section[id],
   }
 }
 
-/* @layer の外に置くので、サイトのリンクの文字の色のユーティリティより強い。
+/* サイトのリンクは、親の文字の色を引き継ぎ、下線を持たない。.module.css の class で指定した色は、この指定より強い。
    @kufu/ui のコンポーネント（data-slot を持つ）は、自身の文字の色を使うので外す。:where() で、詳細度を a と同じに保つ */
 a:where(:not([data-slot])) {
   color: inherit;

@@ -1,0 +1,176 @@
+/*
+ * 取扱製品のカテゴリの一覧の見た目。見出しで束ねたカテゴリを、開閉できる行として並べる。
+ * 幅 40rem 以上はメーカーを 2 列、64rem 以上は 3 列にする。アンカーの位置は app の共有の CSS にある。
+ */
+
+.root {
+  border: 1px solid var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  background-color: var(--kufu-color-surface);
+  padding: var(--kufu-space-20);
+}
+
+.empty {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.8;
+}
+
+.group {
+  display: grid;
+  margin-top: var(--kufu-space-44);
+}
+
+.group:first-child {
+  margin-top: 0;
+}
+
+.heading {
+  display: grid;
+  gap: var(--kufu-space-8);
+  padding-bottom: var(--kufu-space-4);
+}
+
+.eyebrow {
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-text-eyebrow-line-height);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.title {
+  color: var(--kufu-color-text);
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-24-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.category {
+  display: grid;
+  border-color: var(--kufu-color-border);
+  border-top-width: 1px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr auto;
+  align-items: center;
+  gap: var(--kufu-space-12);
+  padding-block: var(--kufu-space-20);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.number {
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-text-eyebrow-line-height);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.label {
+  display: grid;
+  gap: var(--kufu-space-4);
+}
+
+.name {
+  color: var(--kufu-color-text);
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-20-font-size);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.summary:hover .name {
+  color: var(--kufu-color-primary);
+}
+
+.count {
+  color: var(--kufu-color-primary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  font-weight: 500;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kufu-space-28);
+  height: var(--kufu-space-28);
+  border: 1px solid var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  transition:
+    transform var(--kufu-motion-fast) var(--kufu-ease),
+    border-color var(--kufu-motion-fast) var(--kufu-ease),
+    color var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+.accordion[open] > .summary .icon {
+  border-color: var(--kufu-color-primary);
+  color: var(--kufu-color-primary);
+  transform: rotate(45deg);
+}
+
+.panel {
+  padding-bottom: var(--kufu-space-24);
+  padding-left: var(--kufu-space-56);
+}
+
+.makers {
+  columns: 1;
+  gap: var(--kufu-space-28);
+  list-style-type: none;
+}
+
+.maker {
+  break-inside: avoid;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.95;
+}
+
+@media (min-width: 40rem) {
+  .makers {
+    columns: 2;
+  }
+}
+
+@media (min-width: 48rem) {
+  .root {
+    padding: var(--kufu-space-28) var(--kufu-space-32);
+  }
+
+  .title {
+    font-size: var(--kufu-text-heading-26-font-size);
+  }
+
+  .summary {
+    gap: var(--kufu-space-20);
+    padding-block: var(--kufu-space-24);
+  }
+
+  .panel {
+    padding-bottom: var(--kufu-space-28);
+    padding-left: var(--kufu-space-64);
+  }
+}
+
+@media (min-width: 64rem) {
+  .makers {
+    columns: 3;
+  }
+}

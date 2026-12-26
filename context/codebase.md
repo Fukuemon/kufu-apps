@@ -152,7 +152,7 @@ ADR: [corporate-site の island の方針](../docs/adr/corporate-site-island-pol
 - トークンは `packages/ui/src/tokens/` に置く。
   - プリミティブトークンは `primitive.json` に置く。接頭辞は `--kufu-primitive-` である。
   - セマンティックトークンは `semantic.json` に置く。色の接頭辞は `--kufu-color-`、余白は `--kufu-space-`、書体は `--kufu-font-family-`、角丸は `--kufu-radius-` である。
-  - 文字のスタイルの大きさと行高も、`semantic.json` に置き、`--kufu-text-<名前>-font-size` と `--kufu-text-<名前>-line-height` にする。プリミティブトークンを参照し、`theme.css` のテーマ変数と、`packages/ui` の外の CSS（`components.css` など）から読む。外の CSS はプリミティブトークンを読めないためである。
+  - 文字のスタイルの大きさと行高も、`semantic.json` に置き、`--kufu-text-<名前>-font-size` と `--kufu-text-<名前>-line-height` にする。プリミティブトークンを参照し、`theme.css` のテーマ変数と、`packages/ui` の外の CSS（`.module.css` など）から読む。外の CSS はプリミティブトークンを読めないためである。
   - 2 つの JSON から `tokens.css` を生成してコミットする。手で直さない。
   - 暗い面（`.surface-inverse`）のセマンティックトークンは、手で書く `surface-inverse.css` に置く。
   - Tailwind CSS が残る間のテーマ変数は `theme.css` に置く。
@@ -221,10 +221,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 
 ### スタイルのファイル
 
-- 次のコンポーネントでは、スタイルを同じディレクトリの `.module.css` に置く。
-  - `packages/ui` のコンポーネントとトークンのページ
-  - corporate-site の `shared/ui/`、`layouts/`、`features/contact-info/`
-  - corporate-site の `features/site-home/` の `hero/`、`business/`、`company/`、`consultation/`
+- `packages/ui` のコンポーネントとトークンのページ、corporate-site のコンポーネントは、スタイルを同じディレクトリの `.module.css` に置く。
 - トークンを Tailwind の utility へ写す `@theme` は、`@kufu/ui/theme.css` だけに置く。app の entry がこれを import する。
 - デザインシステムの規則として app をまたいで働かせるスタイルは、`packages/ui/src/styles/` に置き、`@kufu/ui/theme.css` が読み込む。app に固有の要素の base のスタイルは、app の `base.css` に置く。
   - 要素の初期化は `reset.css` に置き、`@layer base` に入れる。
@@ -237,7 +234,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
   - `packages/ui` のソースの走査は、`@kufu/ui/theme.css`（実体は `packages/ui/src/tokens/theme.css`）が `@source "../base"` で指す。app の entry に書かない。
 - app の `src/styles/` は役割で分け、`globals.css` は `@import` だけの entry にする。
   - `base.css` は、`:root` のカスタムプロパティと、要素セレクタへの base のスタイルを持つ。
-  - `components.css` は、クラスセレクタを持つ。コンポーネントの `.module.css` へ移して減らし、最後は消す。
+  - `components.css` は画面に入ったときに現れる動きを指定する `data-reveal` のスタイルを持つ。コンポーネントの見た目はコンポーネントと同じディレクトリの `.module.css` に書く。
   - `animations.css` は、`@keyframes` を持つ。
   - `utilities.css` は、`@utility` の拡張が要るときに足す。使う前に空のファイルを作らない。
 - 分けるときはファイルを動かすだけにし、`@layer` で包まない。素のセレクタの CSS を `@layer components` に入れると、Tailwind の utility との優先順位が変わり、表示が崩れる。

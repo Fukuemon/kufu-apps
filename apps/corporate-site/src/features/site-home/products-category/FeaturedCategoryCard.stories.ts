@@ -16,6 +16,10 @@ export const Default = {
   },
 };
 
+export const Carousel = {
+  args: { ...Default.args, variant: "carousel" },
+};
+
 export const WithoutCount = {
   args: {
     category: "02",

@@ -8,6 +8,8 @@ This app consumes design tokens, fonts, and shared components from `@kufu/ui`, a
 Tailwind v4 entry. Design system rules (tokens, components, brand identity) are in
 [packages/ui/DESIGN.md](../../packages/ui/DESIGN.md).
 
+Component styles live in the `.module.css` file next to each component.
+
 `src/styles/` is split by role; `globals.css` is an import-only entry:
 
 ```css
@@ -16,7 +18,7 @@ Tailwind v4 entry. Design system rules (tokens, components, brand identity) are 
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "@kufu/ui/theme.css"; /* tokens, shared CSS, and @theme: token -> utility mapping */
 @import "./base.css"; /* :root custom props + element-level base styles */
-@import "./components.css"; /* class selectors (being migrated to CSS Modules) */
+@import "./components.css"; /* reveal-on-scroll styles for [data-reveal] */
 @import "./animations.css"; /* site-specific @keyframes */
 ```
 
@@ -50,8 +52,7 @@ Component design rules are defined in [../../context/codebase.md](../../context/
 - The home screen (`site-home`) has one directory per section (`src/features/site-home/<section>/`), arranged by `SiteHome.astro`.
 - Presentation components use `<Component>.astro` (no `Presentation` suffix) and are the primary app-local Storybook target.
 - Screen copy lives in `content.ts` next to the screen (per section for `site-home`), business facts in `src/domain/`, and collection data in `src/infrastructure/`. A `<Feature>Section.astro` assembles them into presentation.
-- Use a `.module.css` file next to the component to style components in `src/shared/ui/`, `src/layouts/`, `src/features/contact-info/`, and the `hero/`, `business/`, `company/`, and `consultation/` directories of `src/features/site-home/`.
-- Use Tailwind utilities backed by `@kufu/ui` tokens (`text-text`, `bg-surface-subtle`, `font-mono`, …) to style the product components in `src/features/product-list/` and `src/features/site-home/products-category/`. Do not use raw hex values or arbitrary color values. Avoid scoped `<style>` blocks.
+- Use a `.module.css` file next to the component to style it, with `@kufu/ui` tokens (`var(--kufu-*)`). Do not use raw color values. Avoid scoped `<style>` blocks.
 
 Root Storybook entry:
 

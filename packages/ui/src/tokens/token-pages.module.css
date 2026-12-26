@@ -179,6 +179,12 @@
   line-height: var(--kufu-text-eyebrow-line-height);
 }
 
+.text-arrow {
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-arrow-font-size);
+  line-height: var(--kufu-text-arrow-line-height);
+}
+
 .watermark-140 {
   color: var(--kufu-color-text-ghost);
   font-family: var(--kufu-font-family-mono);
