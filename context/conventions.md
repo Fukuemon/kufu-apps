@@ -184,7 +184,8 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
 
 - `packages/ui` のコンポーネントとトークンのページは、隣の `.module.css` でスタイリングする。値は `--kufu-*` の `var()` で書き、トークンの無い大きさ、時間、緩急の値は直に書く。
   - フォーカスの表示には共有の CSS の `focus-ring` の class を `.module.css` の class と並べて付ける。
-- corporate-site の Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
+- corporate-site の `shared/ui/` と `layouts/` のコンポーネントは、隣の `.module.css` でスタイリングする。
+- corporate-site のほかの Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
 - 色とフォントは、セマンティックトークンの utility で指定する。
   - 例は `text-text`、`bg-surface-subtle`、`text-text-secondary`、`border-divider`、`font-mono`、`font-serif`。
 - 実装のコードにトークンの値を直接書かない。raw hex と、色の arbitrary value（`text-[#fff]` など）を書かない。
