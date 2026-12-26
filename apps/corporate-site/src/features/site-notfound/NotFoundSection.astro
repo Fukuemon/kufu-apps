@@ -1,0 +1,54 @@
+---
+import { LinkButton } from "@kufu/ui";
+
+import { notFoundPageContent } from "./content.js";
+import styles from "./NotFoundSection.module.css";
+---
+
+<section
+  class={styles["root"]}
+  data-element="ページが見つからないことの案内"
+  data-testid="site-notfound-content"
+>
+  <div class={styles["inner"]}>
+    <div class={styles["copy"]}>
+      <p class={styles["code"]}>{notFoundPageContent.code}</p>
+      <h1 data-element="ページのタイトル" class={styles["title"]}>
+        {notFoundPageContent.title}
+      </h1>
+      <p class={styles["lead"]}>
+        {notFoundPageContent.lead}
+      </p>
+    </div>
+
+    <div class={styles["actions"]}>
+      <LinkButton
+        href={notFoundPageContent.primaryLink.href}
+        variant="cta"
+        size="cta-lg"
+        data-element="トップページへ戻るリンク"
+        data-kind="操作"
+        data-testid="site-notfound-home"
+      >
+        {notFoundPageContent.primaryLink.label}
+        <span class={styles["arrow"]} aria-hidden="true">→</span>
+      </LinkButton>
+
+      <div class={styles["secondary-links"]}>
+        {
+          notFoundPageContent.secondaryLinks.map((link) => (
+            <a
+              class:list={["focus-ring", styles["secondary"]]}
+              href={link.href}
+              data-element={link.element}
+              data-kind="操作"
+              data-testid={link.testId}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

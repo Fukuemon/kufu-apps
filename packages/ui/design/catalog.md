@@ -32,6 +32,7 @@
 | `packages/ui/src/case/<名前>/`                                          | `コンポーネント/Case/<名前>`                                                                          |
 | `packages/ui/src/patterns/<名前>.*`                                     | `パターン/<名前>`                                                                                     |
 | `apps/corporate-site/src/features/site-home/<section>/<名前>.stories.*` | `Sections/<Section>/<名前>`。`<Section>` は、ディレクトリの名前（kebab-case）を PascalCase にしたもの |
+| `apps/corporate-site/src/features/site-notfound/<名前>.stories.*`       | `Sections/SiteNotfound/<名前>`                                                                        |
 | `apps/corporate-site/src/features/product-list/<名前>.stories.*`        | `Sections/ProductsDetail/<名前>`                                                                      |
 | `apps/corporate-site/src/features/contact-info/<名前>.stories.*`        | `Sections/Contact/<名前>`                                                                             |
 | `apps/corporate-site/src/shared/ui/<名前>.stories.*`                    | `Common/<名前>`                                                                                       |

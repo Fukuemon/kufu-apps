@@ -51,7 +51,7 @@ ADR: [VRT の方針](../docs/adr/visual-regression-testing-policy.md)
 | 系統  | 撮る対象                                        | 撮る手段                         | baseline の置き場 | コマンド         |
 | ----- | ----------------------------------------------- | -------------------------------- | ----------------- | ---------------- |
 | story | Storybook の story（fixture は除く）            | `storycap-testrun` と `reg-cli`  | リポジトリ（Git） | `pnpm vrt:story` |
-| route | 3 つの route を desktop と mobile の 2 つの幅で | Playwright の `toHaveScreenshot` | リポジトリ（Git） | `pnpm vrt:route` |
+| route | 4 つの route を desktop と mobile の 2 つの幅で | Playwright の `toHaveScreenshot` | リポジトリ（Git） | `pnpm vrt:route` |
 
 - 許す差分は 0（完全一致）から始める。flake が起きたら、測った差分を上回る最小の値まで緩める。
 - 差分が出たら CI を失敗させる。

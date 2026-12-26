@@ -74,6 +74,14 @@ export const SCREENS: readonly ScreenTarget[] = [
     states: [{ stateId: "initial" }],
   },
   {
+    id: "site-notfound",
+    spec: "site/site-notfound.md",
+    path: "/not-found",
+    html: "404.html",
+    route: `${SITE}/pages/404.astro`,
+    states: [{ stateId: "initial" }],
+  },
+  {
     id: "product-list",
     spec: "product/product-list.md",
     path: "/products",

@@ -3,6 +3,12 @@ import { expect, test } from "@playwright/test";
 import { contactEmailLink, contactTelLink } from "../../selectors/contact.ts";
 import { carouselArrowIncludingHidden } from "../../selectors/home.ts";
 import {
+  notFoundContactLink,
+  notFoundHeading,
+  notFoundHomeLink,
+  notFoundProductsLink,
+} from "../../selectors/not-found.ts";
+import {
   productsCategoryArticles,
   productsText,
 } from "../../selectors/products.ts";
@@ -95,6 +101,35 @@ test.describe("お問い合わせ", () => {
       await expect(contactEmailLink(page)).toHaveAttribute(
         "href",
         "mailto:fukuura@mist.ocn.ne.jp",
+      );
+    });
+  });
+});
+
+test.describe("404 ページ", () => {
+  test.describe("JavaScript を使わない表示", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("JavaScript が無効の場合、404 の案内と主なページへのリンクが出ること", async ({
+      page,
+    }) => {
+      const response = await page.goto("/does-not-exist");
+
+      expect(response?.status()).toBe(404);
+      await expect(page.getByTestId("site-layout-header")).toBeVisible();
+      await expect(page.getByTestId("site-layout-footer")).toBeVisible();
+      await expect(page.getByTestId("site-notfound-content")).toBeVisible();
+      await expect(notFoundHeading(page)).toHaveText(
+        "お探しのページは見つかりませんでした。",
+      );
+      await expect(notFoundHomeLink(page)).toHaveAttribute("href", "/");
+      await expect(notFoundProductsLink(page)).toHaveAttribute(
+        "href",
+        "/products",
+      );
+      await expect(notFoundContactLink(page)).toHaveAttribute(
+        "href",
+        "/contact",
       );
     });
   });
