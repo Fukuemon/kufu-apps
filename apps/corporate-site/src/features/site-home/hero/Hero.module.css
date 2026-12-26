@@ -66,7 +66,7 @@
   font-size: var(--kufu-text-label-font-size);
   line-height: var(--kufu-text-label-line-height);
   font-weight: 500;
-  text-underline-offset: var(--kufu-space-8);
+  text-underline-offset: 8px;
 }
 
 .media {
