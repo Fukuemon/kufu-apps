@@ -52,7 +52,38 @@ await test("FOCUS-ONE: フォーカスセレクタ内の outline・box-shadow・
   assert.match(focusWarnings[3].text, /FOCUS-ONE.*border/);
 });
 
-await test("FOCUS-ONE: 入れ子や :is()・:has() を含むフォーカスセレクタと、枠・影以外の宣言だけのフォーカスセレクタも止める", async () => {
+await test("FOCUS-ONE: @media・@supports・入れ子ルール内の宣言を 1 回だけ報告し、二重報告しない", async () => {
+  const warnings = await lintCss(`
+    .a:focus {
+      @media (hover: hover) {
+        box-shadow: none;
+      }
+    }
+    .b:focus-visible {
+      @supports (display: grid) {
+        border-color: var(--kufu-color-primary);
+      }
+    }
+    .c:focus-within {
+      & .inner {
+        border-top: 1px solid var(--kufu-color-border);
+      }
+    }
+    .d:focus-visible {
+      &:focus {
+        box-shadow: 0 0 0 2px var(--kufu-color-primary);
+      }
+    }
+  `);
+  const focusWarnings = warnings.filter((w) => w.rule === "kufu/focus-one");
+  assert.equal(focusWarnings.length, 4, JSON.stringify(warnings));
+  assert.match(focusWarnings[0].text, /FOCUS-ONE.*box-shadow/);
+  assert.match(focusWarnings[1].text, /FOCUS-ONE.*border-color/);
+  assert.match(focusWarnings[2].text, /FOCUS-ONE.*border-top/);
+  assert.match(focusWarnings[3].text, /FOCUS-ONE.*box-shadow/);
+});
+
+await test("FOCUS-ONE: :is()・:has()・二重否定 :not(:not(:focus-visible)) と枠・影以外の宣言だけのフォーカスセレクタを止める", async () => {
   const warnings = await lintCss(`
     .a:focus-visible {
       color: var(--kufu-color-primary);
@@ -63,20 +94,24 @@ await test("FOCUS-ONE: 入れ子や :is()・:has() を含むフォーカスセ�
     .c:has(:focus-visible) {
       box-shadow: 0 0 0 1px var(--kufu-color-primary);
     }
-    .d:focus-within {
-      & .inner {
-        border-top: 1px solid var(--kufu-color-border);
-      }
+    .d:not(:not(:focus-visible)) {
+      box-shadow: none;
+    }
+    .e:is(:focus-within) {
+      color: var(--kufu-color-primary);
+    }
+    .f:has(:focus) {
+      border: 1px solid var(--kufu-color-border);
     }
   `);
-  assert.equal(warnings.length, 4, JSON.stringify(warnings));
+  assert.equal(warnings.length, 6, JSON.stringify(warnings));
   for (const w of warnings) {
     assert.equal(w.rule, "kufu/focus-one");
     assert.match(w.text, /FOCUS-ONE/);
   }
 });
 
-await test("FOCUS-ONE: :not(:focus-visible) の box-shadow と通常の border・box-shadow は通す", async () => {
+await test("FOCUS-ONE: :not(:focus-visible)・コメント内の :focus・通常の border と box-shadow は通す", async () => {
   const warnings = await lintCss(`
     .backtop {
       border: 1px solid var(--kufu-color-border);
@@ -84,8 +119,14 @@ await test("FOCUS-ONE: :not(:focus-visible) の box-shadow と通常の border�
     .backtop:not(:focus-visible) {
       box-shadow: 0 0.5rem 1.5rem var(--kufu-color-shadow-floating);
     }
+    .backtop:not(:is(:focus-visible)) {
+      box-shadow: none;
+    }
     .backtop:hover {
       border-color: var(--kufu-color-primary);
+    }
+    .commented/* :focus */:hover {
+      border: 0;
     }
   `);
   assert.deepEqual(warnings, []);

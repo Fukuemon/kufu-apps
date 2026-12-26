@@ -49,17 +49,16 @@ const RULES = [
     id: "FOCUS-ONE",
     label: "focus-ring のほかのフォーカスの書き方",
     /**
-     * 非 `.module.css` の CSS における `:focus` 擬似クラスや `outline` プロパティ、
-     * およびコード中のフォーカストークン（`focus-outline`・`focus-halo`）参照かを判定する。
+     * フォーカストークン（`focus-outline`・`focus-halo`）参照、`outline` 系プロパティ名（CSS 以外の JS/TS を含む）、
+     * および非 `.module.css` の CSS における `:focus`・`:focus-visible`・`:focus-within` セレクタかを判定する。
+     * `focus-ring`・`focusin`・`.focus()` は対象外とする。
      */
     test: (isCss, token) => {
       if (token === "focus-ring") return false;
       if (/(?:^|-)focus-(?:outline|halo)(?:\/|$)/.test(token)) return true;
+      if (/^-?outline(?:-|$)/.test(token.replace(/:$/, ""))) return true;
       if (!isCss) return false;
-      return (
-        /(?:^|:)focus(?:-visible|-within)?(?::|$)/.test(token) ||
-        /^-?outline(?:-|$)/.test(token.replace(/:$/, ""))
-      );
+      return /(?:^|:)focus(?:-visible|-within)?(?![\w-])/.test(token);
     },
   },
 ];

@@ -58,10 +58,25 @@ await test("JS・TS・Astro・非 module CSS の prefers-reduced-motion を MOTI
   assert.match(r.stdout, /3 か所/);
 });
 
-await test("非 module CSS のフォーカスセレクタと outline、および TS/TSX/Astro のフォーカストークン参照を FOCUS-ONE で止める", () => {
+await test("非 module CSS の複合フォーカスセレクタと outline、および TS/TSX の outline とフォーカストークン参照を FOCUS-ONE で止める", () => {
   const r = run({
-    [`${SITE}/styles/base.css`]:
-      ".a:focus-visible {\n  color: red;\n}\n.b:focus,\n.c:focus-within::after {\n  outline: 2px solid black;\n}\n",
+    [`${SITE}/styles/base.css`]: [
+      ".a:focus-visible {",
+      "  color: red;",
+      "}",
+      ".b:focus,",
+      ".c:focus-within::after {",
+      "  outline: 2px solid black;",
+      "}",
+      ".d:focus.active:hover {",
+      "  box-shadow: none;",
+      "}",
+      ".e:focus-visible[data-open] {",
+      "  border: 0;",
+      "}",
+      "",
+    ].join("\n"),
+    [`${SITE}/script.ts`]: 'el.style.setProperty("outline", "none");\n',
     [`${UI}/Button.stories.tsx`]:
       'const a = "--kufu-color-focus-outline";\nconst b = "--kufu-color-focus-halo";\n',
   });
@@ -70,6 +85,12 @@ await test("非 module CSS のフォーカスセレクタと outline、および
   assert.match(r.stdout, /base\.css:4: FOCUS-ONE .* \.b:focus$/m);
   assert.match(r.stdout, /base\.css:5: FOCUS-ONE .* \.c:focus-within::after$/m);
   assert.match(r.stdout, /base\.css:6: FOCUS-ONE .* outline:$/m);
+  assert.match(r.stdout, /base\.css:8: FOCUS-ONE .* \.d:focus\.active:hover$/m);
+  assert.match(
+    r.stdout,
+    /base\.css:11: FOCUS-ONE .* \.e:focus-visible\[data-open\]$/m,
+  );
+  assert.match(r.stdout, /script\.ts:1: FOCUS-ONE .* outline$/m);
   assert.match(
     r.stdout,
     /Button\.stories\.tsx:1: FOCUS-ONE .* --kufu-color-focus-outline$/m,
@@ -78,7 +99,7 @@ await test("非 module CSS のフォーカスセレクタと outline、および
     r.stdout,
     /Button\.stories\.tsx:2: FOCUS-ONE .* --kufu-color-focus-halo$/m,
   );
-  assert.match(r.stdout, /6 か所/);
+  assert.match(r.stdout, /9 か所/);
 });
 
 await test("ALLOW_MARK の行は見ず、外した行の数を出す", () => {
@@ -92,15 +113,29 @@ await test("ALLOW_MARK の行は見ず、外した行の数を出す", () => {
   assert.match(r.stdout, /design-system-allow で外した行: 2/);
 });
 
-await test("EXCLUDES（packages/ui/src/styles と tokens）と node_modules は読まない", () => {
+await test("EXCLUDES（packages/ui/src/styles と tokens）・対象外拡張子・node_modules は読まない", () => {
   const r = run({
     "packages/ui/src/styles/shared.css":
       ".focus-ring:focus-visible { outline: 4px solid var(--kufu-color-focus-outline); }\n@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }\n",
     [`${UI}/tokens/tokens.css`]:
       ":root { --kufu-color-focus-halo: #ffd43d; }\n",
+    [`${UI}/notes.md`]: "prefers-reduced-motion\n",
     [`${UI}/node_modules/pkg/index.js`]: '"prefers-reduced-motion"\n',
     [`${UI}/ok.tsx`]: '<button className="focus-ring" />\n',
   });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /1 個のファイル/);
+});
+
+await test("引数のパスだけを読む", () => {
+  const r = run(
+    {
+      [`${UI}/a.ts`]:
+        'window.matchMedia("(prefers-reduced-motion: reduce)");\n',
+      "app/b.tsx": '<button className="focus-ring" />\n',
+    },
+    ["app"],
+  );
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /1 個のファイル/);
 });
@@ -116,6 +151,24 @@ await test("--doc に packages/ui の DESIGN.md を渡すと、原則 ID が全�
   ]);
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.doesNotMatch(r.stderr, /文書に無い原則の ID/);
+});
+
+await test("違反のある入力に有効な --doc を付けても終了コード 1 になる。--doc はパスの前でも後でも動作し文書をコードとして読まない", () => {
+  const files = {
+    "docs/d.md":
+      "- `TEXT-MIN-SIZE`\n- `FOCUS-ONE`\n- `MOTION-REDUCE`\n\n`prefers-reduced-motion` は shared.css に置く\n",
+    [`${UI}/a.ts`]: 'window.matchMedia("(prefers-reduced-motion: reduce)");\n',
+  };
+  for (const args of [
+    [`${UI}/a.ts`, "--doc", "docs/d.md"],
+    ["--doc", "docs/d.md", `${UI}/a.ts`],
+    ["--doc", "docs/d.md"],
+  ]) {
+    const r = run(files, args);
+    assert.equal(r.status, 1, args.join(" ") + "\n" + r.stdout + r.stderr);
+    assert.match(r.stdout, /a\.ts:1: MOTION-REDUCE /);
+    assert.doesNotMatch(r.stdout, /d\.md/);
+  }
 });
 
 await test("--doc の文書に無い id を出して 2。コードスパンでない語は数えない", () => {
