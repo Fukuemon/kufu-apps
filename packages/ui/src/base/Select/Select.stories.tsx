@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
 import { Select } from "./Select.js";
+import storyFrame from "../../test/story-frame.module.css";
 import { expectTargetSize } from "../../test/target-size.js";
 
 const meta = {
@@ -10,7 +11,7 @@ const meta = {
   component: Select,
   decorators: [
     (Story) => (
-      <div className="w-72">
+      <div className={storyFrame["width-72"]}>
         <Story />
       </div>
     ),

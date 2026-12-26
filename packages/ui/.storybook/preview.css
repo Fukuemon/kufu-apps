@@ -12,9 +12,11 @@
 
 @layer base {
   * {
-    @apply border-divider;
+    border-color: var(--kufu-color-border);
   }
+
   body {
-    @apply bg-surface-canvas text-text;
+    background-color: var(--kufu-color-surface-canvas);
+    color: var(--kufu-color-text);
   }
 }
