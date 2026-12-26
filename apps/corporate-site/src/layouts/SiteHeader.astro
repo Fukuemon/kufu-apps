@@ -5,6 +5,7 @@ import ContactCtaLink from "../shared/ui/ContactCtaLink.astro";
 import fukuuraMark from "../assets/fukuura-mark.png";
 import { companyProfile } from "../domain/company.js";
 import { headerContactCta, headerNavItems } from "./navigation.js";
+import styles from "./SiteHeader.module.css";
 
 export type Props = {
   currentPath: string;
@@ -16,13 +17,13 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
 ---
 
 <header
-  class="site-header sticky top-0 z-20 bg-surface-canvas/95 backdrop-blur"
+  class={styles["root"]}
   data-element="ヘッダー" data-testid="site-layout-header"
 >
   <div
-    class="mx-auto flex h-[4.1875rem] w-full max-w-360 items-center justify-between px-5 sm:px-8 md:h-24 lg:px-14"
+    class={styles["bar"]}
   >
-    <a class="focus-ring flex items-center gap-3 text-text hover:text-primary" href="/">
+    <a class:list={["focus-ring", styles["brand"]]} href="/">
       <Image
         src={fukuuraMark}
         alt=""
@@ -30,14 +31,14 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
         height={29}
         densities={[2, 3]}
         loading="eager"
-        class="h-7 w-auto"
+        class={styles["brand-mark"]}
       />
-      <span class="grid gap-0.5">
-        <span class="font-serif text-heading-17 font-semibold leading-none md:text-heading-20">
+      <span class={styles["brand-text"]}>
+        <span class={styles["brand-name"]}>
           {companyProfile.name}
         </span>
         <span
-          class="font-mono text-eyebrow font-medium tracking-[0.18em] text-primary"
+          class={styles["brand-roman"]}
         >
           {companyProfile.nameRoman}
         </span>
@@ -45,20 +46,20 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
     </a>
 
     <button
-      class="focus-ring site-nav-toggle inline-flex size-11 items-center justify-center border border-divider bg-surface text-text md:hidden"
+      class:list={["focus-ring", styles["toggle"]]}
       type="button"
       aria-label="ナビゲーションを開く"
       aria-controls="site-nav-menu"
       aria-expanded="false"
       data-element="「ナビゲーションを開く」ボタン" data-kind="操作" data-testid="site-layout-nav-toggle"
     >
-      <span class="site-nav-toggle-line" aria-hidden="true"></span>
-      <span class="site-nav-toggle-line" aria-hidden="true"></span>
+      <span class={styles["toggle-line"]} aria-hidden="true"></span>
+      <span class={styles["toggle-line"]} aria-hidden="true"></span>
     </button>
 
     <nav
       id="site-nav-menu"
-      class="site-nav-menu"
+      class={styles["menu"]}
       aria-label="サイトナビゲーション"
       data-open="false"
       data-element="全体のナビゲーション" data-testid="site-layout-nav" data-element-top
@@ -66,17 +67,17 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
       {
         headerNavItems.map((item) => (
           <a
-            class:list={["focus-ring", "site-nav-link", { "site-nav-link--page": item.isPage }]}
+            class:list={["focus-ring", styles["link"], item.isPage && styles["link-page"]]}
             href={item.href}
             aria-current={isCurrent(item.href) ? "page" : undefined}
             data-element={item.element}
             data-kind="操作"
             data-testid={item.testId}
           >
-            <span class="site-nav-label">
+            <span class={styles["label"]}>
               {item.label}
               {item.isPage && (
-                <span class="site-nav-page-icon" aria-hidden="true">
+                <span class={styles["page-icon"]} aria-hidden="true">
                   ↗
                 </span>
               )}
@@ -92,16 +93,18 @@ const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
         data-testid={headerContactCta.testId}
       >
         {headerContactCta.label}{" "}
-        <span class="font-mono" aria-hidden="true">→</span>
+        <span class={styles["arrow"]} aria-hidden="true">→</span>
       </ContactCtaLink>
     </nav>
   </div>
-  <div class="mx-auto h-px w-[calc(100%-2.5rem)] max-w-[83rem] bg-divider sm:w-[calc(100%-4rem)] lg:w-[calc(100%-7rem)]" aria-hidden="true"></div>
+  <div class={styles["divider"]} aria-hidden="true"></div>
 </header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".site-nav-toggle");
-  const menu = document.querySelector<HTMLElement>(".site-nav-menu");
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '[aria-controls="site-nav-menu"]',
+  );
+  const menu = document.getElementById("site-nav-menu");
 
   if (toggle && menu) {
     /** モバイルのナビゲーションメニューを閉じ、トグルボタンの `aria-expanded` と `aria-label` を閉じた状態に戻す。 */

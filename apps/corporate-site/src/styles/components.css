@@ -423,95 +423,6 @@
   }
 }
 
-.site-nav-menu {
-  display: none;
-  position: absolute;
-  top: 4.5rem;
-  left: 0;
-  right: 0;
-  /* リンクのフォーカスの表示（外へ 6px 広がる）が、画面の端で切れないよう内側に寄せる */
-  padding-inline: 0.375rem;
-  border-bottom: 1px solid var(--kufu-color-border);
-  background: var(--kufu-color-surface-canvas);
-}
-
-.site-nav-menu[data-open="true"] {
-  display: grid;
-}
-
-.site-nav-link {
-  display: grid;
-  gap: 0.125rem;
-  border-top: 1px solid var(--kufu-color-border);
-  padding: 1rem 1.25rem;
-  color: var(--kufu-color-text);
-  font-size: var(--kufu-text-label-font-size);
-  line-height: var(--kufu-text-label-line-height);
-  font-weight: 500;
-}
-
-.site-nav-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.site-nav-page-icon {
-  align-self: flex-start;
-  font-family: var(--font-mono);
-  font-size: var(--kufu-text-caption-font-size);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--kufu-color-text-secondary);
-  transition:
-    color var(--kufu-motion-fast) var(--kufu-ease),
-    transform var(--kufu-motion-fast) var(--kufu-ease);
-}
-
-.site-nav-link--page:hover .site-nav-page-icon,
-.site-nav-link--page[aria-current="page"] .site-nav-page-icon {
-  color: var(--kufu-color-primary);
-  transform: translate(0.0625rem, -0.0625rem);
-}
-
-.site-nav-link:hover,
-.site-nav-link[aria-current="page"] {
-  color: var(--kufu-color-primary);
-}
-
-.site-nav-toggle-line {
-  position: absolute;
-  width: 1.125rem;
-  height: 1px;
-  background: currentcolor;
-}
-
-.site-nav-toggle-line:first-child {
-  transform: translateY(-0.25rem);
-}
-
-.site-nav-toggle-line:last-child {
-  transform: translateY(0.25rem);
-}
-
-.site-nav-toggle[aria-expanded="true"] .site-nav-toggle-line:first-child {
-  transform: rotate(45deg);
-}
-
-.site-nav-toggle[aria-expanded="true"] .site-nav-toggle-line:last-child {
-  transform: rotate(-45deg);
-}
-
-.footer-link {
-  color: var(--kufu-color-text-inverse-secondary);
-  font-size: var(--kufu-text-label-font-size);
-  line-height: 1.75rem;
-}
-
-.footer-link:hover {
-  color: var(--kufu-color-primary-soft);
-}
-
 .products-summary-cta {
   background: var(--kufu-color-action-strong);
   color: var(--kufu-color-text-inverse);
@@ -522,29 +433,8 @@
 }
 
 @media (min-width: 48rem) {
-  .site-nav-menu {
-    display: flex;
-    position: static;
-    align-items: center;
-    gap: 1rem;
-    padding-inline: 0;
-    border-bottom: 0;
-    background: transparent;
-  }
-
-  .site-nav-link {
-    border-top: 0;
-    padding: 0;
-  }
-
   .flow-panel {
     position: sticky;
     top: 7rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  .site-nav-menu {
-    gap: 1.5rem;
   }
 }
