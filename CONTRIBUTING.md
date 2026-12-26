@@ -98,6 +98,8 @@ pnpm check:css
 
 規則は [stylelint.config.mjs](stylelint.config.mjs) にある。行を外すときは、`/* stylelint-disable-next-line <規則名> -- <理由> */` のように理由を書く。
 
+Safari などに向けた接頭辞は、ビルド時に付く。開発サーバーでは接頭辞が付かない。`*.module.css` には接頭辞なしの宣言だけを書く。corporate-site の対象ブラウザは、[astro.config.mjs](apps/corporate-site/astro.config.mjs) の `vite.build.cssTarget` にある。
+
 `packages/ui` の class の名前の型は、cmk（`@css-modules-kit/codegen`）が `packages/ui/generated/` に作る。型のファイルはコミットしない。
 
 - `pnpm typecheck` は、型を作り直してから型を確認する。`.module.css` に無い class の名前を書くと失敗する。
