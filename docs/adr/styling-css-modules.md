@@ -17,6 +17,7 @@
 - site の演出の keyframes、画面に入ったときの現れ方、アンカーの位置は、app の共有の CSS に置く。
 - `.module.css` から app の共有の CSS にある keyframes を参照するときは、`animation` の値に `global(<名前>)` と書く。
 - 共有の CSS は `@layer` に入れ、`packages/ui/src/styles/global.css` で `@layer theme, base, components, utilities;` の順を明示する。`.module.css` は `@layer` の外に書く。
+  - `tokens.css` と `surface-inverse.css` は CSS 変数の定義だけを持つため、`@layer` の外に置く。
   - 例外として、`apps/corporate-site/src/styles/components.css` の `[data-reveal]` は `@layer` の外に置く。`@layer` に入れると `.module.css` の `opacity` や `transition` が `[data-reveal]` に勝ち、見た目と遷移が変わるため。
 - 画面の幅の段は、media query に値で書く。使える値は stylelint の設定に並べ、並べた値のほかを違反にする。並べるのは、今の画面が使う幅だけにする。
 - CSS のチェックは stylelint で、TypeScript と Astro のチェックは oxlint で行う。
