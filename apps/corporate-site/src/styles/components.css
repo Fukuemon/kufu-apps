@@ -37,26 +37,6 @@
   transform: translateY(0);
 }
 
-.featured-category-card {
-  transition:
-    opacity var(--kufu-motion-slow) var(--kufu-ease),
-    transform var(--kufu-motion-fast) var(--kufu-ease),
-    border-color var(--kufu-motion-fast) var(--kufu-ease);
-}
-
-.featured-category-card:hover {
-  border-color: var(--kufu-color-primary);
-  transform: translateY(-0.35rem);
-}
-
-.featured-category-media {
-  transition: transform var(--kufu-motion-medium) var(--kufu-ease);
-}
-
-.featured-category-card:hover .featured-category-media {
-  transform: scale(1.04);
-}
-
 .featured-carousel-viewport {
   scrollbar-width: none;
   cursor: grab;
@@ -69,12 +49,6 @@
     black 97%,
     transparent
   );
-}
-
-/* カルーセル内のカードは reveal の初期非表示を無効化し常に見せる */
-.featured-carousel .featured-category-card {
-  opacity: 1;
-  transform: none;
 }
 
 .featured-carousel-viewport::-webkit-scrollbar {

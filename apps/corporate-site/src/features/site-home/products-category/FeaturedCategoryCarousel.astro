@@ -29,6 +29,7 @@ const { categories, makerCountsByCategoryId } = Astro.props;
       categories.map((category) => (
         <div class="featured-carousel-item w-64 shrink-0">
           <FeaturedCategoryCard
+            variant="carousel"
             category={String(category.data.order).padStart(2, "0")}
             count={`${makerCountsByCategoryId[category.id] ?? 0}社`}
             title={`${category.data.name}`}
