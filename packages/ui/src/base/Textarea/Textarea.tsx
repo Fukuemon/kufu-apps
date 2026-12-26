@@ -1,6 +1,8 @@
+import { clsx } from "clsx";
 import type * as React from "react";
 
 import { useFormFieldControl } from "../FormField/FormFieldContext.js";
+import styles from "./Textarea.module.css";
 
 type TextareaProps = Omit<React.ComponentProps<"textarea">, "className">;
 
@@ -10,7 +12,7 @@ function Textarea(props: TextareaProps) {
   return (
     <textarea
       data-slot="textarea"
-      className="flex field-sizing-content min-h-36 w-full rounded-lg border border-field bg-transparent px-3.5 py-3.5 text-body-dense leading-[25px] transition-colors placeholder:text-text-secondary enabled:not-aria-invalid:hover:border-text focus-ring disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:opacity-50 aria-invalid:border-danger"
+      className={clsx(styles["root"], "focus-ring")}
       {...props}
       {...control}
     />
