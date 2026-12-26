@@ -1,0 +1,67 @@
+/*
+ * 選択の欄と、右に置く矢印の印。
+ * フォーカスの表示は共有の CSS の focus-ring が持つので、ここで枠と影の指定を書かない。
+ */
+
+.root {
+  position: relative;
+  display: inline-grid;
+  width: 100%;
+}
+
+.control {
+  width: 100%;
+  min-width: 0;
+  height: var(--kufu-space-48);
+  appearance: none;
+  border: 1px solid var(--kufu-color-border-field);
+  border-radius: var(--kufu-radius-4);
+  background-color: transparent;
+  padding: var(--kufu-space-14) var(--kufu-space-40) var(--kufu-space-14)
+    var(--kufu-space-14);
+  color: var(--kufu-color-text);
+  font-size: var(--kufu-text-body-dense-font-size);
+  line-height: var(--kufu-space-20);
+  /* constraint: 移行では計算値を変えないので、Tailwind CSS の transition-colors と同じ並びにする。--tw- の 3 つは色の変化に関係せず、Tailwind CSS を外すときに消せる */
+  /* prettier-ignore */
+  transition-property:
+    color, background-color, border-color,
+    outline-color, /* design-system-allow: 遷移の対象の名前で、フォーカスの表示は変えない */
+    text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.15s;
+}
+
+@media (hover: hover) {
+  .control:enabled:not([aria-invalid="true"]):hover {
+    border-color: var(--kufu-color-text);
+  }
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--kufu-color-danger);
+}
+
+.control:has(option[value=""]:checked) {
+  color: var(--kufu-color-text-secondary);
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  right: var(--kufu-space-14);
+  width: var(--kufu-space-16);
+  height: var(--kufu-space-16);
+  translate: 0 -50%;
+  color: var(--kufu-color-text-secondary);
+  pointer-events: none;
+}
+
+.control:disabled ~ .icon {
+  opacity: 0.5;
+}
