@@ -113,27 +113,6 @@
   }
 }
 
-.catalog-row {
-  position: relative;
-}
-
-.catalog-row::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 1px;
-  background: var(--kufu-color-primary);
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--kufu-motion-fast) var(--kufu-ease);
-}
-
-.catalog-row:hover::after {
-  transform: scaleX(1);
-}
-
 .products-accordion > summary {
   list-style: none;
 }
@@ -293,13 +272,4 @@
   .products-backtop {
     display: none;
   }
-}
-
-.products-summary-cta {
-  background: var(--kufu-color-action-strong);
-  color: var(--kufu-color-text-inverse);
-}
-
-.products-summary-cta:hover {
-  background: var(--kufu-color-action-strong-hover);
 }

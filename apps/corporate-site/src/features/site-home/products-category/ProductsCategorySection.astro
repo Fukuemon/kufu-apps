@@ -6,6 +6,7 @@ import {
   getCategoryMakers,
   getProductCategories,
 } from "../../../infrastructure/product-catalog.js";
+import styles from "./ProductsCategorySection.module.css";
 
 export type Props = {
   number: string;
@@ -35,11 +36,11 @@ const categoryColumns = Array.from({ length: columnCount }, (_, index) =>
 <section
   id="products"
   data-reveal
-  class="products-catalog border-b border-divider bg-surface-subtle"
+  class={styles["root"]}
   data-element="取扱製品カテゴリ" data-testid="site-home-categories"
 >
-  <div class="mx-auto grid w-full max-w-360 gap-14 px-5 py-14 sm:px-8 md:gap-16 md:py-20 lg:px-14">
-    <div class="grid gap-8">
+  <div class={styles["inner"]}>
+    <div class={styles["heading"]}>
       <SectionHeading
         number={number}
         eyebrow={productsCategoryContent.heading.eyebrow}
@@ -48,34 +49,34 @@ const categoryColumns = Array.from({ length: columnCount }, (_, index) =>
       />
     </div>
 
-    <div class="grid gap-8">
+    <div class={styles["content"]}>
       <FeaturedCategoryCarousel
         categories={carouselCategories}
         makerCountsByCategoryId={makerCountsByCategoryId}
       />
 
-      <div data-reveal class="catalog-board border border-divider bg-surface p-4 md:p-7">
+      <div data-reveal class={styles["board"]}>
         <ol
-          class="grid list-none gap-7 md:grid-cols-3 md:gap-12"
+          class={styles["columns"]}
           data-element="カテゴリの索引" data-kind="操作" data-testid="site-home-index"
         >
           {
             categoryColumns.map((column) => (
               <li>
-                <ol class="grid list-none">
+                <ol class={styles["column"]}>
                   {column.map((category) => (
-                    <li class="border-t border-divider last:border-b">
+                    <li class={styles["entry"]}>
                       <a
-                        class="focus-ring catalog-row group grid min-h-11 grid-cols-[4.5rem_1fr_auto] items-center gap-3 py-3 hover:text-primary"
+                        class:list={["focus-ring", styles["row"]]}
                         href={`/products#${category.id}`}
                       >
-                        <span class="font-mono text-eyebrow font-medium tracking-[0.16em] text-primary">
+                        <span class={styles["number"]}>
                           {String(category.data.order).padStart(2, "0")}
                         </span>
-                        <span class="font-serif text-heading-16 font-semibold leading-normal">
+                        <span class={styles["name"]}>
                           {category.data.name}
                         </span>
-                        <span class="text-right text-caption text-text-secondary">
+                        <span class={styles["count"]}>
                           {makerCountsByCategoryId[category.id] ?? 0}社
                         </span>
                       </a>
@@ -89,12 +90,12 @@ const categoryColumns = Array.from({ length: columnCount }, (_, index) =>
       </div>
 
       <a
-        class="focus-ring products-summary-cta grid min-h-16 grid-cols-[1fr_auto] items-center gap-6 px-7 py-6 text-label leading-normal font-medium"
+        class:list={["focus-ring", styles["cta"]]}
         href={productsCategoryContent.summaryCta.href}
         data-element="取扱製品ページへのリンク" data-kind="操作" data-testid="site-home-categories-products"
       >
         <span>{productsCategoryContent.summaryCta.text}</span>
-        <span class="font-semibold">{productsCategoryContent.summaryCta.label}</span>
+        <span class={styles["cta-label"]}>{productsCategoryContent.summaryCta.label}</span>
       </a>
     </div>
   </div>
