@@ -1,6 +1,6 @@
 /*
  * 取扱製品の索引の見た目。幅 64rem 未満は開閉できる箱にし、64rem 以上は画面に固定して一覧だけをスクロールする。
- * 現在地の項目は aria-current、検索で隠れたカテゴリの項目は data-dimmed で表す。アンカーの位置は app の共有の CSS にある。
+ * 現在地の項目は data-current、検索で隠れたカテゴリの項目は data-dimmed で表す。アンカーの位置は app の共有の CSS にある。
  */
 
 .details {
@@ -198,11 +198,11 @@
   transition: opacity var(--kufu-motion-fast) var(--kufu-ease);
 }
 
-.link[aria-current="location"] {
+.link[data-current="true"] {
   color: var(--kufu-color-primary);
 }
 
-.link[aria-current="location"]::before {
+.link[data-current="true"]::before {
   opacity: 1;
 }
 

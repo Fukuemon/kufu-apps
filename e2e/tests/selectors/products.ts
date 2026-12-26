@@ -7,6 +7,14 @@ import type { Locator, Page } from "@playwright/test";
 export const productsCategoryLinks = (page: Page): Locator =>
   page.getByTestId("product-list-index").locator("a");
 
+/** 索引で、読み上げの現在位置（`aria-current`）が付いたリンク。 */
+export const productsCurrentIndexLinks = (page: Page): Locator =>
+  page.getByTestId("product-list-index").locator('a[aria-current="location"]');
+
+/** 索引で、現在地の強調が付いたリンク。 */
+export const productsEmphasizedIndexLinks = (page: Page): Locator =>
+  page.getByTestId("product-list-index").locator('a[data-current="true"]');
+
 /**
  * カテゴリ記事 18 件。testid がカテゴリごとに違うので前方一致で拾う。
  * role では非表示要素が除かれて件数が変わる。

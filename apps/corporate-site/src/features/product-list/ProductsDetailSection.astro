@@ -149,6 +149,17 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     if (event.matches && nav) nav.open = true;
   });
 
+  /** 現在地の強調があり、検索で隠れていないカテゴリのリンクにだけ `aria-current` を付ける。 */
+  const syncCurrentLink = () => {
+    navLinks.forEach((link) => {
+      if (link.dataset["current"] === "true" && link.dataset["dimmed"] !== "true") {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
   /** カテゴリ名とメーカー名で一覧を絞り込み、一致したカテゴリのアコーディオンを開いて件数表示と空表示を更新する。 */
   const applyFilter = (raw: string) => {
     const query = normalize(raw);
@@ -196,6 +207,7 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
         delete link.dataset["dimmed"];
       }
     });
+    syncCurrentLink();
 
     if (result) {
       if (query === "") {
@@ -277,11 +289,12 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
           const id = entry.target.id;
           navLinks.forEach((link) => {
             if (link.dataset["navTarget"] === id) {
-              link.setAttribute("aria-current", "location");
+              link.dataset["current"] = "true";
             } else {
-              link.removeAttribute("aria-current");
+              delete link.dataset["current"];
             }
           });
+          syncCurrentLink();
         });
       },
       { rootMargin: "-30% 0px -60% 0px", threshold: 0 },
