@@ -32,11 +32,7 @@ const config: KnipConfig = {
       ignoreDependencies: ["http-server", "reg-cli"],
     },
     e2e: {
-      entry: [
-        "lint/plugin.mjs",
-        "screens/screen-map.mts",
-        "computed-style/compare.mts",
-      ],
+      entry: ["lint/plugin.mjs", "screens/screen-map.mts"],
       project: ["**/*.{ts,mjs,mts}"],
       ignore: ["screens/helpers/**"],
     },
