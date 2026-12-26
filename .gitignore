@@ -16,6 +16,7 @@ __pycache__/
 *.pyc
 storybook-static
 packages/ui/generated/
+apps/corporate-site/generated/
 .storybook-pages
 .vrt
 .wrangler/
