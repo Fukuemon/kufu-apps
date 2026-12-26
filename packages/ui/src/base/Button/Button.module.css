@@ -1,0 +1,115 @@
+/*
+ * Button と LinkButton の見た目。.root に、面の種類（.variant-*）と大きさ（.size-*）を 1 つずつ足して使う。
+ * フォーカスの表示は共有の CSS の focus-ring が持つので、ここで枠と影の指定を書かない。
+ */
+
+.root {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid;
+  background-clip: padding-box;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.15s;
+}
+
+/* constraint: 押せないリンクの規則は下の hover の規則より弱くするので、:where() で詳細度を .root と同じにする */
+.root:where(a[aria-disabled="true"]) {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.variant-default {
+  background-color: var(--kufu-color-primary);
+  color: var(--kufu-color-text-inverse);
+}
+
+.variant-cta {
+  background-color: var(--kufu-color-primary);
+  color: var(--kufu-color-text-inverse);
+}
+
+.size-default {
+  gap: var(--kufu-space-10);
+  height: var(--kufu-space-48);
+  border-color: transparent;
+  border-radius: var(--kufu-radius-8);
+  padding-inline: var(--kufu-space-20);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-space-20);
+  font-weight: 500;
+}
+
+.size-cta-sm {
+  gap: var(--kufu-space-8);
+  height: auto;
+  min-height: var(--kufu-space-44);
+  border-color: transparent;
+  border-radius: var(--kufu-radius-4);
+  padding-inline: var(--kufu-space-20);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 600;
+}
+
+.size-cta-md {
+  gap: var(--kufu-space-8);
+  height: auto;
+  min-height: var(--kufu-space-48);
+  border-color: transparent;
+  border-radius: var(--kufu-radius-4);
+  padding-inline: var(--kufu-space-20);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 600;
+}
+
+.size-cta-lg {
+  gap: var(--kufu-space-12);
+  height: auto;
+  min-height: 3.25rem;
+  border-color: transparent;
+  border-radius: var(--kufu-radius-4);
+  padding-inline: var(--kufu-space-24);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 600;
+}
+
+.size-cta-hero {
+  gap: 0;
+  height: auto;
+  min-height: 3.375rem;
+  border-color: var(--kufu-color-primary);
+  border-radius: var(--kufu-radius-4);
+  padding-inline: var(--kufu-space-24);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .variant-default:hover {
+    background-color: var(--kufu-color-action-strong-hover);
+  }
+
+  .size-cta-sm:hover,
+  .size-cta-lg:hover,
+  .size-cta-hero:hover {
+    opacity: 0.9;
+  }
+}
+
+.root:active:not([aria-haspopup]) {
+  translate: 0 1px;
+}
+
+.root:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}

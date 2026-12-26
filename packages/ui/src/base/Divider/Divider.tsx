@@ -1,6 +1,8 @@
 import { clsx } from "clsx";
 import type * as React from "react";
 
+import styles from "./Divider.module.css";
+
 type DividerProps = Omit<
   React.ComponentProps<"hr">,
   "className" | "children"
@@ -16,10 +18,10 @@ function Divider({ orientation = "horizontal", ...props }: DividerProps) {
       data-slot="divider"
       aria-orientation={orientation}
       className={clsx(
-        "shrink-0 overflow-visible border-0 bg-divider",
+        styles["root"],
         orientation === "horizontal"
-          ? "h-px w-full"
-          : "h-auto w-px self-stretch",
+          ? styles["horizontal"]
+          : styles["vertical"],
       )}
       {...props}
     />

@@ -1,6 +1,8 @@
 import { clsx } from "clsx";
 import type * as React from "react";
 
+import styles from "./Button.module.css";
+
 /**
  * ボタンの面の種類。default は hover で面を暗い色（action-strong-hover）にする塗りで、cta は問い合わせへの導線の塗りで、面の色を変えない。
  */
@@ -17,23 +19,18 @@ type ButtonStyleOptions = {
   size?: ButtonSize | undefined;
 };
 
-const variantClassName: Record<ButtonVariant, string> = {
-  default: "bg-primary text-text-inverse hover:bg-action-strong-hover",
-  cta: "bg-primary text-text-inverse",
+const variantClassName: Record<ButtonVariant, string | undefined> = {
+  default: styles["variant-default"],
+  cta: styles["variant-cta"],
 };
 
 // cta- の大きさのうち、リンクで使う 3 つは hover で全体を薄くする。md は送信のボタンで使い、hover で変えない
-const sizeClassName: Record<ButtonSize, string> = {
-  default:
-    "h-12 gap-2.5 rounded-8 border-transparent px-5 text-label leading-5 font-medium",
-  "cta-sm":
-    "h-auto min-h-11 gap-2 rounded-4 border-transparent px-5 text-label font-semibold hover:opacity-90",
-  "cta-md":
-    "h-auto min-h-12 gap-2 rounded-4 border-transparent px-5 text-label font-semibold",
-  "cta-lg":
-    "h-auto min-h-13 gap-3 rounded-4 border-transparent px-6 text-label font-semibold hover:opacity-90",
-  "cta-hero":
-    "h-auto min-h-[3.375rem] gap-0 rounded-4 border-primary px-6 text-label font-medium hover:opacity-90",
+const sizeClassName: Record<ButtonSize, string | undefined> = {
+  default: styles["size-default"],
+  "cta-sm": styles["size-cta-sm"],
+  "cta-md": styles["size-cta-md"],
+  "cta-lg": styles["size-cta-lg"],
+  "cta-hero": styles["size-cta-hero"],
 };
 
 /** Button と同じ見た目のクラス名を返す。リンクのようにボタンでない要素を、ボタンの見た目にするときに使う。 */
@@ -42,9 +39,8 @@ function buttonClassName({
   size = "default",
 }: ButtonStyleOptions = {}) {
   return clsx(
-    "inline-flex shrink-0 items-center justify-center border bg-clip-padding whitespace-nowrap transition-all select-none",
+    styles["root"],
     "focus-ring",
-    "active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50",
     variantClassName[variant],
     sizeClassName[size],
   );

@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import styles from "./token-pages.module.css";
 
 <Meta title="トークン/文字" />
 
@@ -9,102 +10,103 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 ## 書体
 
-<div className="sb-unstyled grid gap-4">
+<div className={`sb-unstyled ${styles["font-list"]}`}>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>font-sans</code>
     </div>
-    <div className="font-sans text-body">工業製品と機械工具の取扱領域</div>
+    <div className={styles["font-sans"]}>工業製品と機械工具の取扱領域</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>font-serif</code>
     </div>
-    <div className="font-serif text-body">工業製品と機械工具の取扱領域</div>
+    <div className={styles["font-serif"]}>工業製品と機械工具の取扱領域</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>font-mono</code>
     </div>
-    <div className="font-mono text-body">PRODUCTS 01</div>
+    <div className={styles["font-mono"]}>PRODUCTS 01</div>
   </div>
 </div>
 
 ## ユーティリティ
 
-<div className="sb-unstyled grid gap-6">
+<div className={`sb-unstyled ${styles["style-list"]}`}>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-display-57</code>、<code>text-display-48</code>
     </div>
-    <div className="text-display-57">ものづくりを支える</div>
-    <div className="text-display-48">ものづくりを支える</div>
+    <div className={styles["text-display-57"]}>ものづくりを支える</div>
+    <div className={styles["text-display-48"]}>ものづくりを支える</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-heading-45</code>、<code>text-heading-36</code>
     </div>
-    <div className="text-heading-45">事業内容</div>
-    <div className="text-heading-36">事業内容</div>
+    <div className={styles["text-heading-45"]}>事業内容</div>
+    <div className={styles["text-heading-36"]}>事業内容</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-heading-32</code>、<code>text-heading-28</code>、
       <code>text-heading-26</code>、<code>text-heading-24</code>、
       <code>text-heading-22</code>
     </div>
-    <div className="text-heading-32">取扱製品</div>
-    <div className="text-heading-28">取扱製品</div>
-    <div className="text-heading-26">取扱製品</div>
-    <div className="text-heading-24">取扱製品</div>
-    <div className="text-heading-22">取扱製品</div>
+    <div className={styles["text-heading-32"]}>取扱製品</div>
+    <div className={styles["text-heading-28"]}>取扱製品</div>
+    <div className={styles["text-heading-26"]}>取扱製品</div>
+    <div className={styles["text-heading-24"]}>取扱製品</div>
+    <div className={styles["text-heading-22"]}>取扱製品</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-heading-20</code>、<code>text-heading-17</code>、
       <code>text-heading-16</code>
     </div>
-    <div className="text-heading-20">空圧・油圧・真空機器</div>
-    <div className="text-heading-17">空圧・油圧・真空機器</div>
-    <div className="text-heading-16">空圧・油圧・真空機器</div>
+    <div className={styles["text-heading-20"]}>空圧・油圧・真空機器</div>
+    <div className={styles["text-heading-17"]}>空圧・油圧・真空機器</div>
+    <div className={styles["text-heading-16"]}>空圧・油圧・真空機器</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-body</code>
     </div>
-    <div className="text-body">
+    <div className={styles["text-body"]}>
       工業製品と機械工具の取扱領域と連絡先を、短い時間で確認できるようにする。
     </div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-body-dense</code>
     </div>
-    <div className="text-body-dense">株式会社サンプル</div>
+    <div className={styles["text-body-dense"]}>株式会社サンプル</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-label</code>
     </div>
-    <div className="text-label">お問い合わせ</div>
+    <div className={styles["text-label"]}>お問い合わせ</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-caption</code>
     </div>
-    <div className="text-caption">平日 9:00 から 17:00 に受け付ける</div>
+    {/* prettier-ignore */}
+    <div className={styles["text-caption"]}>平日 9:00 から 17:00 に受け付ける</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-eyebrow</code>（DADS から外れる 12px）
     </div>
-    <div className="font-mono text-eyebrow">01</div>
+    <div className={styles["text-eyebrow"]}>01</div>
   </div>
   <div>
-    <div className="text-caption text-text-secondary">
+    <div className={styles["note"]}>
       <code>text-watermark-140</code>、<code>text-watermark-120</code>
     </div>
-    <div className="font-mono text-watermark-140 text-text-ghost">01</div>
-    <div className="font-mono text-watermark-120 text-text-ghost">02</div>
+    <div className={styles["watermark-140"]}>01</div>
+    <div className={styles["watermark-120"]}>02</div>
   </div>
 </div>

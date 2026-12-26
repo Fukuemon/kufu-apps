@@ -3,6 +3,7 @@ import type * as React from "react";
 
 import { FormFieldContext } from "./FormFieldContext.js";
 import { Tag } from "../Tag/Tag.js";
+import styles from "./FormField.module.css";
 
 type FormFieldProps = Omit<React.ComponentProps<"div">, "className"> & {
   label: React.ReactNode;
@@ -43,11 +44,11 @@ function FormField({
     <FormFieldContext.Provider
       value={{ controlId, describedBy, invalid: Boolean(error), required }}
     >
-      <div data-slot="form-field" className="grid gap-2" {...props}>
+      <div data-slot="form-field" className={styles["root"]} {...props}>
         <label
           data-slot="label"
           htmlFor={controlId}
-          className="flex items-center gap-2 text-label font-medium select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+          className={styles["label"]}
         >
           {label}
           {required ? (
@@ -62,12 +63,12 @@ function FormField({
         </label>
         {children}
         {description ? (
-          <p id={descriptionId} className="text-caption text-text-secondary">
+          <p id={descriptionId} className={styles["description"]}>
             {description}
           </p>
         ) : null}
         {error ? (
-          <p id={errorId} className="text-caption font-medium text-danger">
+          <p id={errorId} className={styles["error"]}>
             {error}
           </p>
         ) : null}
