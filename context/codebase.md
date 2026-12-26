@@ -237,7 +237,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
   - `packages/ui` のソースの走査は、`@kufu/ui/theme.css`（実体は `packages/ui/src/tokens/theme.css`）が `@source "../base"` で指す。app の entry に書かない。
 - app の `src/styles/` は役割で分け、`globals.css` は `@import` だけの entry にする。
   - `base.css` は、`:root` のカスタムプロパティと、要素セレクタへの base のスタイルを持つ。
-  - `components.css` は、画面に入ったときの現れ方（`data-reveal`）を持つ。コンポーネントの見た目は、隣の `.module.css` に書く。
+  - `components.css` は画面に入ったときに現れる動きを指定する `data-reveal` のスタイルを持つ。コンポーネントの見た目はコンポーネントと同じディレクトリの `.module.css` に書く。
   - `animations.css` は、`@keyframes` を持つ。
   - `utilities.css` は、`@utility` の拡張が要るときに足す。使う前に空のファイルを作らない。
 - 分けるときはファイルを動かすだけにし、`@layer` で包まない。素のセレクタの CSS を `@layer components` に入れると、Tailwind の utility との優先順位が変わり、表示が崩れる。

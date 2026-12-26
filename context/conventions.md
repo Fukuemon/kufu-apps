@@ -182,20 +182,20 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
 トークンの値は `packages/ui/src/tokens/` だけに置く。  
 置き場とファイルの分け方は [codebase.md](codebase.md#スタイルのファイル) に、トークンとコンポーネントの使い方の規則は [デザインシステムの文書](../packages/ui/DESIGN.md) にある。
 
-- `packages/ui` のコンポーネントとトークンのページは、隣の `.module.css` でスタイリングする。値は `--kufu-*` の `var()` で書き、トークンの無い大きさ、時間、緩急の値は直に書く。
-  - フォーカスの表示には共有の CSS の `focus-ring` の class を `.module.css` の class と並べて付ける。
+- `packages/ui` のコンポーネントとトークンのページは、隣の `.module.css` でスタイリングする。値は `--kufu-*` の `var()` で書く。トークンの無い大きさ、時間、緩急の値は直接書く。
+  - フォーカスの表示には `.module.css` の class と共有 CSS の `focus-ring` class を並べて付ける。
 - corporate-site の Astro のコンポーネントは、隣の `.module.css` でスタイリングする。scoped な `<style>` は使わない。
-- 実装のコードにトークンの値を直接書かない。色の値を直に書かない。
-- class の差で表せる見た目の variant と状態の分岐を持つ Astro のコンポーネントは、variant ごとの class を frontmatter の中のオブジェクトに書き、`class:list` で条件つきで組み立てる。
+- 実装のコードにトークンの値も色の値も直接書かない。
+- Astro のコンポーネントで見た目の variant と状態の分岐を class の差で表せるときは、variant ごとの class を frontmatter のオブジェクトに書き、`class:list` で条件つきで組み立てる。
   - ADR: [packages/ui のコンポーネントをネイティブの要素と clsx で書く](../docs/adr/ui-components-native-elements.md)
   - markup の構造ごと分岐する見た目の variant は、条件分岐のまま保つ。
-- motion のトークンは役割で名前を付ける（`--kufu-motion-fast` など）。値と 1 対 1 の数値のトークンは作らない。
+- motion のトークンは `--kufu-motion-fast` のように役割で名前を付ける。値と 1 対 1 の数値のトークンは作らない。
 - `*.module.css` の書き方は、`pnpm check:css`（`stylelint.config.mjs`）が確認する。
   - `*.module.css` に `@import` を書かない。別のファイルの class は `composes` で使う。
   - `font` で行の高さを数字で書きたいときは、`font-size` と `line-height` に分ける。
   - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
-- `*.module.css` の class は、`styles["root"]` の形で読む。
-  - 型を作っていない状態では、型の宣言が index signature になり、`styles.root` の型のチェックが失敗するため。
+- `*.module.css` の class は `styles["root"]` の形で読む。
+  - 型を作っていない状態では、型の宣言が index signature になり、`styles.root` の型チェックが失敗するため。
   - `packages/ui` と corporate-site では、`pnpm typecheck` が存在しない class の名前をエラーにする。型の作り方は [CONTRIBUTING.md](../CONTRIBUTING.md#デザインシステムを直すとき) にある。
 - app の Storybook でも Tailwind を適用するため、`.storybook/preview.ts` で `globals.css` を import する。
   - `@storybook-astro/framework` は `astro.config.mjs` の Vite plugin を読み込むので、Tailwind v4 は Astro と同じ `@tailwindcss/vite` の設定で動く。
