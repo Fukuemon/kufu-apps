@@ -54,7 +54,7 @@ section[id],
   }
 }
 
-/* @layer の外に置くので、サイトのリンクの文字の色のユーティリティより強い。
+/* サイトのリンクは、親の文字の色を引き継ぎ、下線を持たない。.module.css の class で指定した色は、この指定より強い。
    @kufu/ui のコンポーネント（data-slot を持つ）は、自身の文字の色を使うので外す。:where() で、詳細度を a と同じに保つ */
 a:where(:not([data-slot])) {
   color: inherit;
