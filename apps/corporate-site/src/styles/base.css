@@ -33,12 +33,14 @@ html {
 }
 
 /* 取扱製品のカテゴリと索引は、section[id] と違う幅でずらす */
-[data-category-item] {
-  scroll-margin-top: 7rem;
-}
+@layer base {
+  [data-category-item] {
+    scroll-margin-top: 7rem;
+  }
 
-[data-products-nav] {
-  scroll-margin-top: 6rem;
+  [data-products-nav] {
+    scroll-margin-top: 6rem;
+  }
 }
 
 /* 固定ヘッダーぶんだけアンカー先頭をずらし、見出しが隠れないようにする */
