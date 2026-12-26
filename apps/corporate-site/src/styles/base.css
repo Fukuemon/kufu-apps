@@ -34,9 +34,7 @@
 .products-summary-cta,
 .products-nav,
 #products-category-groups,
-.hero-media,
-[data-testid="contact-info-contacts"],
-[data-testid="contact-info-form"] {
+.hero-media {
   border-radius: var(--radius-4);
 }
 
