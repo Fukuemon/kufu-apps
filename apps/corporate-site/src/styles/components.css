@@ -68,7 +68,7 @@
   position: relative;
 }
 
-.js [data-reveal] {
+[data-js="true"] [data-reveal] {
   opacity: 0;
   transform: translateY(1.25rem);
   transition:
@@ -76,7 +76,7 @@
     transform var(--kufu-motion-slow) var(--kufu-ease);
 }
 
-[data-reveal].is-visible {
+[data-reveal][data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
 }
@@ -100,7 +100,7 @@
   transition: transform var(--kufu-motion-glide) var(--kufu-ease);
 }
 
-.business-row.is-visible .business-media-image {
+.business-row[data-visible="true"] .business-media-image {
   transform: scale(1.08) translateY(0.75rem);
 }
 

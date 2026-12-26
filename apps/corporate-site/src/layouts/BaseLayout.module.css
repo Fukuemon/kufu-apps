@@ -1,0 +1,10 @@
+/*
+ * 全てのページの body の見た目。
+ */
+
+.body {
+  background-color: var(--kufu-color-surface-canvas);
+  color: var(--kufu-color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
