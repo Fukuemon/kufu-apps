@@ -28,10 +28,16 @@ ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信�
 環境と用途は次のとおり。
 
 - local: 開発者が手元で確認する。`pnpm dev` で app を起動し、Cloudflare への依存を持ち込まない。
-- preview: pull request とブランチごとに確認する。Cloudflare Pages の preview deployment で、実際のページを確認する。
-- production: 公開するサイト。Cloudflare Pages の production deployment を正とする。
+- preview: pull request と作業用のブランチごとに確認する。Cloudflare Pages の preview deployment で、実際のページを確認する。
+- 開発（検証）: `develop` にマージした変更を、本番環境に反映する前に確認する。`develop` の preview deployment を使う。
+- production: 公開するサイト。Cloudflare Pages の production deployment を正とする。Pages の Production branch は `main` にする。
 
-preview と production は、Cloudflare Pages の上で同じ build の流れを通る。  
+開発環境の URL は <https://develop.kufu-apps.pages.dev> である。  
+Cloudflare Pages は preview deployment の応答に `X-Robots-Tag: noindex` を付けるので、開発環境は検索の対象にならない。  
+開発環境と preview の閲覧は、Cloudflare Access のログインで制限する。  
+開発環境の build と Functions には、Pages の Preview の変数と secret を使う。
+
+どの環境も、Cloudflare Pages の上で同じ build の流れを通る。  
 preview の URL で、layout の崩れ、リンク、フォームの導線、SEO の metadata をレビューする。  
 ブランチの単位で安全に確認できることを、コーポレートサイトの改修の標準の流れに含める。
 
@@ -64,7 +70,9 @@ ADR: [corporate-site の問い合わせの送信は Cloudflare Workers の Worke
 
 - preview でのレビュー（layout、リンク、フォーム、SEO）を通らない pull request は merge しない。
 - 公開の判断には、deploy の成功だけでなく、preview での導線の確認を含める。
-- production への deploy は、`develop` から `main` への merge を起点にする。手で deploy する流れを標準にしない。
+- 開発環境への deploy は、`develop` への merge を起点にする。
+- production への deploy は、`main` への merge を起点にする。手で deploy する流れを標準にしない。
+  - `main` にマージするのは、`develop` からの反映と、`hotfix/<issue 番号>` からの緊急の修正である。手順は [CONTRIBUTING.md の「ブランチとリリース」](../CONTRIBUTING.md#ブランチとリリース)にある。
 - コーポレートサイトのアセットは、ライセンスと利用の許諾を確認してから使う。
 
 ## Health and Monitoring
