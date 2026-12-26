@@ -156,6 +156,7 @@ jobs:
         with:
           name: vrt-story-diff-ui
           path: .vrt/
+          include-hidden-files: true
           retention-days: 7
           if-no-files-found: ignore
 
@@ -189,6 +190,7 @@ jobs:
         with:
           name: vrt-story-diff-corporate-site
           path: .vrt/
+          include-hidden-files: true
           retention-days: 7
           if-no-files-found: ignore
 
