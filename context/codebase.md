@@ -221,10 +221,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 
 ### スタイルのファイル
 
-- 次のコンポーネントでは、スタイルを同じディレクトリの `.module.css` に置く。
-  - `packages/ui` のコンポーネントとトークンのページ
-  - corporate-site の `shared/ui/`、`layouts/`、`features/contact-info/`
-  - corporate-site の `features/site-home/` の `hero/`、`business/`、`company/`、`consultation/`
+- `packages/ui` のコンポーネントとトークンのページ、corporate-site のコンポーネントは、スタイルを同じディレクトリの `.module.css` に置く。
 - トークンを Tailwind の utility へ写す `@theme` は、`@kufu/ui/theme.css` だけに置く。app の entry がこれを import する。
 - デザインシステムの規則として app をまたいで働かせるスタイルは、`packages/ui/src/styles/` に置き、`@kufu/ui/theme.css` が読み込む。app に固有の要素の base のスタイルは、app の `base.css` に置く。
   - 要素の初期化は `reset.css` に置き、`@layer base` に入れる。
