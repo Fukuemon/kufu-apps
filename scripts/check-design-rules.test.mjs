@@ -42,6 +42,15 @@ await test("原則に沿ったコードは 0。focus-ring・focusin・.focus() �
   assert.match(r.stdout, /2 個のファイル/);
 });
 
+await test('共有 CSS の url("focus.svg") と TS のオブジェクトキー outline: は違反にしない', () => {
+  const r = run({
+    [`${SITE}/styles/base.css`]: '.a { background-image: url("focus.svg"); }\n',
+    [`${SITE}/variants.ts`]: 'const variants = { outline: "secondary" };\n',
+  });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /2 個のファイル/);
+});
+
 await test("JS・TS・Astro・非 module CSS の prefers-reduced-motion を MOTION-REDUCE で止める", () => {
   const r = run({
     [`${SITE}/a.ts`]:
@@ -74,6 +83,9 @@ await test("非 module CSS の複合フォーカスセレクタと outline、お
       ".e:focus-visible[data-open] {",
       "  border: 0;",
       "}",
+      ".f {",
+      "  outline: none;",
+      "}",
       "",
     ].join("\n"),
     [`${SITE}/script.ts`]: 'el.style.setProperty("outline", "none");\n',
@@ -90,6 +102,7 @@ await test("非 module CSS の複合フォーカスセレクタと outline、お
     r.stdout,
     /base\.css:11: FOCUS-ONE .* \.e:focus-visible\[data-open\]$/m,
   );
+  assert.match(r.stdout, /base\.css:15: FOCUS-ONE .* outline:$/m);
   assert.match(r.stdout, /script\.ts:1: FOCUS-ONE .* outline$/m);
   assert.match(
     r.stdout,
@@ -99,7 +112,7 @@ await test("非 module CSS の複合フォーカスセレクタと outline、お
     r.stdout,
     /Button\.stories\.tsx:2: FOCUS-ONE .* --kufu-color-focus-halo$/m,
   );
-  assert.match(r.stdout, /9 か所/);
+  assert.match(r.stdout, /10 か所/);
 });
 
 await test("ALLOW_MARK の行は見ず、外した行の数を出す", () => {

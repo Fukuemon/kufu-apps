@@ -49,16 +49,18 @@ const RULES = [
     id: "FOCUS-ONE",
     label: "focus-ring のほかのフォーカスの書き方",
     /**
-     * フォーカストークン（`focus-outline`・`focus-halo`）参照、`outline` 系プロパティ名（CSS 以外の JS/TS を含む）、
-     * および非 `.module.css` の CSS における `:focus`・`:focus-visible`・`:focus-within` セレクタかを判定する。
+     * フォーカストークン（`focus-outline`・`focus-halo`）参照、`outline` 系プロパティ名（CSS 以外では末尾コロンのないトークンのみ）、
+     * および非 `.module.css` の CSS における `:focus`・`:focus-visible`・`:focus-within` 擬似クラスかを判定する。
      * `focus-ring`・`focusin`・`.focus()` は対象外とする。
+     * 限界: CSS 以外では末尾にコロンが付いたオブジェクトキー（`outline:`）を対象外にするため、`{ outline: "none" }` のような指定は見逃す。
      */
     test: (isCss, token) => {
       if (token === "focus-ring") return false;
       if (/(?:^|-)focus-(?:outline|halo)(?:\/|$)/.test(token)) return true;
-      if (/^-?outline(?:-|$)/.test(token.replace(/:$/, ""))) return true;
+      const outlineTarget = isCss ? token.replace(/:$/, "") : token;
+      if (/^-?outline(?:-|$)/.test(outlineTarget)) return true;
       if (!isCss) return false;
-      return /(?:^|:)focus(?:-visible|-within)?(?![\w-])/.test(token);
+      return /:focus(?:-visible|-within)?(?![\w-])/.test(token);
     },
   },
 ];
