@@ -140,7 +140,7 @@
 }
 
 .list::-webkit-scrollbar {
-  width: var(--kufu-space-6);
+  width: 6px;
 }
 
 .list::-webkit-scrollbar-thumb {
