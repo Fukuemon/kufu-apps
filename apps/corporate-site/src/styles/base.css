@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  /* ヒーロー系フルブリード画像 (home / products) で共有する値。
-     ここを変えると両方のブリード演出に反映される */
+  /* 右の画面の端まで広げるヒーロー画像の値。マスクはトップと取扱製品の両方が使う。
+     幅と最大幅は、トップの Hero だけが使う */
   --hero-bleed-width: 62vw;
   --hero-bleed-max-width: 74rem;
   --hero-bleed-mask: linear-gradient(
@@ -24,7 +24,7 @@
 }
 
 /* 主要パネルとサイト固有のボタンに 4px の radius を付与
-   (面取り済みの business-media や円形ノードは対象外) */
+   (面取りする事業の写真と、円形の流れの番号は対象外) */
 .products-control-btn,
 .featured-carousel-arrow,
 .products-accordion-icon,
@@ -32,13 +32,8 @@
 .featured-category-card,
 .catalog-board,
 .products-summary-cta,
-.flow-panel,
 .products-nav,
-#products-category-groups,
-.hero-media,
-[data-testid="contact-info-contacts"],
-[data-testid="contact-info-form"],
-[data-testid="site-home-access-map"] {
+#products-category-groups {
   border-radius: var(--radius-4);
 }
 

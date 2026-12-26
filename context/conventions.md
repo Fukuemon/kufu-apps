@@ -184,19 +184,24 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
 
 - `packages/ui` のコンポーネントとトークンのページは、隣の `.module.css` でスタイリングする。値は `--kufu-*` の `var()` で書き、トークンの無い大きさ、時間、緩急の値は直に書く。
   - フォーカスの表示には共有の CSS の `focus-ring` の class を `.module.css` の class と並べて付ける。
-- corporate-site の `shared/ui/` と `layouts/` のコンポーネントは、隣の `.module.css` でスタイリングする。
-- corporate-site のほかの Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
-- 色とフォントは、セマンティックトークンの utility で指定する。
+- corporate-site の次のコンポーネントは、隣の `.module.css` でスタイリングする。
+  - `shared/ui/` と `layouts/`
+  - `features/contact-info/`
+  - `features/site-home/` の `hero/`、`business/`、`company/`、`consultation/`
+- corporate-site にある製品の section の Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。
+  - scoped な `<style>` と素の CSS は原則として使わない。
+  - 製品の section は `features/product-list/` と `features/site-home/products-category/` を指す。
+- 製品の section では、色とフォントはセマンティックトークンの utility で指定する。
   - 例は `text-text`、`bg-surface-subtle`、`text-text-secondary`、`border-divider`、`font-mono`、`font-serif`。
 - 実装のコードにトークンの値を直接書かない。raw hex と、色の arbitrary value（`text-[#fff]` など）を書かない。
-  - サイズと余白の arbitrary value は書いてよい。例は、`h-[4.1875rem]`。
-  - 文字の大きさは、文字のスタイル（`text-body`、`text-heading-36` など）で指定する。arbitrary value（`text-[8.75rem]` など）は書かない。`pnpm check:design` の `TEXT-MIN-SIZE` のチェックが止める。文字のスタイルの表は [tokens.md](../packages/ui/design/tokens.md) にある。
-- spacing は、Tailwind のスケール（0.25rem のグリッド）の canonical な書き方を優先する。例は、`gap-[1.125rem]` より `gap-4.5`。
+  - 製品の section の utility では、サイズと余白の arbitrary value は書いてよい。例は `h-[4.1875rem]`。
+  - 製品の section の utility では、文字の大きさは文字のスタイル（`text-body`、`text-heading-36` など）で指定する。arbitrary value（`text-[8.75rem]` など）は書かない。文字の大きさの arbitrary value は、`pnpm check:design` の `TEXT-MIN-SIZE` のチェックが止める。文字のスタイルの表は [tokens.md](../packages/ui/design/tokens.md) にある。
+- 製品の section では、spacing は Tailwind のスケール（0.25rem のグリッド）の canonical な書き方を優先する。例は `gap-[1.125rem]` より `gap-4.5`。
   - スケールにない line-height と letter-spacing は arbitrary value でよい。
 - class の差で表せる見た目の variant と状態の分岐を持つ Astro のコンポーネントは、variant ごとの class を frontmatter の中のオブジェクトに書き、`class:list` で条件つきで組み立てる。
   - ADR: [packages/ui のコンポーネントをネイティブの要素と clsx で書く](../docs/adr/ui-components-native-elements.md)
   - markup の構造ごと分岐する見た目の variant は、条件分岐のまま保つ。
-  - variant のない固定の class のコンポーネントは、Tailwind の utility を直接書いてよい。
+  - 製品の section のコンポーネントで、variant がなく class が固定のものには、Tailwind の utility を直接書いてよい。
 - motion のトークンは役割で名前を付ける（`--kufu-motion-fast` など）。値と 1 対 1 の数値のトークンは作らない。
 - `*.module.css` の書き方は、`pnpm check:css`（`stylelint.config.mjs`）が確認する。
   - `*.module.css` に `@import` を書かない。別のファイルの class は `composes` で使う。

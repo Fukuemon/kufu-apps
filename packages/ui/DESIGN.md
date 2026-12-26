@@ -82,7 +82,12 @@ DADS の指針から外れる規則は、この節に並べない。その規則
 ## 画面を作るときの原則
 
 原則にある「ユーティリティだけで書く」は、Tailwind CSS で書く corporate-site のコードの規則である。  
-`packages/ui` のコンポーネントと、corporate-site の `shared/ui/` と `layouts/` のコンポーネントでは、スタイルを隣の `.module.css` に書く。  
+次のコンポーネントでは、スタイルを隣の `.module.css` に書く。
+
+- `packages/ui` のコンポーネント
+- corporate-site の `shared/ui/`、`layouts/`、`features/contact-info/`
+- corporate-site の `features/site-home/` の `hero/`、`business/`、`company/`、`consultation/`
+
 `.module.css` では同じトークンを `var(--kufu-*)` で指定する。
 
 - ADR: [CSS Modules の ADR](../../docs/adr/styling-css-modules.md)
@@ -226,7 +231,7 @@ DADS にも、デザインシステムの文書の規則にもない選択を、
 
 - 本文の中のリンクの色と下線、訪問済みの色: 案は、リンクの文字を `primary` にし、下線を付ける。今は、リンクが文字の色を引き継ぎ、下線を持たない。DADS は、色だけでリンクを示さないことを求める。
 - 成功と注意の状態の色: 案は、成功を DADS の緑、注意を DADS の橙の階調から、使うコンポーネントを足すときに置く。今は、使うコンポーネントが無いので置いていない。使っていない名前を残さない規則による。
-- 余白の任意値の扱い（`SPACING-SCALE`）: 案は、任意値を止める規則を `check-utilities.mjs` に足し、今の任意値を段に直す。今のコードには、余白の任意値が `Button` と `Tag` に 1 つずつ、corporate-site の section に 2 つある。[context/conventions.md](../../context/conventions.md#スタイリングの共有と書き方) は、大きさと余白の任意値を書いてよいとしている。
+- 余白の任意値の扱い（`SPACING-SCALE`）: 案は任意値を止める規則を `check-utilities.mjs` に足し、今の任意値を段に直す。今の `packages/ui` と corporate-site には、余白に任意値を使うユーティリティが無い。`.module.css` には段に無い余白の値（`calc(0.5lh - 1px)` など）がある。[context/conventions.md](../../context/conventions.md#スタイリングの共有と書き方) では、大きさと余白の任意値を書いてよいとしている。
 - アニメーションと緩急の任意値のチェック（`MOTION-TOKEN`）: 案は、任意値を止める規則を `check-utilities.mjs` に足す。今のコードに違反は無いが、規則が無いので、足されても止まらない。
 - 主のボタンの数え方（`PRIMARY-ACTION-ONE`）: 案は、ヘッダーのような全てのページに共通の領域のボタンを数えず、ページの本文の中で 1 つにする。今は、ヘッダーと、ページの最初の画面や section の両方に、問い合わせへの導線の塗りのボタンがある。
 - 無効のボタンの、押せない理由の示し方: 案は、押せるようにする条件の文をボタンの近くに出し、`aria-describedby` でボタンに結び付ける。今の画面に、無効のボタンは無い。

@@ -15,6 +15,7 @@
 - 要素の初期化の CSS は `packages/ui` に 1 つ持ち、app と 2 つの Storybook が同じものを読む。中身は、今使っている Tailwind CSS の preflight からコピーし、ライセンスの表示を残す。
 - フォーカスの表示、動きを減らす設定での止め方、見出しの折り返しも、`packages/ui` の共有の CSS の 1 か所に置く。
 - site の演出の keyframes、画面に入ったときの現れ方、アンカーの位置は、app の共有の CSS に置く。
+- `.module.css` から app の共有の CSS にある keyframes を参照するときは、`animation` の値に `global(<名前>)` と書く。
 - 共有の CSS は `@layer` に入れ、`.module.css` は `@layer` の外に書く。
 - 画面の幅の段は、media query に値で書く。使える値は stylelint の設定に並べ、並べた値のほかを違反にする。並べるのは、今の画面が使う幅だけにする。
 - CSS のチェックは stylelint で、TypeScript と Astro のチェックは oxlint で行う。

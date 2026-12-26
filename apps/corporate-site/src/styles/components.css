@@ -1,43 +1,3 @@
-.hero-copy {
-  animation: section-rise var(--kufu-motion-slow) var(--kufu-ease-out) both;
-}
-
-.hero-media {
-  box-shadow: 0 2rem 5rem var(--kufu-color-shadow-media);
-}
-
-.hero-media img {
-  transform: scale(1.03);
-}
-
-/* デスクトップ: ヒーロー画像を右へフルブリードで広げ、左(コピー側)は
-   背景へフェードさせてコピー背面に溶け込ませる */
-/* ホームヒーローは md で 2カラム化するため md からブリード */
-@media (min-width: 48rem) {
-  .hero-industrial .hero-media {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: calc(50% - 50vw);
-    left: auto;
-    z-index: -1;
-    width: var(--hero-bleed-width);
-    max-width: var(--hero-bleed-max-width);
-    min-height: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    opacity: 0.9;
-    -webkit-mask-image: var(--hero-bleed-mask);
-    mask-image: var(--hero-bleed-mask);
-  }
-
-  .hero-industrial .hero-media-overlay,
-  .hero-industrial .hero-media-caption {
-    display: none;
-  }
-}
-
 /* 取扱製品ヒーローは lg で 2カラム化するため lg からブリード。
    写真をコピーの列より右にだけ置き、リードの背面に掛けない。left は ProductsHero.astro の
    lg:px-14 と lg:grid-cols-[38.125rem_1fr] と gap-10 の和で、どれかを変えたら合わせる */
@@ -64,10 +24,6 @@
   }
 }
 
-.flow-panel {
-  position: relative;
-}
-
 [data-js="true"] [data-reveal] {
   opacity: 0;
   transform: translateY(1.25rem);
@@ -79,64 +35,6 @@
 [data-reveal][data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
-}
-
-.business-tag {
-  border-left: 2px solid var(--kufu-color-primary);
-}
-
-.business-media {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 2.25rem),
-    calc(100% - 2.25rem) 100%,
-    0 100%
-  );
-}
-
-.business-media-image {
-  transform: scale(1.08) translateY(-0.75rem);
-  transition: transform var(--kufu-motion-glide) var(--kufu-ease);
-}
-
-.business-row[data-visible="true"] .business-media-image {
-  transform: scale(1.08) translateY(0.75rem);
-}
-
-.custom-order-panel {
-  box-shadow: inset 0 0 0 1px var(--kufu-color-primary-hairline);
-}
-
-.consultation-flow-marker {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.consultation-flow-node {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--kufu-color-primary);
-  border-radius: 50%;
-  background: var(--kufu-color-surface-canvas);
-  color: var(--kufu-color-primary);
-}
-
-.consultation-flow-step:not(:last-child) .consultation-flow-marker::after {
-  position: absolute;
-  top: 2.25rem;
-  bottom: -1.75rem;
-  left: 50%;
-  width: 2px;
-  background: var(--kufu-color-primary-connector);
-  content: "";
-  transform: translateX(-50%);
 }
 
 .featured-category-card {
@@ -430,11 +328,4 @@
 
 .products-summary-cta:hover {
   background: var(--kufu-color-action-strong-hover);
-}
-
-@media (min-width: 48rem) {
-  .flow-panel {
-    position: sticky;
-    top: 7rem;
-  }
 }

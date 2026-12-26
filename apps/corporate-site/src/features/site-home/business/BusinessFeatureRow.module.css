@@ -1,0 +1,165 @@
+/*
+ * 事業の 1 件の行の見た目。幅 760px 以上は文章と写真を横に並べ、.media-left を足すと写真を左に置く。
+ * .label は、共有の CSS の surface-inverse と並べて使う。行が data-visible="true" になると写真を下へずらす。
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kufu-space-24);
+  width: 100%;
+  border-color: var(--kufu-color-border);
+  border-top-width: 1px;
+  padding-block: var(--kufu-space-32);
+  color: var(--kufu-color-text);
+}
+
+.root:last-child {
+  border-bottom-width: 1px;
+}
+
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kufu-space-16);
+}
+
+.number {
+  position: absolute;
+  top: -2.125rem;
+  left: calc(-1 * var(--kufu-space-10));
+  z-index: 0;
+  pointer-events: none;
+  color: var(--kufu-color-text-ghost);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-watermark-120-font-size);
+  line-height: 1;
+  font-weight: 500;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-28-font-size);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.description {
+  position: relative;
+  z-index: 1;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.75;
+}
+
+.items {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kufu-space-8);
+  padding-top: var(--kufu-space-6);
+  list-style-type: none;
+}
+
+.item {
+  border-left: 2px solid var(--kufu-color-primary);
+  background-color: var(--kufu-color-surface-subtle);
+  padding: var(--kufu-space-6) var(--kufu-space-12);
+  color: var(--kufu-color-text);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 1.4;
+}
+
+.media {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 18.75rem;
+  overflow: hidden;
+  background-color: var(--kufu-color-surface-media);
+  padding: var(--kufu-space-20);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--kufu-space-36)),
+    calc(100% - var(--kufu-space-36)) 100%,
+    0 100%
+  );
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08) translateY(calc(-1 * var(--kufu-space-12)));
+  transition: transform var(--kufu-motion-glide) var(--kufu-ease);
+}
+
+.root[data-visible="true"] .image {
+  transform: scale(1.08) translateY(var(--kufu-space-12));
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--kufu-color-overlay-photo);
+  background-image: linear-gradient(
+    var(--kufu-color-overlay-photo),
+    var(--kufu-color-overlay-photo)
+  );
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  border-width: 1px;
+  border-color: color-mix(in oklab, var(--kufu-color-text) 40%, transparent);
+  background-color: color-mix(
+    in oklab,
+    var(--kufu-color-surface-canvas) 70%,
+    transparent
+  );
+  padding: var(--kufu-space-8) var(--kufu-space-12);
+  color: var(--kufu-color-text);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+}
+
+@media (min-width: 48rem) {
+  .number {
+    font-size: var(--kufu-text-watermark-140-font-size);
+  }
+}
+
+@media (min-width: 760px) {
+  .root {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--kufu-space-56);
+    min-height: 32rem;
+    padding-block: var(--kufu-space-56);
+  }
+
+  .copy {
+    flex: 0 0 30rem;
+    width: 30rem;
+  }
+
+  .media {
+    flex: 1 1 auto;
+    min-height: 27.5rem;
+  }
+
+  .media-left {
+    order: -1;
+  }
+}
