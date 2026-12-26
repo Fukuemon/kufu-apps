@@ -11,6 +11,5 @@ export const contactInfo = {
   fax,
   email,
   emailHref: `mailto:${email}`,
-  telFax: `TEL ${tel} ／ FAX ${fax}`,
   hours: "平日 9:00-18:00",
 } as const;

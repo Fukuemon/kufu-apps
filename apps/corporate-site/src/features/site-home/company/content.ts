@@ -2,6 +2,9 @@ import { companyProfile } from "../../../domain/company.js";
 import { contactInfo } from "../../../domain/contact.js";
 import { companyProfileSource } from "../../../domain/source-references.js";
 
+/** 基本情報の表とアクセスの両方に出す電話と FAX の行。 */
+const telFax = `TEL ${contactInfo.tel} ／ FAX ${contactInfo.fax}`;
+
 /** 会社の情報を載せる画面の文言。業務の事実は domain/company.ts が持つ。 */
 export const companyContent = {
   sourceReferences: [companyProfileSource],
@@ -15,9 +18,10 @@ export const companyContent = {
     ],
     ["創立", companyProfile.founded],
     ["所在地", companyProfile.address],
-    ["電話 / FAX", contactInfo.telFax],
+    ["電話 / FAX", telFax],
     ["E-mail", contactInfo.email],
   ],
+  telFax,
   heading: {
     title: "会社概要",
   },

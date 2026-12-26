@@ -44,9 +44,9 @@ import { footerNav } from "./navigation.js";
         {companyProfile.streetAddress}
       </p>
       <a class="focus-ring footer-link" href={contactInfo.telHref}>
-        TEL {contactInfo.tel}
+        {footerContent.tel}
       </a>
-      <p class="text-caption leading-7 text-text-inverse-secondary">FAX {contactInfo.fax}</p>
+      <p class="text-caption leading-7 text-text-inverse-secondary">{footerContent.fax}</p>
       <a class="focus-ring footer-link" href={contactInfo.emailHref}>
         {contactInfo.email}
       </a>

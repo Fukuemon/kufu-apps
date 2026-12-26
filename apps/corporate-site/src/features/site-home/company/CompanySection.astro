@@ -4,7 +4,6 @@ import { DefinitionRow } from "@kufu/ui";
 import SectionHeading from "../../../shared/ui/SectionHeading.astro";
 import { companyContent } from "./content.js";
 import { companyProfile } from "../../../domain/company.js";
-import { contactInfo } from "../../../domain/contact.js";
 
 export type Props = {
   number: string;
@@ -107,7 +106,7 @@ const mapSrc = `https://maps.google.com/maps?q=${mapQuery}&z=16&hl=ja&output=emb
           ></iframe>
           <p class="text-body leading-7 text-text">{companyProfile.address}</p>
           <p class="font-mono text-caption leading-7 tracking-[0.12em] text-text-secondary">
-            {contactInfo.telFax}
+            {companyContent.telFax}
           </p>
         </div>
       </div>
