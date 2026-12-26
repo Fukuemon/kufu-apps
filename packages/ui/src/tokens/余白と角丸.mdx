@@ -1,4 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import styles from "./token-pages.module.css";
 
 <Meta title="トークン/余白と角丸" />
 
@@ -10,33 +11,36 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 余白は Tailwind のデフォルトの段（1 段 4px）で書く（`SPACING-SCALE`）。
 
-<div className="sb-unstyled grid gap-2">
+<div className={`sb-unstyled ${styles["list"]}`}>
   {[2, 4, 6, 8].map((step) => (
-    <div className="flex items-center gap-4" key={step}>
-      <code className="w-16 text-caption">{`gap-${step}`}</code>
-      <span className="h-4 bg-primary" style={{ width: `${step * 4}px` }} />
-      <span className="text-caption text-text-secondary">{`${step * 4}px`}</span>
+    <div className={styles["row"]} key={step}>
+      <code className={styles["space-name"]}>{`gap-${step}`}</code>
+      <span
+        className={styles["space-bar"]}
+        style={{ width: `${step * 4}px` }}
+      />
+      <span className={styles["note"]}>{`${step * 4}px`}</span>
     </div>
   ))}
 </div>
 
 ## 角丸
 
-<div className="sb-unstyled flex flex-wrap gap-6">
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-4 border border-field bg-surface" />
-    <code className="text-caption">rounded-4</code>
+<div className={`sb-unstyled ${styles["swatch-list"]}`}>
+  <div className={styles["swatch"]}>
+    <div className={styles["radius-4"]} />
+    <code className={styles["caption"]}>rounded-4</code>
   </div>
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-8 border border-field bg-surface" />
-    <code className="text-caption">rounded-8</code>
+  <div className={styles["swatch"]}>
+    <div className={styles["radius-8"]} />
+    <code className={styles["caption"]}>rounded-8</code>
   </div>
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-lg border border-field bg-surface" />
-    <code className="text-caption">rounded-lg</code>
+  <div className={styles["swatch"]}>
+    <div className={styles["radius-lg"]} />
+    <code className={styles["caption"]}>rounded-lg</code>
   </div>
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-md border border-field bg-surface" />
-    <code className="text-caption">rounded-md</code>
+  <div className={styles["swatch"]}>
+    <div className={styles["radius-md"]} />
+    <code className={styles["caption"]}>rounded-md</code>
   </div>
 </div>

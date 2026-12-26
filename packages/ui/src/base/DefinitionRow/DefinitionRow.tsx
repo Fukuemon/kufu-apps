@@ -1,23 +1,24 @@
 import { clsx } from "clsx";
 import type * as React from "react";
 
+import styles from "./DefinitionRow.module.css";
+
 /** 行の並べ方。default は見出しを 12rem の列に置き、compact は 6.5rem の列に等幅の小さな見出しを置く。 */
 type DefinitionRowLayout = "default" | "compact";
 
-const rowClassName: Record<DefinitionRowLayout, string> = {
-  default: "gap-1 border-b py-3 sm:grid-cols-[12rem_1fr] sm:gap-6",
-  compact: "gap-3 border-t py-3.5 md:grid-cols-[6.5rem_1fr] md:gap-5",
+const rowClassName: Record<DefinitionRowLayout, string | undefined> = {
+  default: styles["row-default"],
+  compact: styles["row-compact"],
 };
 
-const termClassName: Record<DefinitionRowLayout, string> = {
-  default: "font-medium text-text-secondary",
-  compact:
-    "font-mono text-caption font-normal leading-6 tracking-[0.12em] text-text-secondary",
+const termClassName: Record<DefinitionRowLayout, string | undefined> = {
+  default: styles["term-default"],
+  compact: styles["term-compact"],
 };
 
-const valueClassName: Record<DefinitionRowLayout, string> = {
-  default: "text-text",
-  compact: "text-text leading-6",
+const valueClassName: Record<DefinitionRowLayout, string | undefined> = {
+  default: styles["value-default"],
+  compact: styles["value-compact"],
 };
 
 type DefinitionRowProps = Omit<React.ComponentProps<"div">, "className"> & {
@@ -35,7 +36,7 @@ function DefinitionRow({
   return (
     <div
       data-slot="definition-row"
-      className={clsx("grid border-divider text-body", rowClassName[layout])}
+      className={clsx(styles["root"], rowClassName[layout])}
       {...props}
     >
       <dt className={termClassName[layout]}>{term}</dt>

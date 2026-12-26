@@ -15,6 +15,7 @@ test-results/
 __pycache__/
 *.pyc
 storybook-static
+packages/ui/generated/
 .storybook-pages
 .vrt
 .wrangler/

@@ -1,0 +1,57 @@
+/* 説明リストの 1 行。並べ方（layout）ごとに、行、見出し、値の class を持つ。 */
+
+.root {
+  display: grid;
+  border-color: var(--kufu-color-border);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+}
+
+.row-default {
+  gap: var(--kufu-space-4);
+  border-bottom: 1px solid var(--kufu-color-border);
+  padding-block: var(--kufu-space-12);
+}
+
+.row-compact {
+  gap: var(--kufu-space-12);
+  border-top: 1px solid var(--kufu-color-border);
+  padding-block: var(--kufu-space-14);
+}
+
+@media (min-width: 40rem) {
+  .row-default {
+    grid-template-columns: 12rem 1fr;
+    gap: var(--kufu-space-24);
+  }
+}
+
+@media (min-width: 48rem) {
+  .row-compact {
+    grid-template-columns: 6.5rem 1fr;
+    gap: var(--kufu-space-20);
+  }
+}
+
+.term-default {
+  color: var(--kufu-color-text-secondary);
+  font-weight: 500;
+}
+
+.term-compact {
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-space-24);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.value-default {
+  color: var(--kufu-color-text);
+}
+
+.value-compact {
+  color: var(--kufu-color-text);
+  line-height: var(--kufu-space-24);
+}

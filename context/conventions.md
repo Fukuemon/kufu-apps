@@ -182,8 +182,9 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
 トークンの値は `packages/ui/src/tokens/` だけに置く。  
 置き場とファイルの分け方は [codebase.md](codebase.md#スタイルのファイル) に、トークンとコンポーネントの使い方の規則は [デザインシステムの文書](../packages/ui/DESIGN.md) にある。
 
-- corporate-site の Astro のコンポーネントは、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
-  - `packages/ui` と記法を揃え、トークンの統制を保つため。
+- `packages/ui` のコンポーネントとトークンのページは、隣の `.module.css` でスタイリングする。値は `--kufu-*` の `var()` で書き、トークンの無い大きさ、時間、緩急の値は直に書く。
+  - フォーカスの表示には共有の CSS の `focus-ring` の class を `.module.css` の class と並べて付ける。
+- corporate-site の Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
 - 色とフォントは、セマンティックトークンの utility で指定する。
   - 例は `text-text`、`bg-surface-subtle`、`text-text-secondary`、`border-divider`、`font-mono`、`font-serif`。
 - 実装のコードにトークンの値を直接書かない。raw hex と、色の arbitrary value（`text-[#fff]` など）を書かない。
@@ -197,9 +198,12 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
   - variant のない固定の class のコンポーネントは、Tailwind の utility を直接書いてよい。
 - motion のトークンは役割で名前を付ける（`--kufu-motion-fast` など）。値と 1 対 1 の数値のトークンは作らない。
 - `*.module.css` の書き方は、`pnpm check:css`（`stylelint.config.mjs`）が確認する。
+  - `*.module.css` に `@import` を書かない。別のファイルの class は `composes` で使う。
+  - `font` で行の高さを数字で書きたいときは、`font-size` と `line-height` に分ける。
   - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
 - `*.module.css` の class は、`styles["root"]` の形で読む。
-  - 型の宣言が index signature なので、`styles.root` は型のチェックが失敗する。値の型は `string | undefined` になり、無い class の名前は型のチェックで止まらない。
+  - 型を作っていない状態では、型の宣言が index signature になり、`styles.root` の型のチェックが失敗するため。
+  - `packages/ui` では、無い class の名前を `pnpm typecheck` が止める。型の作り方は [CONTRIBUTING.md](../CONTRIBUTING.md#デザインシステムを直すとき) にある。
 - app の Storybook でも Tailwind を適用するため、`.storybook/preview.ts` で `globals.css` を import する。
   - `@storybook-astro/framework` は `astro.config.mjs` の Vite plugin を読み込むので、Tailwind v4 は Astro と同じ `@tailwindcss/vite` の設定で動く。
 
