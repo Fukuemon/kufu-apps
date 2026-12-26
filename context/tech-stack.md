@@ -64,7 +64,7 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 
 - `pnpm dev`: すべての app を起動する。コーポレートサイトだけなら `pnpm dev:corporate` を使う。
   - 開発サーバーのショートカットを使うときと、エージェントから起動するときは、`pnpm --filter @kufu/corporate-site dev:astro` を使う。このコマンドは class 名の型を監視しない。
-  - エージェントから起動すると、Astro はサーバーをバックグラウンドで動かし、起動のコマンドと分かれて残る。停止するときは `pnpm --filter @kufu/corporate-site exec astro dev stop` を実行する。
+  - エージェントから起動すると、Astro のサーバーはバックグラウンドで動き、起動のコマンドとは別に残る。停止するときは `pnpm --filter @kufu/corporate-site exec astro dev stop` を実行する。
 - `pnpm build`: `build` の script を持つ workspace をビルドする。今は corporate-site だけが持つ。
 - `pnpm check`: corporate-site の `astro sync` の後に、ルートの `vp check` で全体の整形と lint を確認し、続けて `pnpm -r check` で workspace ごとのチェックを実行する。自動の修正は `pnpm check:fix`（`astro sync` の後に `vp check --fix`）を使う。
 - `pnpm typecheck`: 型をチェックする。
