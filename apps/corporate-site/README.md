@@ -16,7 +16,7 @@ Tailwind v4 entry. Design system rules (tokens, components, brand identity) are 
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "@kufu/ui/theme.css"; /* tokens, shared CSS, and @theme: token -> utility mapping */
 @import "./base.css"; /* :root custom props + element-level base styles */
-@import "./components.css"; /* class selectors (being migrated to utilities) */
+@import "./components.css"; /* class selectors (being migrated to CSS Modules) */
 @import "./animations.css"; /* site-specific @keyframes */
 ```
 
