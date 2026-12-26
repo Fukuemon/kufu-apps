@@ -3,51 +3,52 @@ import { footerContent } from "./footer-content.js";
 import { companyProfile } from "../domain/company.js";
 import { contactInfo } from "../domain/contact.js";
 import { footerNav } from "./navigation.js";
+import styles from "./SiteFooter.module.css";
 ---
 
 <footer
-  class="surface-inverse bg-surface-canvas text-text"
+  class:list={["surface-inverse", styles["root"]]}
   data-element="フッター" data-testid="site-layout-footer"
 >
   <div
-    class="mx-auto grid w-full max-w-360 gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_1.2fr_1fr] md:py-16 lg:px-14"
+    class={styles["inner"]}
   >
-    <div class="grid gap-4">
-      <p class="font-serif text-heading-24 font-semibold">{companyProfile.name}</p>
-      <p class="font-serif text-heading-16 font-semibold leading-normal tracking-[0.0625rem] text-primary-soft">
+    <div class={styles["profile"]}>
+      <p class={styles["name"]}>{companyProfile.name}</p>
+      <p class={styles["philosophy"]}>
         {companyProfile.philosophy}
       </p>
-      <p class="max-w-75 text-caption leading-[1.9] text-text-inverse-secondary">
+      <p class={styles["summary"]}>
         {footerContent.footerSummary}
       </p>
     </div>
 
     <nav
-      class="grid gap-3"
+      class={styles["column"]}
       aria-label="フッターナビゲーション"
       data-element="フッターのサイトマップ" data-kind="操作" data-testid="site-layout-sitemap"
     >
       {
         footerNav.items.map((item) => (
-          <a class="focus-ring footer-link" href={item.href}>
+          <a class:list={["focus-ring", styles["link"]]} href={item.href}>
             {item.label}
           </a>
         ))
       }
     </nav>
 
-    <div class="grid gap-3" data-element="フッターの連絡先" data-kind="操作" data-testid="site-layout-contacts">
-      <p class="text-caption leading-7 text-text-inverse-secondary">
+    <div class={styles["column"]} data-element="フッターの連絡先" data-kind="操作" data-testid="site-layout-contacts">
+      <p class={styles["note"]}>
         {companyProfile.postalCode}
       </p>
-      <p class="text-caption leading-7 text-text-inverse-secondary">
+      <p class={styles["note"]}>
         {companyProfile.streetAddress}
       </p>
-      <a class="focus-ring footer-link" href={contactInfo.telHref}>
+      <a class:list={["focus-ring", styles["link"]]} href={contactInfo.telHref}>
         {footerContent.tel}
       </a>
-      <p class="text-caption leading-7 text-text-inverse-secondary">{footerContent.fax}</p>
-      <a class="focus-ring footer-link" href={contactInfo.emailHref}>
+      <p class={styles["note"]}>{footerContent.fax}</p>
+      <a class:list={["focus-ring", styles["link"]]} href={contactInfo.emailHref}>
         {contactInfo.email}
       </a>
     </div>
