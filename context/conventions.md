@@ -6,7 +6,7 @@ status: draft
 governs:
   - package.json
   - lefthook.yml
-  - knip.json
+  - knip.config.ts
   - .dependency-cruiser.cjs
   - vite.config.ts
   - .github/workflows/
@@ -121,7 +121,7 @@ ADR: [workspace の package はソースを export し、ビルドの成果物�
   - 値の型を追う `no-unsafe` の規則は、型の注記の無い `.mjs` には掛けない。対象のファイルは `vite.config.ts` の `overrides` にある。
   - workspace の `check` の script は、その workspace だけのチェックを持つ。`@kufu/e2e` の `check` は、`e2e/` で `pnpm check` を流しても書き方の規則が掛かるよう、`vp check` を実行する。
 - knip と dependency-cruiser は workspace の全体を見るので、ルートの設定とルートの script を正とする。
-  - knip の設定はルートの `knip.json` に置き、workspace ごとの `project` と `entry` を持つ。
+  - knip の設定はルートの `knip.config.ts` に置き、workspace ごとの `project` と `entry` を持つ。
   - dependency-cruiser の設定はルートの `.dependency-cruiser.cjs` に置く。少なくとも、循環する依存、宣言していない依存、devDependency の流入、app の間の直接の依存をチェックする。
 
 ### ルートのタスク
