@@ -81,10 +81,6 @@
   transform: translateY(0);
 }
 
-.custom-order-panel {
-  box-shadow: inset 0 0 0 1px var(--kufu-color-primary-hairline);
-}
-
 .consultation-flow-marker {
   position: relative;
   display: flex;
