@@ -12,7 +12,8 @@
     "./fonts.css": "./src/tokens/fonts.css"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "cmk --clean && tsc --noEmit -p tsconfig.json",
+    "dev": "cmk --clean --watch --preserveWatchOutput",
     "storybook": "storybook dev --host 127.0.0.1 --port 6006",
     "storybook:build": "storybook build",
     "vrt:capture": "vp test run --project=storybook"
@@ -26,6 +27,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@css-modules-kit/codegen": "2.0.1",
     "@storybook/addon-a11y": "10.6.3",
     "@storybook/addon-docs": "10.6.3",
     "@storybook/addon-vitest": "10.6.3",
