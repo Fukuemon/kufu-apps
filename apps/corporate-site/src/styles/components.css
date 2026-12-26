@@ -64,10 +64,6 @@
   }
 }
 
-.flow-panel {
-  position: relative;
-}
-
 [data-js="true"] [data-reveal] {
   opacity: 0;
   transform: translateY(1.25rem);
@@ -79,37 +75,6 @@
 [data-reveal][data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
-}
-
-.consultation-flow-marker {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.consultation-flow-node {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--kufu-color-primary);
-  border-radius: 50%;
-  background: var(--kufu-color-surface-canvas);
-  color: var(--kufu-color-primary);
-}
-
-.consultation-flow-step:not(:last-child) .consultation-flow-marker::after {
-  position: absolute;
-  top: 2.25rem;
-  bottom: -1.75rem;
-  left: 50%;
-  width: 2px;
-  background: var(--kufu-color-primary-connector);
-  content: "";
-  transform: translateX(-50%);
 }
 
 .featured-category-card {
@@ -403,11 +368,4 @@
 
 .products-summary-cta:hover {
   background: var(--kufu-color-action-strong-hover);
-}
-
-@media (min-width: 48rem) {
-  .flow-panel {
-    position: sticky;
-    top: 7rem;
-  }
 }
