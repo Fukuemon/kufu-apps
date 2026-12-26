@@ -5,55 +5,58 @@ import styles from "./token-pages.module.css";
 
 # 文字
 
-文字の大きさは、次のユーティリティで、大きさと行高をまとめて決める（`TEXT-MIN-SIZE`）。
-`.module.css` では同じトークンを `var(--kufu-*)` で使う。
-使う場面と、DADS から外れる点は、トークンの文書（`packages/ui/design/tokens.md`）の「文字」にある。値は `src/tokens/semantic.json` の `kufu.text` にあり、CSS の変数は `--kufu-text-*` である。
+文字の大きさと行高は、次のセマンティックトークン（`--kufu-text-<名前>-font-size` と `-line-height`）で指定する（`TEXT-MIN-SIZE`）。
+使う場面と、DADS から外れる点は、トークンの文書（`packages/ui/design/tokens.md`）の「文字」にある。値は `src/tokens/semantic.json` の `kufu.text` にある。
 
 ## 書体
 
 <div className={`sb-unstyled ${styles["font-list"]}`}>
   <div>
     <div className={styles["note"]}>
-      <code>font-sans</code>
+      <code>--kufu-font-family-sans</code>
     </div>
     <div className={styles["font-sans"]}>工業製品と機械工具の取扱領域</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>font-serif</code>
+      <code>--kufu-font-family-serif</code>
     </div>
     <div className={styles["font-serif"]}>工業製品と機械工具の取扱領域</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>font-mono</code>
+      <code>--kufu-font-family-mono</code>
     </div>
     <div className={styles["font-mono"]}>PRODUCTS 01</div>
   </div>
 </div>
 
-## ユーティリティ
+## 文字のスタイル
 
 <div className={`sb-unstyled ${styles["style-list"]}`}>
   <div>
     <div className={styles["note"]}>
-      <code>text-display-57</code>、<code>text-display-48</code>
+      <code>{"--kufu-text-display-57-*"}</code>、
+      <code>{"--kufu-text-display-48-*"}</code>
     </div>
     <div className={styles["text-display-57"]}>ものづくりを支える</div>
     <div className={styles["text-display-48"]}>ものづくりを支える</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-heading-45</code>、<code>text-heading-36</code>
+      <code>{"--kufu-text-heading-45-*"}</code>、
+      <code>{"--kufu-text-heading-36-*"}</code>
     </div>
     <div className={styles["text-heading-45"]}>事業内容</div>
     <div className={styles["text-heading-36"]}>事業内容</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-heading-32</code>、<code>text-heading-28</code>、
-      <code>text-heading-26</code>、<code>text-heading-24</code>、
-      <code>text-heading-22</code>
+      <code>{"--kufu-text-heading-32-*"}</code>、
+      <code>{"--kufu-text-heading-28-*"}</code>、
+      <code>{"--kufu-text-heading-26-*"}</code>、
+      <code>{"--kufu-text-heading-24-*"}</code>、
+      <code>{"--kufu-text-heading-22-*"}</code>
     </div>
     <div className={styles["text-heading-32"]}>取扱製品</div>
     <div className={styles["text-heading-28"]}>取扱製品</div>
@@ -63,8 +66,9 @@ import styles from "./token-pages.module.css";
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-heading-20</code>、<code>text-heading-17</code>、
-      <code>text-heading-16</code>
+      <code>{"--kufu-text-heading-20-*"}</code>、
+      <code>{"--kufu-text-heading-17-*"}</code>、
+      <code>{"--kufu-text-heading-16-*"}</code>
     </div>
     <div className={styles["text-heading-20"]}>空圧・油圧・真空機器</div>
     <div className={styles["text-heading-17"]}>空圧・油圧・真空機器</div>
@@ -72,7 +76,7 @@ import styles from "./token-pages.module.css";
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-body</code>
+      <code>{"--kufu-text-body-*"}</code>
     </div>
     <div className={styles["text-body"]}>
       工業製品と機械工具の取扱領域と連絡先を、短い時間で確認できるようにする。
@@ -80,38 +84,39 @@ import styles from "./token-pages.module.css";
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-body-dense</code>
+      <code>{"--kufu-text-body-dense-*"}</code>
     </div>
     <div className={styles["text-body-dense"]}>株式会社サンプル</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-label</code>
+      <code>{"--kufu-text-label-*"}</code>
     </div>
     <div className={styles["text-label"]}>お問い合わせ</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-caption</code>
+      <code>{"--kufu-text-caption-*"}</code>
     </div>
     {/* prettier-ignore */}
     <div className={styles["text-caption"]}>平日 9:00 から 17:00 に受け付ける</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-eyebrow</code>（DADS から外れる 12px）
+      <code>{"--kufu-text-eyebrow-*"}</code>（DADS から外れる 12px）
     </div>
     <div className={styles["text-eyebrow"]}>01</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-arrow</code>
+      <code>{"--kufu-text-arrow-*"}</code>
     </div>
     <div className={styles["text-arrow"]}>← →</div>
   </div>
   <div>
     <div className={styles["note"]}>
-      <code>text-watermark-140</code>、<code>text-watermark-120</code>
+      <code>{"--kufu-text-watermark-140-*"}</code>、
+      <code>{"--kufu-text-watermark-120-*"}</code>
     </div>
     <div className={styles["watermark-140"]}>01</div>
     <div className={styles["watermark-120"]}>02</div>

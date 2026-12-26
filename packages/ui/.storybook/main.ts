@@ -1,6 +1,4 @@
-import tailwindcss from "@tailwindcss/vite";
 import type { StorybookConfig } from "@storybook/react-vite";
-import { mergeConfig } from "vite";
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
@@ -28,11 +26,6 @@ const config: StorybookConfig = {
           : "../corporate-site",
     },
   }),
-  /** Storybook の Vite 設定に Tailwind CSS のプラグインを追加して返す。 */
-  viteFinal: async (config) =>
-    mergeConfig(config, {
-      plugins: [tailwindcss()],
-    }),
 };
 
 export default config;

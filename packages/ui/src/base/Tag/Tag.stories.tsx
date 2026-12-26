@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Tag } from "./Tag.js";
+import storyFrame from "../../test/story-frame.module.css";
 
 const meta = {
   title: "コンポーネント/Base/Tag",
@@ -25,7 +26,7 @@ export const Small: Story = {
 export const Tones: Story = {
   /** 既定・必須・任意の 3 つの tone を `sm` サイズで並べて描画する。 */
   render: () => (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className={storyFrame["wrap-sm"]}>
       <Tag size="sm">既定</Tag>
       <Tag size="sm" tone="required">
         必須

@@ -46,7 +46,7 @@ spec のパスを、撮ったコミットの SHA の blob link で示す。コ�
 
 > トークンとコンポーネントの規則: [packages/ui/DESIGN.md](../packages/ui/DESIGN.md)、[context/conventions.md](../context/conventions.md#スタイリングの共有と書き方)
 
-- [ ] 色、文字、角丸を `@kufu/ui` のテーマ変数のユーティリティ（`bg-surface`、`text-body` など）で書いている。`.module.css` では、色、文字、角丸を `var(--kufu-*)` で書いている。`pnpm check:design` が通る
+- [ ] `.module.css` で、色、文字、角丸を `@kufu/ui` のセマンティックトークン（`var(--kufu-*)`）で書いている。`pnpm check:design` と `pnpm check:css` が通る
 - [ ] app の配下でトークンを定義せず、`@kufu/ui` のコンポーネントの見た目を class と CSS のセレクタで上書きしていない
 
 ## 影響

@@ -5,8 +5,7 @@ import styles from "./token-pages.module.css";
 
 # 色
 
-画面とコンポーネントは、セマンティックトークンのユーティリティだけを使う（`COLOR-TOKEN`）。
-`.module.css` では同じトークンを `var(--kufu-*)` で使う。
+画面とコンポーネントの `.module.css` は、セマンティックトークンの CSS 変数（`var(--kufu-color-*)`）だけを使う（`COLOR-TOKEN`）。
 名前と使う場面は、トークンの文書（`packages/ui/design/tokens.md`）の「色」の表にある。値は `src/tokens/semantic.json` が `src/tokens/primitive.json` を参照して決める。
 
 ## 面
@@ -14,34 +13,34 @@ import styles from "./token-pages.module.css";
 <ColorPalette>
   <ColorItem
     title="surface-canvas"
-    subtitle="bg-surface-canvas"
+    subtitle="--kufu-color-surface-canvas"
     colors={{ "surface-canvas": "var(--kufu-color-surface-canvas)" }}
   />
   <ColorItem
     title="surface"
-    subtitle="bg-surface"
+    subtitle="--kufu-color-surface"
     colors={{ surface: "var(--kufu-color-surface)" }}
   />
   <ColorItem
     title="surface-subtle"
-    subtitle="bg-surface-subtle"
+    subtitle="--kufu-color-surface-subtle"
     colors={{ "surface-subtle": "var(--kufu-color-surface-subtle)" }}
   />
   <ColorItem
     title="surface-subtle-hover"
-    subtitle="bg-surface-subtle-hover"
+    subtitle="--kufu-color-surface-subtle-hover"
     colors={{
       "surface-subtle-hover": "var(--kufu-color-surface-subtle-hover)",
     }}
   />
   <ColorItem
     title="surface-media"
-    subtitle="bg-surface-media"
+    subtitle="--kufu-color-surface-media"
     colors={{ "surface-media": "var(--kufu-color-surface-media)" }}
   />
   <ColorItem
     title="overlay-panel"
-    subtitle="bg-overlay-panel"
+    subtitle="--kufu-color-overlay-panel"
     colors={{ "overlay-panel": "var(--kufu-color-overlay-panel)" }}
   />
 </ColorPalette>
@@ -51,34 +50,34 @@ import styles from "./token-pages.module.css";
 <ColorPalette>
   <ColorItem
     title="text"
-    subtitle="text-text"
+    subtitle="--kufu-color-text"
     colors={{ text: "var(--kufu-color-text)" }}
   />
   <ColorItem
     title="text-secondary"
-    subtitle="text-text-secondary"
+    subtitle="--kufu-color-text-secondary"
     colors={{ "text-secondary": "var(--kufu-color-text-secondary)" }}
   />
   <ColorItem
     title="text-inverse"
-    subtitle="text-text-inverse"
+    subtitle="--kufu-color-text-inverse"
     colors={{ "text-inverse": "var(--kufu-color-text-inverse)" }}
   />
   <ColorItem
     title="text-inverse-secondary"
-    subtitle="text-text-inverse-secondary"
+    subtitle="--kufu-color-text-inverse-secondary"
     colors={{
       "text-inverse-secondary": "var(--kufu-color-text-inverse-secondary)",
     }}
   />
   <ColorItem
     title="text-ghost"
-    subtitle="text-text-ghost"
+    subtitle="--kufu-color-text-ghost"
     colors={{ "text-ghost": "var(--kufu-color-text-ghost)" }}
   />
   <ColorItem
     title="text-secondary-tint"
-    subtitle="bg-text-secondary-tint"
+    subtitle="--kufu-color-text-secondary-tint"
     colors={{
       "text-secondary-tint": "var(--kufu-color-text-secondary-tint)",
     }}
@@ -90,12 +89,12 @@ import styles from "./token-pages.module.css";
 <ColorPalette>
   <ColorItem
     title="border"
-    subtitle="border-divider"
+    subtitle="--kufu-color-border"
     colors={{ border: "var(--kufu-color-border)" }}
   />
   <ColorItem
     title="border-field"
-    subtitle="border-field"
+    subtitle="--kufu-color-border-field"
     colors={{ "border-field": "var(--kufu-color-border-field)" }}
   />
 </ColorPalette>
@@ -105,22 +104,22 @@ import styles from "./token-pages.module.css";
 <ColorPalette>
   <ColorItem
     title="primary"
-    subtitle="bg-primary、text-primary"
+    subtitle="--kufu-color-primary"
     colors={{ primary: "var(--kufu-color-primary)" }}
   />
   <ColorItem
     title="primary-soft"
-    subtitle="text-primary-soft"
+    subtitle="--kufu-color-primary-soft"
     colors={{ "primary-soft": "var(--kufu-color-primary-soft)" }}
   />
   <ColorItem
     title="primary-tint"
-    subtitle="bg-primary-tint"
+    subtitle="--kufu-color-primary-tint"
     colors={{ "primary-tint": "var(--kufu-color-primary-tint)" }}
   />
   <ColorItem
     title="action-strong"
-    subtitle="action-strong は CSS の変数だけ。bg-action-strong-hover"
+    subtitle="--kufu-color-action-strong、--kufu-color-action-strong-hover"
     colors={{
       "action-strong": "var(--kufu-color-action-strong)",
       "action-strong-hover": "var(--kufu-color-action-strong-hover)",
@@ -130,22 +129,22 @@ import styles from "./token-pages.module.css";
 
 ## フォーカスと状態
 
-フォーカスの色は、`focus-ring` のユーティリティだけが使う（`FOCUS-ONE`）。
+フォーカスの色は、共有の CSS の `focus-ring` class だけが使う（`FOCUS-ONE`）。
 
 <ColorPalette>
   <ColorItem
     title="focus-outline"
-    subtitle="focus-ring の outline"
+    subtitle="focus-ring の outline（--kufu-color-focus-outline）"
     colors={{ "focus-outline": "var(--kufu-color-focus-outline)" }}
   />
   <ColorItem
     title="focus-halo"
-    subtitle="focus-ring の影"
+    subtitle="focus-ring の影（--kufu-color-focus-halo）"
     colors={{ "focus-halo": "var(--kufu-color-focus-halo)" }}
   />
   <ColorItem
     title="danger"
-    subtitle="text-danger、border-danger"
+    subtitle="--kufu-color-danger"
     colors={{ danger: "var(--kufu-color-danger)" }}
   />
 </ColorPalette>

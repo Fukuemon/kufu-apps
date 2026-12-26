@@ -1,6 +1,6 @@
 /**
  * Tailwind CSS から CSS Modules へ移す前と後のビルドで、全ての要素と疑似要素の computed style を比べる。
- * 移行の間だけ置くスクリプトで、移行の段階 8（Tailwind CSS を外す変更）でこのディレクトリごと消す。CI では流さない。
+ * 移行の間だけ置くスクリプトで、移行の後の別の pull request でこのディレクトリごと消す。CI では流さない。
  * 移す変更で何を確かめるかは docs/adr/styling-css-modules.md に、手順は e2e/README.md にある。
  *
  * 使い方:

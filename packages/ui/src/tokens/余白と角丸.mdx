@@ -5,21 +5,18 @@ import styles from "./token-pages.module.css";
 
 # 余白と角丸
 
-使う場面は、トークンの文書（`packages/ui/design/tokens.md`）の「レイアウト、角丸、影、動き」にある。値は `src/tokens/theme.css`、`src/tokens/semantic.json`、`src/tokens/primitive.json` にある。
+使う場面は、トークンの文書（`packages/ui/design/tokens.md`）の「レイアウト、角丸、影、動き」にある。値は `src/tokens/semantic.json` と `src/tokens/primitive.json` にある。
 
 ## 余白
 
-余白は Tailwind のデフォルトの段（1 段 4px）で書く（`SPACING-SCALE`）。
+余白は `--kufu-space-<px>` のセマンティックトークン（4px を基準にした段）で書く（`SPACING-SCALE`）。
 
 <div className={`sb-unstyled ${styles["list"]}`}>
-  {[2, 4, 6, 8].map((step) => (
-    <div className={styles["row"]} key={step}>
-      <code className={styles["space-name"]}>{`gap-${step}`}</code>
-      <span
-        className={styles["space-bar"]}
-        style={{ width: `${step * 4}px` }}
-      />
-      <span className={styles["note"]}>{`${step * 4}px`}</span>
+  {[8, 16, 24, 32].map((px) => (
+    <div className={styles["row"]} key={px}>
+      <code className={styles["space-name"]}>{`--kufu-space-${px}`}</code>
+      <span className={styles["space-bar"]} style={{ width: `${px}px` }} />
+      <span className={styles["note"]}>{`${px}px`}</span>
     </div>
   ))}
 </div>
@@ -29,18 +26,10 @@ import styles from "./token-pages.module.css";
 <div className={`sb-unstyled ${styles["swatch-list"]}`}>
   <div className={styles["swatch"]}>
     <div className={styles["radius-4"]} />
-    <code className={styles["caption"]}>rounded-4</code>
+    <code className={styles["caption"]}>--kufu-radius-4</code>
   </div>
   <div className={styles["swatch"]}>
     <div className={styles["radius-8"]} />
-    <code className={styles["caption"]}>rounded-8</code>
-  </div>
-  <div className={styles["swatch"]}>
-    <div className={styles["radius-lg"]} />
-    <code className={styles["caption"]}>rounded-lg</code>
-  </div>
-  <div className={styles["swatch"]}>
-    <div className={styles["radius-md"]} />
-    <code className={styles["caption"]}>rounded-md</code>
+    <code className={styles["caption"]}>--kufu-radius-8</code>
   </div>
 </div>

@@ -1,10 +1,11 @@
 /**
  * コンポーネントの CSS（*.module.css）の書き方を確認する stylelint の設定。pnpm check:css が読む。
  * 書き方の決定は docs/adr/styling-css-modules.md にある。
- * message が TEXT-MIN-SIZE と FOCUS-ONE で始まる規則は、packages/ui/DESIGN.md のその ID の原則を確認する。
+ * message が TEXT-MIN-SIZE、FOCUS-ONE、MOTION-REDUCE で始まる規則は、packages/ui/DESIGN.md のその ID の原則を確認する。
  * 色の値とプリミティブトークンの名前は scripts/check-raw-values.mjs が、
- * フォーカスのセレクタと動きを減らす設定の条件は scripts/check-utilities.mjs が見るので、ここには書かない。
+ * *.module.css 以外のファイル（JS、TS、Astro、共有 CSS）のフォーカスと動きを減らす設定の検査は scripts/check-design-rules.mjs が見る。
  */
+import { focusOnePlugin } from "./scripts/lint/stylelint-focus-one.mjs";
 
 /** 画面の幅の段。今の画面が使う幅だけを並べる。 */
 const BREAKPOINTS = ["40rem", "48rem", "760px", "64rem", "80rem", "96rem"];
@@ -31,46 +32,12 @@ const TOKENS_OR_INHERITED = [
   "unset",
 ];
 
-/** 対応の取れた括弧を、入れ子 3 段まで読む正規表現の断片。 */
-const PARENS = [1, 2].reduce(
-  (inner) => `\\((?:[^()]|${inner})*\\)`,
-  "\\([^()]*\\)",
-);
-
-/**
- * outline の値のうち、word（正規表現の断片）を、値の 1 語か var() の予備の値に書いた形に一致する正規表現を返す。
- * 値の 1 語は、rgb() や calc() などの引数の外にある語だけを指す。入れ子が 4 段以上の関数より後ろの語は見ない。
- * 大文字と小文字は区別しない。
- */
-const outlineWord = (word) => [
-  new RegExp(`^(?:[^()]|${PARENS})*?(?<!\\S)(?:${word})(?!\\S)`, "i"),
-  new RegExp(
-    `var\\(\\s*--[^\\s,()]+\\s*,(?:[^()]*\\s)?\\s*(?:${word})(?=[\\s)])`,
-    "i",
-  ),
-];
-
-/** 長さか割合の 0。符号、小数、指数、単位の有無を問わない。 */
-const ZERO = "[+-]?(?:0+(?:\\.0*)?|\\.0+)(?:e[+-]?\\d+)?(?:[a-z]+|%)?";
-
-/** outline-style が none になる値。inherit は、親に枠が無ければ none になる。 */
-const NO_STYLE = "none|initial|unset|inherit";
-
-/**
- * outline の枠を見えなくする値。プロパティごとに、書ける種類の値を並べる。
- * 16 進と rgb() などの色の関数で書く透明な色は、scripts/check-raw-values.mjs が色の値として止める。color-mix() は止まらない。
- */
-const INVISIBLE_OUTLINE = {
-  "/^outline$/i": [NO_STYLE, ZERO, "transparent"].flatMap(outlineWord),
-  "/^outline-style$/i": outlineWord(NO_STYLE),
-  "/^outline-width$/i": outlineWord(ZERO),
-  "/^outline-color$/i": outlineWord("transparent"),
-};
-
 export default {
   /** 理由を書いていない stylelint-disable を違反にする。 */
   reportDescriptionlessDisables: true,
+  plugins: [focusOnePlugin],
   rules: {
+    "kufu/focus-one": true,
     "selector-pseudo-class-disallowed-list": [
       ["global"],
       {
@@ -91,6 +58,13 @@ export default {
         message: `画面の幅の段は ${BREAKPOINTS.join("、")} のどれかで書く`,
       },
     ],
+    "media-feature-name-disallowed-list": [
+      ["/^prefers-reduced-motion$/i"],
+      {
+        message:
+          "MOTION-REDUCE 動きを減らす設定の条件は packages/ui/src/styles/shared.css に置く",
+      },
+    ],
     "at-rule-disallowed-list": [
       ["/^layer$/i", "/^keyframes$/i", "/^import$/i"],
       {
@@ -105,6 +79,14 @@ export default {
         },
       },
     ],
+    "property-disallowed-list": [
+      ["/^outline(?:-|$)/i"],
+      {
+        /** フォーカスの表示を個別に指定または消去する outline 系プロパティを知らせる文を返す。 */
+        message: (property) =>
+          `FOCUS-ONE フォーカスの表示は共有の CSS の focus-ring だけで付ける (${property})`,
+      },
+    ],
     "declaration-property-value-allowed-list": [
       {
         "/^font-size$/i": TOKEN_OR_INHERITED,
@@ -117,11 +99,13 @@ export default {
       },
     ],
     "declaration-property-value-disallowed-list": [
-      INVISIBLE_OUTLINE,
       {
-        /** フォーカスの表示を消す outline の宣言を、プロパティと値を添えて知らせる文を返す。 */
+        "/.*/": ["/--kufu-color-focus-(?:outline|halo)(?![\\w-])/i"],
+      },
+      {
+        /** フォーカストークンの参照を知らせる文を返す。 */
         message: (property, value) =>
-          `FOCUS-ONE フォーカスの表示を消さない (${property}: ${value})`,
+          `FOCUS-ONE フォーカスのトークンは共有の CSS の focus-ring だけで使う (${property}: ${value})`,
       },
     ],
   },

@@ -41,7 +41,8 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 - storycap-testrun と reg-cli: Storybook の story を撮影して比べる。
 - knip: 使っていないコードと export を検出する。ルートで管理する。
 - dependency-cruiser: 依存を解析する。ルートで管理する。
-- Tailwind CSS v4 と `@tailwindcss/vite`: スタイリングに使う。
+- CSS Modules: `packages/ui` と app のコンポーネントのスタイリングに使う。
+  - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
 - clsx: `packages/ui` のコンポーネントの class の組み立てに使う。コンポーネントは、React とネイティブの HTML の要素で書く。
   - ADR: [packages/ui のコンポーネントをネイティブの要素と clsx で書く](../docs/adr/ui-components-native-elements.md)
 - `@astrojs/react`: React のコンポーネントを Astro で描画する。使い方は [codebase.md](codebase.md#react-island-の境界) にある。

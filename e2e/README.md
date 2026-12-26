@@ -40,7 +40,7 @@ route の VRT は [README.md](../README.md) の「route 側」のセクション
 ## computed style の比較
 
 `computed-style/compare.mts` は、画面とコンポーネントを `.module.css` に移す変更で、移す前と後のビルドの computed style を比べる。
-VRT が撮らない状態と幅の違いを見つけるためのもので、CI では流さない。Tailwind CSS を外す変更で、ディレクトリごと消す。
+VRT が撮らない状態と幅の違いを見つけるためのもので、CI では流さない。移行の後の別の pull request で、ディレクトリごと消す。
 
 1. 移す前のコミットでビルドし、成果物を保存する。
 2. 移した後のコミットで同じようにビルドし、別の保存先に保存する。

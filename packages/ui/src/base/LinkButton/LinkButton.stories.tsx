@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { clsx } from "clsx";
 
 import { expect, userEvent, within } from "storybook/test";
 
 import { LinkButton } from "./LinkButton.js";
+import storyFrame from "../../test/story-frame.module.css";
 import { expectTargetSize } from "../../test/target-size.js";
 
 const meta = {
@@ -41,7 +43,7 @@ export const LongLabel: Story = {
 export const Cta: Story = {
   /** リンク用途の CTA バリアント 3 サイズ（`cta-sm`・`cta-lg`・`cta-hero`）を並べて描画する。 */
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className={storyFrame["wrap-md"]}>
       <LinkButton href="#" variant="cta" size="cta-sm">
         cta-sm
       </LinkButton>
@@ -76,7 +78,7 @@ export const Focused: Story = {
 export const FocusedOnInverse: Story = {
   /** 暗い面（`.surface-inverse`）上に CTA リンクボタンを配置して描画する。 */
   render: (args) => (
-    <div className="surface-inverse bg-surface-canvas p-8">
+    <div className={clsx("surface-inverse", storyFrame["inverse-stage"])}>
       <LinkButton {...args} variant="cta" />
     </div>
   ),

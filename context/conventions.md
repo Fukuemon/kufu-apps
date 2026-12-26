@@ -6,7 +6,7 @@ status: draft
 governs:
   - package.json
   - lefthook.yml
-  - knip.json
+  - knip.config.ts
   - .dependency-cruiser.cjs
   - vite.config.ts
   - .github/workflows/
@@ -121,7 +121,7 @@ ADR: [workspace の package はソースを export し、ビルドの成果物�
   - 値の型を追う `no-unsafe` の規則は、型の注記の無い `.mjs` には掛けない。対象のファイルは `vite.config.ts` の `overrides` にある。
   - workspace の `check` の script は、その workspace だけのチェックを持つ。`@kufu/e2e` の `check` は、`e2e/` で `pnpm check` を流しても書き方の規則が掛かるよう、`vp check` を実行する。
 - knip と dependency-cruiser は workspace の全体を見るので、ルートの設定とルートの script を正とする。
-  - knip の設定はルートの `knip.json` に置き、workspace ごとの `project` と `entry` を持つ。
+  - knip の設定はルートの `knip.config.ts` に置き、workspace ごとの `project` と `entry` を持つ。
   - dependency-cruiser の設定はルートの `.dependency-cruiser.cjs` に置く。少なくとも、循環する依存、宣言していない依存、devDependency の流入、app の間の直接の依存をチェックする。
 
 ### ルートのタスク
@@ -197,15 +197,13 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
 - `*.module.css` の class は `styles["root"]` の形で読む。
   - 型を作っていない状態では、型の宣言が index signature になり、`styles.root` の型チェックが失敗するため。
   - `packages/ui` と corporate-site では、`pnpm typecheck` が存在しない class の名前をエラーにする。型の作り方は [CONTRIBUTING.md](../CONTRIBUTING.md#デザインシステムを直すとき) にある。
-- app の Storybook でも Tailwind を適用するため、`.storybook/preview.ts` で `globals.css` を import する。
-  - `@storybook-astro/framework` は `astro.config.mjs` の Vite plugin を読み込むので、Tailwind v4 は Astro と同じ `@tailwindcss/vite` の設定で動く。
+- app の Storybook でも共有 CSS を適用するため、`.storybook/preview.ts` で `globals.css` を import する。
 
 pull request では、[PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md) の Design Guard のチェックリストでトークンの参照を確認する。
 
 ## Check Exclusions
 
 - knip と dependency-cruiser は、誤検出を避けるため、生成されたファイルとルートが管理する設定ファイルをルートの設定で除外する。
-- トークンの直接の記述のチェック（`check-raw-values.mjs`）は、サイズと余白の arbitrary value を対象にしない。文字の大きさの arbitrary value は、`check-utilities.mjs` の `TEXT-MIN-SIZE` が止める。
-- `space-*` のような余白のユーティリティは、Tailwind の標準のスケール（4px のグリッド）で書く。CSS を直に書くときの余白のトークンは `--kufu-space-*` である。余白は、トークンの記述のチェックの対象にしない。
-  - 余白の段は [トークンの文書](../packages/ui/design/tokens.md#レイアウト角丸影動き) の「レイアウト、角丸、影、動き」にある。
+- トークンの直接の記述のチェック（`check-raw-values.mjs`）は、色の値とプリミティブトークンの名前を対象にし、余白とサイズは対象にしない。`*.module.css` の文字の大きさは `pnpm check:css`（`stylelint.config.mjs`）の `TEXT-MIN-SIZE` が止める。
+  - 余白の段（`--kufu-space-*`）は [トークンの文書](../packages/ui/design/tokens.md#レイアウト角丸影動き) の「レイアウト、角丸、影、動き」にある。
   - ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)

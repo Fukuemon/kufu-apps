@@ -5,7 +5,7 @@
 - トークンの値は、`packages/ui/src/tokens/` の JSON を正とする。形は DTCG（Design Tokens Community Group）の `$value` と `$type` にする。
 - 層は、プリミティブトークンとセマンティックトークンの 2 つにする。
   - 画面とコンポーネントの CSS は、セマンティックトークンだけを `var(--kufu-…)` で参照する。
-  - Tailwind CSS のテーマ変数の層は、Tailwind CSS を外すときに消す。
+  - Tailwind CSS のテーマ変数の層は、Tailwind CSS を外したときに削除した。
 - プリミティブトークンは、Kufu の色、書体と、DADS（デジタル庁デザインシステム）からコピーした値を持つ。
   - コピーするのは、セマンティックトークンが参照する値だけにする。
   - コピーした元のパッケージ、バージョン、ライセンスの表示を、JSON の `$extensions` に残す。
