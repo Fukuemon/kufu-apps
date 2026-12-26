@@ -6,19 +6,22 @@ import { addons } from "storybook/preview-api";
 
 // 撮影時だけ当てる。スクロールバーは表示の有無が撮影ごとに揺れ、キャレットは点滅する。
 // どちらも画像の端で差分になり、許容 diff 0 と両立しない (実測)。
+// Vitest の tester ページは body に min-height: 100vh を付けるため、0 に戻して
+// body.screenshot の高さを story の内容に一致させる。
 const VRT_STYLE = `
   html { scrollbar-width: none; }
   ::-webkit-scrollbar { display: none; }
+  body { min-height: 0; }
   * { caret-color: transparent !important; }
 `;
 
 const setViewport = page.viewport.bind(page);
 /**
  * `@storybook/addon-vitest` 10.6 が story ごとに呼ぶ 1200x900 を上書きし、
- * 撮影幅 1280px・最小高さ 10px（storycap-testrun が内容に合わせて伸ばす）を保つ。
+ * 撮影幅 1280px・高さ 2000px（全 story の内容より大きく取り、分割連結せずに body を 1 回で撮る）を保つ。
  * vitest.config.ts の viewport とそろえる。描画側の幅を決めるのはこちらである。
  */
-page.viewport = () => setViewport(1280, 10);
+page.viewport = () => setViewport(1280, 2000);
 
 // storybook-addon-pseudo-states は、hover と押下の見た目を、#storybook-root に付けるクラスと、
 // STORY_RENDERED のイベントで書き換えるスタイルシートで出す。Vitest の描画には、どちらも無い (実測)。
@@ -26,7 +29,7 @@ page.viewport = () => setViewport(1280, 10);
 document.body.id = "storybook-root";
 
 beforeEach(async () => {
-  await page.viewport(1280, 10);
+  await page.viewport(1280, 2000);
   addons.getChannel().emit(STORY_RENDERED);
 
   if (!document.getElementById("vrt-style")) {
