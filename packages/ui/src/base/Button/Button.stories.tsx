@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
 
 import { Button } from "./Button.js";
+import storyFrame from "../../test/story-frame.module.css";
 import { expectTargetSize } from "../../test/target-size.js";
 
 const meta = {
@@ -40,7 +41,7 @@ export const LongLabel: Story = {
 export const Cta: Story = {
   /** CTA バリアントの 4 段階のサイズ（`cta-sm` 〜 `cta-hero`）を並べて描画する。 */
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className={storyFrame["wrap-md"]}>
       <Button variant="cta" size="cta-sm">
         cta-sm
       </Button>

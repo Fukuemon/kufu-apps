@@ -1,3 +1,4 @@
+/* constraint: @layer に入れると、@layer の外の .module.css（ProductsHero の .media の opacity や FeaturedCategoryCard の .root の transition）が [data-reveal] に勝って見た目と遷移が変わるため、@layer の外に残す */
 [data-js="true"] [data-reveal] {
   opacity: 0;
   transform: translateY(1.25rem);

@@ -34,7 +34,7 @@
 }
 
 .space-name {
-  width: var(--kufu-space-64);
+  width: 11rem;
   font-size: var(--kufu-text-caption-font-size);
   line-height: var(--kufu-text-caption-line-height);
 }
@@ -56,26 +56,19 @@
 }
 
 .radius-4,
-.radius-8,
-.radius-lg,
-.radius-md {
+.radius-8 {
   width: var(--kufu-space-64);
   height: var(--kufu-space-64);
   border: 1px solid var(--kufu-color-border-field);
   background-color: var(--kufu-color-surface);
 }
 
-.radius-4,
-.radius-lg {
+.radius-4 {
   border-radius: var(--kufu-radius-4);
 }
 
 .radius-8 {
   border-radius: var(--kufu-radius-8);
-}
-
-.radius-md {
-  border-radius: calc(var(--kufu-radius-4) * 0.8);
 }
 
 .font-sans,

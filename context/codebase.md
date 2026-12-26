@@ -152,10 +152,9 @@ ADR: [corporate-site の island の方針](../docs/adr/corporate-site-island-pol
 - トークンは `packages/ui/src/tokens/` に置く。
   - プリミティブトークンは `primitive.json` に置く。接頭辞は `--kufu-primitive-` である。
   - セマンティックトークンは `semantic.json` に置く。色の接頭辞は `--kufu-color-`、余白は `--kufu-space-`、書体は `--kufu-font-family-`、角丸は `--kufu-radius-` である。
-  - 文字のスタイルの大きさと行高も、`semantic.json` に置き、`--kufu-text-<名前>-font-size` と `--kufu-text-<名前>-line-height` にする。プリミティブトークンを参照し、`theme.css` のテーマ変数と、`packages/ui` の外の CSS（`.module.css` など）から読む。外の CSS はプリミティブトークンを読めないためである。
+  - 文字のスタイルの大きさと行高も、`semantic.json` に置き、`--kufu-text-<名前>-font-size` と `--kufu-text-<名前>-line-height` にする。プリミティブトークンを参照し、`packages/ui` の外の CSS（`.module.css` など）から読む。外の CSS はプリミティブトークンを読めないため。
   - 2 つの JSON から `tokens.css` を生成してコミットする。手で直さない。
   - 暗い面（`.surface-inverse`）のセマンティックトークンは、手で書く `surface-inverse.css` に置く。
-  - Tailwind CSS が残る間のテーマ変数は `theme.css` に置く。
 - 層の分け方は ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)にある。
 
 ### 新しいコンポーネント
@@ -222,22 +221,18 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 ### スタイルのファイル
 
 - `packages/ui` のコンポーネントとトークンのページ、corporate-site のコンポーネントは、スタイルを同じディレクトリの `.module.css` に置く。
-- トークンを Tailwind の utility へ写す `@theme` は、`@kufu/ui/theme.css` だけに置く。app の entry がこれを import する。
-- デザインシステムの規則として app をまたいで働かせるスタイルは、`packages/ui/src/styles/` に置き、`@kufu/ui/theme.css` が読み込む。app に固有の要素の base のスタイルは、app の `base.css` に置く。
+- デザインシステムのトークンと共有のスタイルシートは、`@kufu/ui/global.css`（実体は `packages/ui/src/styles/global.css`）からまとめて読み込む。
+  - `global.css` が `@layer` の順（`theme`、`base`、`components`、`utilities`）を明示し、`tokens.css` などの共有 CSS を読み込む。
   - 要素の初期化は `reset.css` に置き、`@layer base` に入れる。
-  - 見出しの折り返し、フォーカスの表示、動きを減らす設定の止め方は `shared.css` に置く。
-  - 動きを減らす設定の止め方は、ADR で定めた移行の間の決まりに従って、今の置き場を変えず、`@layer` に入れない。
-- corporate-site は、app の Tailwind v4 の entry `src/styles/globals.css` を持つ。
-  - entry は `tailwindcss` の `theme.css` と `utilities.css` だけを読み、preflight を読まない。`packages/ui` の Storybook の `preview.css` も同じにする。
+  - 見出しの折り返し（`@layer base`）、フォーカスの表示（`focus-ring`、`@layer utilities`）、動きを減らす設定の止め方（`@layer utilities`）は `shared.css` に置く。
+- corporate-site は、共有 CSS の entry `src/styles/globals.css` を持ち、`@kufu/ui/global.css` と app の共有 CSS を `@import` する。`packages/ui` の Storybook の `preview.css` も `global.css` を読み込む。
   - ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)
-- Tailwind の走査は Vite plugin の module graph に任せ、app のソースへの `@source` を app に置かない。
-  - `packages/ui` のソースの走査は、`@kufu/ui/theme.css`（実体は `packages/ui/src/tokens/theme.css`）が `@source "../base"` で指す。app の entry に書かない。
+  - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
 - app の `src/styles/` は役割で分け、`globals.css` は `@import` だけの entry にする。
-  - `base.css` は、`:root` のカスタムプロパティと、要素セレクタへの base のスタイルを持つ。
-  - `components.css` は画面に入ったときに現れる動きを指定する `data-reveal` のスタイルを持つ。コンポーネントの見た目はコンポーネントと同じディレクトリの `.module.css` に書く。
+  - `base.css` は、`:root` のカスタムプロパティと、要素セレクタやアンカーの位置の base スタイルを `@layer base` に持つ。
+  - `components.css` は画面に入ったときに現れる動きを指定する `[data-reveal]` のスタイルを持つ。コンポーネントの見た目はコンポーネントと同じディレクトリの `.module.css` に書く。
+    - `[data-reveal]` は `@layer` の外に置く。`@layer` に入れると `.module.css` の `opacity` や `transition` が `[data-reveal]` に勝ち、見た目と遷移が変わるため。
   - `animations.css` は、`@keyframes` を持つ。
-  - `utilities.css` は、`@utility` の拡張が要るときに足す。使う前に空のファイルを作らない。
-- 分けるときはファイルを動かすだけにし、`@layer` で包まない。素のセレクタの CSS を `@layer components` に入れると、Tailwind の utility との優先順位が変わり、表示が崩れる。
 - motion の duration と easing のトークンは `packages/ui/src/tokens/semantic.json` に置く。
 - site 固有の演出の keyframes は app の `src/styles/animations.css` に置く。複数の app での再利用が明確になったら `@kufu/ui` へ移す。
 

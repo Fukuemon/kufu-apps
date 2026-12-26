@@ -2,6 +2,7 @@ import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 
 import { FormField } from "./FormField.js";
+import storyFrame from "../../test/story-frame.module.css";
 import { TextInput } from "../TextInput/TextInput.js";
 import { Select } from "../Select/Select.js";
 import { Textarea } from "../Textarea/Textarea.js";
@@ -15,7 +16,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="max-w-md">
+      <div className={storyFrame["max-w-md"]}>
         <Story />
       </div>
     ),
@@ -27,11 +28,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * VRT は内容の高さで撮るため、追加した story の下端が切れないよう下に余白（`pb-4`）を付ける。
+ * VRT は内容の高さで撮るため、追加した story の下端が切れないよう下に 16px の余白を付ける。
  * 既存の story に付けると baseline の画像が変わるため追加分だけに使う。
  */
 const withBottomSpace: Decorator = (Story) => (
-  <div className="pb-4">
+  <div className={storyFrame["bottom-space"]}>
     <Story />
   </div>
 );

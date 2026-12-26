@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { DefinitionRow } from "./DefinitionRow.js";
+import storyFrame from "../../test/story-frame.module.css";
 
 const meta = {
   title: "コンポーネント/Base/DefinitionRow",
@@ -11,7 +12,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <dl className="max-w-2xl">
+      <dl className={storyFrame["max-w-2xl"]}>
         <Story />
       </dl>
     ),

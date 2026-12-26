@@ -55,7 +55,7 @@ Astro のページでは、コンポーネントを `client:*` なしで静的�
 - 使う場面: 会社概要のように、見出しと値の組を縦に並べるとき。`dl` の要素の中に置く。`DefinitionRow` は、見出しを `dt`、値を `dd` で出す
 - 使わない場面: `dl` の外。`dt` と `dd` が `dl` の中に無いと、支援技術が説明のリストとして読まない
 - 変種: `layout` の `default`（見出しの列 12rem。行の下に線）、`compact`（見出しの列 6.5rem、等幅の小さな見出し。行の上に線）
-  - 見出しと値は、狭い画面で縦に並び、`default` は `sm` から、`compact` は `md` から横に並ぶ
+  - 見出しと値は、狭い画面で縦に並び、`default` は `40rem`（640px）から、`compact` は `48rem`（768px）から横に並ぶ
   - 線は、`default` が行の下、`compact` が行の上に出る。`compact` は最後の行の下に線が出ないので、要るときは包む要素に下の線を付ける
 - 状態: デフォルト
 - 内容の制約: 見出しは、列の幅（12rem か 6.5rem）に収まる短い語にする
@@ -66,7 +66,7 @@ Astro のページでは、コンポーネントを `client:*` なしで静的�
 ### Divider
 
 - 使う場面: 内容の区切りを、線で示すとき。`hr` の要素で、支援技術にも区切りとして伝わる
-- 使わない場面: 飾りだけの線と、カードの枠。区切りの意味を持たない線は、`border-divider` か `bg-divider` のユーティリティで書き、`bg-divider` の要素は `aria-hidden` で隠す
+- 使わない場面: 飾りだけの線と、カードの枠。区切りの意味を持たない線は、`.module.css` で `var(--kufu-color-border)` の線や背景で書き、飾りの要素は `aria-hidden` で隠す
 - 変種: `orientation` の `horizontal`、`vertical`。`vertical` は、横に並べた要素の間に、親の高さの線を引く
 - 状態: デフォルト
 - 余白で区切るときとの使い分けは、[DESIGN.md](../DESIGN.md#決まっていない選択) の「決まっていない選択」にある
@@ -93,7 +93,7 @@ Astro のページでは、コンポーネントを `client:*` なしで静的�
   - 補足も誤りも無いとき、欄に `aria-describedby` を付けない
   - 欄に自分で `id`、`aria-describedby`、`aria-invalid`、`required` を渡したときは、渡した値を先にする。`aria-describedby` は `FormField` の値を後ろに足す
   - `htmlFor` は省略できる。省略すると、`FormField` が決めた `id` を見出しと欄に付ける
-  - 見出し、欄、補足の文、誤りの文の間は 8px（`gap-2`）である（原則 `SPACING-SCALE`）
+  - 見出し、欄、補足の文、誤りの文の間は 8px（`var(--kufu-space-8)`）である（原則 `SPACING-SCALE`）
 - 良い例: 誤りの文に「メールアドレスの形式で入力してください」のように、直す内容を書く
 - 悪い例: 誤りの文を出さずに、欄の枠の色だけを替える
 
