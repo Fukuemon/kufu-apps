@@ -8,6 +8,7 @@ import {
   getCategoryMakers,
   getProductCategories,
 } from "../../infrastructure/product-catalog.js";
+import styles from "./ProductsDetailSection.module.css";
 
 const productCategories = await getProductCategories();
 const categoryMakers = await getCategoryMakers();
@@ -59,18 +60,18 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
 
 <ProductsHero />
 
-<section class="bg-surface-subtle" data-element="取扱製品の一覧" data-testid="product-list-catalog">
-  <div class="mx-auto grid w-full max-w-360 gap-8 px-5 py-14 sm:px-8 md:gap-10 md:py-20 lg:px-14">
-    <div class="grid gap-4">
-      <h2 class="font-serif text-heading-32 font-semibold leading-[1.45] md:text-heading-45">
+<section class={styles["root"]} data-element="取扱製品の一覧" data-testid="product-list-catalog">
+  <div class={styles["inner"]}>
+    <div class={styles["intro"]}>
+      <h2 class={styles["title"]}>
         {productsIndexContent.title}
       </h2>
-      <p class="max-w-180 text-body leading-[1.75] text-text-secondary">
+      <p class={styles["lead"]}>
         {productsIndexContent.lead}
       </p>
     </div>
 
-    <div class="grid gap-8 lg:grid-cols-[19.5rem_minmax(0,1fr)] lg:items-start lg:gap-10">
+    <div class={styles["layout"]}>
       <ProductsSidebarNav categoryGroups={categoryGroups} makerCountById={makerCountById} />
       <ProductsCategoryAccordionList categoryGroups={categoryGroups} />
     </div>
@@ -104,14 +105,14 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
 
   <button
     type="button"
-    class="focus-ring products-backtop"
+    class:list={["focus-ring", styles["backtop"]]}
     data-products-backtop
     data-element="「カテゴリ先頭へ」ボタン" data-kind="操作" data-testid="product-list-to-top" data-element-top
     aria-label="カテゴリ一覧の先頭へ戻る"
     hidden
   >
-    <span class="font-mono text-label leading-none" aria-hidden="true">↑</span>
-    <span class="products-backtop-label">カテゴリ先頭へ</span>
+    <span class={styles["backtop-arrow"]} aria-hidden="true">↑</span>
+    <span>カテゴリ先頭へ</span>
   </button>
 </section>
 
