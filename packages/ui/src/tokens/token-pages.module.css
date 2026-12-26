@@ -1,0 +1,214 @@
+/* カタログのトークンのページ（色、文字、余白と角丸の MDX）の見本の見た目。 */
+
+.list {
+  display: grid;
+  gap: var(--kufu-space-8);
+}
+
+.font-list {
+  display: grid;
+  gap: var(--kufu-space-16);
+}
+
+.style-list {
+  display: grid;
+  gap: var(--kufu-space-24);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--kufu-space-16);
+}
+
+.swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kufu-space-24);
+}
+
+.swatch {
+  display: grid;
+  justify-items: center;
+  gap: var(--kufu-space-8);
+}
+
+.space-name {
+  width: var(--kufu-space-64);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+.space-bar {
+  height: var(--kufu-space-16);
+  background-color: var(--kufu-color-primary);
+}
+
+.caption {
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+.note {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+.radius-4,
+.radius-8,
+.radius-lg,
+.radius-md {
+  width: var(--kufu-space-64);
+  height: var(--kufu-space-64);
+  border: 1px solid var(--kufu-color-border-field);
+  background-color: var(--kufu-color-surface);
+}
+
+.radius-4,
+.radius-lg {
+  border-radius: var(--kufu-radius-4);
+}
+
+.radius-8 {
+  border-radius: var(--kufu-radius-8);
+}
+
+.radius-md {
+  border-radius: calc(var(--kufu-radius-4) * 0.8);
+}
+
+.font-sans,
+.font-serif,
+.font-mono,
+.text-body {
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+}
+
+.font-sans {
+  font-family: var(--kufu-font-family-sans);
+}
+
+.font-serif {
+  font-family: var(--kufu-font-family-serif);
+}
+
+.font-mono {
+  font-family: var(--kufu-font-family-mono);
+}
+
+.text-display-57 {
+  font-size: var(--kufu-text-display-57-font-size);
+  line-height: var(--kufu-text-display-57-line-height);
+}
+
+.text-display-48 {
+  font-size: var(--kufu-text-display-48-font-size);
+  line-height: var(--kufu-text-display-48-line-height);
+}
+
+.text-heading-45 {
+  font-size: var(--kufu-text-heading-45-font-size);
+  line-height: var(--kufu-text-heading-45-line-height);
+}
+
+.text-heading-36 {
+  font-size: var(--kufu-text-heading-36-font-size);
+  line-height: var(--kufu-text-heading-36-line-height);
+}
+
+.text-heading-32 {
+  font-size: var(--kufu-text-heading-32-font-size);
+  line-height: var(--kufu-text-heading-32-line-height);
+}
+
+.text-heading-28 {
+  font-size: var(--kufu-text-heading-28-font-size);
+  line-height: var(--kufu-text-heading-28-line-height);
+}
+
+.text-heading-26 {
+  font-size: var(--kufu-text-heading-26-font-size);
+  line-height: var(--kufu-text-heading-26-line-height);
+}
+
+.text-heading-24 {
+  font-size: var(--kufu-text-heading-24-font-size);
+  line-height: var(--kufu-text-heading-24-line-height);
+}
+
+.text-heading-22 {
+  font-size: var(--kufu-text-heading-22-font-size);
+  line-height: var(--kufu-text-heading-22-line-height);
+}
+
+.text-heading-20 {
+  font-size: var(--kufu-text-heading-20-font-size);
+  line-height: var(--kufu-text-heading-20-line-height);
+}
+
+.text-heading-17 {
+  font-size: var(--kufu-text-heading-17-font-size);
+  line-height: var(--kufu-text-heading-17-line-height);
+}
+
+.text-heading-16 {
+  font-size: var(--kufu-text-heading-16-font-size);
+  line-height: var(--kufu-text-heading-16-line-height);
+}
+
+.text-body-dense {
+  font-size: var(--kufu-text-body-dense-font-size);
+  line-height: var(--kufu-text-body-dense-line-height);
+}
+
+.text-label {
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+}
+
+.text-caption {
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+.text-eyebrow {
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-text-eyebrow-line-height);
+}
+
+.watermark-140 {
+  color: var(--kufu-color-text-ghost);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-watermark-140-font-size);
+  line-height: var(--kufu-text-watermark-140-line-height);
+}
+
+.watermark-120 {
+  color: var(--kufu-color-text-ghost);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-watermark-120-font-size);
+  line-height: var(--kufu-text-watermark-120-line-height);
+}
+
+.inverse {
+  display: grid;
+  gap: var(--kufu-space-8);
+  border-radius: var(--kufu-radius-8);
+  background-color: var(--kufu-color-surface-canvas);
+  padding: var(--kufu-space-24);
+}
+
+.inverse-text {
+  color: var(--kufu-color-text);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+}
+
+.inverse-note {
+  color: var(--kufu-color-text-inverse-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}

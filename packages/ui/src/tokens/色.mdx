@@ -1,4 +1,5 @@
 import { ColorItem, ColorPalette, Meta } from "@storybook/addon-docs/blocks";
+import styles from "./token-pages.module.css";
 
 <Meta title="トークン/色" />
 
@@ -152,12 +153,10 @@ import { ColorItem, ColorPalette, Meta } from "@storybook/addon-docs/blocks";
 
 要素に `.surface-inverse` を付けると、その中のセマンティックトークンが暗い面の値になる。使い方は、トークンの文書の「テーマ」にある。
 
-<div className="sb-unstyled surface-inverse grid gap-2 rounded-8 bg-surface-canvas p-6">
-  <p className="text-body text-text">暗い面の本文（text）</p>
-  <p className="text-caption text-text-secondary">
-    暗い面の補足（text-secondary）
-  </p>
-  <p className="text-caption text-text-inverse-secondary">
+<div className={`sb-unstyled surface-inverse ${styles["inverse"]}`}>
+  <p className={styles["inverse-text"]}>暗い面の本文（text）</p>
+  <p className={styles["note"]}>暗い面の補足（text-secondary）</p>
+  <p className={styles["inverse-note"]}>
     暗い面のリンクと補足（text-inverse-secondary）
   </p>
 </div>
