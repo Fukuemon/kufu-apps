@@ -33,8 +33,7 @@
 .catalog-board,
 .products-summary-cta,
 .products-nav,
-#products-category-groups,
-.hero-media {
+#products-category-groups {
   border-radius: var(--radius-4);
 }
 
