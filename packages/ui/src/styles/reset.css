@@ -1,5 +1,5 @@
 /*
- * 要素の初期化。app と 2 つの Storybook が、theme.css を通して読む。
+ * 要素の初期化。app と 2 つの Storybook が、global.css を通して読む。
  * Tailwind CSS 4.3.1 の preflight.css を写した。写した後に変えたのは、--theme() で読んでいたテーマの値だけで、
  * 書体はセマンティックトークンに、書体の設定は preflight の代わりの値（normal）にした。
  * 出典: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.1/packages/tailwindcss/preflight.css

@@ -1,14 +1,7 @@
 /* @kufu/ui の Storybook の CSS の entry。 */
 
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
 @import "../src/tokens/fonts.css";
-@import "../src/tokens/theme.css";
-
-/* コンポーネントの story と、はじめにとトークンのページの MDX が使うクラスを生成する */
-@source "../src";
-@source ".";
+@import "../src/styles/global.css";
 
 @layer base {
   * {

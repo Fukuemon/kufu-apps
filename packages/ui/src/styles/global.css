@@ -1,0 +1,10 @@
+/*
+ * @kufu/ui の共有の CSS の entry。layer の順番を決め、トークン、要素の初期化、共有のスタイルを読み込む。
+ */
+
+@layer theme, base, components, utilities;
+
+@import "../tokens/tokens.css";
+@import "../tokens/surface-inverse.css";
+@import "./reset.css";
+@import "./shared.css";
