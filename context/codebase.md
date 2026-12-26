@@ -221,6 +221,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 
 ### スタイルのファイル
 
+- `packages/ui` のコンポーネントとトークンのページの見た目は、隣の `.module.css` に置く。
 - トークンを Tailwind の utility へ写す `@theme` は、`@kufu/ui/theme.css` だけに置く。app の entry がこれを import する。
 - デザインシステムの規則として app をまたいで働かせるスタイルは、`packages/ui/src/styles/` に置き、`@kufu/ui/theme.css` が読み込む。app に固有の要素の base のスタイルは、app の `base.css` に置く。
   - 要素の初期化は `reset.css` に置き、`@layer base` に入れる。
