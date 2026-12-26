@@ -102,9 +102,9 @@ pnpm check:css
 
 - `pnpm typecheck` は、型を作り直してから型を確認する。`.module.css` に無い class の名前を書くと失敗する。
 - `pnpm dev` は、`.module.css` の変更を監視して型を作り直す。`pnpm dev:corporate` は監視しないので、エディタに型を反映するときは `pnpm --filter @kufu/ui dev` を実行する。
-- MDX で読む class の名前は、型のチェックの対象に入らないので、カタログの表示で確認する。
+- MDX で読む class の名前は、型のチェックの対象に入らない。カタログの表示で確認する。
 
-corporate-site は、最初の `.module.css` を足す変更で `typecheck` に cmk を入れる。対象のファイルが 1 つも無いと、cmk は失敗する。
+corporate-site では、最初の `.module.css` を足す変更で `typecheck` に cmk を入れる。対象のファイルが 1 つも無いと、cmk は失敗する。
 
 画面とコンポーネントを `.module.css` に移す変更では、移す前と後の computed style も比べる。手順は [e2e/README.md](e2e/README.md#computed-style-の比較) にある。
 
