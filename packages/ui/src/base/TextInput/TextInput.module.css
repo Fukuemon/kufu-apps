@@ -13,12 +13,11 @@
   padding: var(--kufu-space-14);
   font-size: var(--kufu-text-body-dense-font-size);
   line-height: var(--kufu-space-20);
-  /* constraint: 移行では計算値を変えないので、Tailwind CSS の transition-colors と同じ並びにする。--tw- の 3 つは色の変化に関係せず、Tailwind CSS を外すときに消せる */
   /* prettier-ignore */
   transition-property:
     color, background-color, border-color,
     outline-color, /* design-system-allow: 遷移の対象の名前で、フォーカスの表示は変えない */
-    text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 0.15s;
 }
