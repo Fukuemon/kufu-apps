@@ -5,6 +5,9 @@ const NAME = "kufu-css-module-names";
 /**
  * story の HTML を描画するサーバーと、CSS を作るクライアントのビルドで、CSS Modules の class 名をそろえる。
  * Astro はビルド以外で独自の命名を使うので、そろえないと story に `.module.css` が適用されない。
+ *
+ * limit: `renderMode` が `static`（未指定の既定）の描画だけで動く。server の描画と framework の vitest の設定は
+ * integration を名前から作り直すので、この integration は渡せない。
  */
 export function cssModuleNames(): Integration {
   return {
