@@ -2,6 +2,7 @@
 import ContactCtaLink from "../shared/ui/ContactCtaLink.astro";
 import { contactBandContent } from "./contact-band-content.js";
 import { contactInfo } from "../domain/contact.js";
+import styles from "./ContactBand.module.css";
 
 export type Props = {
   title: string;
@@ -12,17 +13,17 @@ export type Props = {
 const { title, lead, "data-testid": testId } = Astro.props;
 ---
 
-<section class="surface-inverse bg-surface-canvas text-text" data-element="問い合わせの帯" data-testid={testId}>
-  <div class="mx-auto grid w-full max-w-360 gap-8 px-5 py-16 sm:px-8 md:grid-cols-[1fr_auto] md:items-center md:gap-12 lg:px-14">
-    <div class="grid gap-3">
-      <h2 class="font-serif text-heading-32 md:text-heading-36 lg:text-heading-45 font-semibold leading-[1.45]">
+<section class:list={["surface-inverse", styles["root"]]} data-element="問い合わせの帯" data-testid={testId}>
+  <div class={styles["inner"]}>
+    <div class={styles["copy"]}>
+      <h2 class={styles["title"]}>
         {title}
       </h2>
-      <p class="max-w-180 text-body leading-[1.8] text-text-inverse-secondary">
+      <p class={styles["lead"]}>
         {lead}
       </p>
     </div>
-    <div class="grid gap-4 md:w-80">
+    <div class={styles["actions"]}>
       <ContactCtaLink
         href={contactBandContent.cta.href}
         size="lg"
@@ -31,22 +32,22 @@ const { title, lead, "data-testid": testId } = Astro.props;
         data-testid={`${testId}-contact`}
       >
         {contactBandContent.cta.label}{" "}
-        <span class="font-mono" aria-hidden="true">→</span>
+        <span class={styles["arrow"]} aria-hidden="true">→</span>
       </ContactCtaLink>
       <a
-        class="focus-ring grid min-h-11 gap-1 rounded-4 border border-text px-5 py-3"
+        class:list={["focus-ring", styles["tel"]]}
         href={contactInfo.telHref}
         data-element="帯の電話のリンク"
         data-kind="操作"
         data-testid={`${testId}-tel`}
       >
-        <span class="font-mono text-eyebrow tracking-[0.16em] text-primary-soft">
+        <span class={styles["tel-label"]}>
           {contactBandContent.telLabel}
         </span>
-        <span class="font-mono text-heading-24 font-medium tracking-[0.06em]">
+        <span class={styles["tel-number"]}>
           {contactInfo.tel}
         </span>
-        <span class="text-caption text-text-inverse-secondary">
+        <span class={styles["tel-hours"]}>
           {contactBandContent.hours}
         </span>
       </a>

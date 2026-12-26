@@ -184,7 +184,8 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
 
 - `packages/ui` のコンポーネントとトークンのページは、隣の `.module.css` でスタイリングする。値は `--kufu-*` の `var()` で書き、トークンの無い大きさ、時間、緩急の値は直に書く。
   - フォーカスの表示には共有の CSS の `focus-ring` の class を `.module.css` の class と並べて付ける。
-- corporate-site の Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
+- corporate-site の `shared/ui/` と `layouts/` のコンポーネントは、隣の `.module.css` でスタイリングする。
+- corporate-site のほかの Astro のコンポーネントは、CSS Modules へ移すまで、Tailwind の utility でスタイリングする。scoped な `<style>` と素の CSS は原則として使わない。
 - 色とフォントは、セマンティックトークンの utility で指定する。
   - 例は `text-text`、`bg-surface-subtle`、`text-text-secondary`、`border-divider`、`font-mono`、`font-serif`。
 - 実装のコードにトークンの値を直接書かない。raw hex と、色の arbitrary value（`text-[#fff]` など）を書かない。
@@ -203,7 +204,7 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
   - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
 - `*.module.css` の class は、`styles["root"]` の形で読む。
   - 型を作っていない状態では、型の宣言が index signature になり、`styles.root` の型のチェックが失敗するため。
-  - `packages/ui` では、無い class の名前を `pnpm typecheck` が止める。型の作り方は [CONTRIBUTING.md](../CONTRIBUTING.md#デザインシステムを直すとき) にある。
+  - `packages/ui` と corporate-site では、`pnpm typecheck` が存在しない class の名前をエラーにする。型の作り方は [CONTRIBUTING.md](../CONTRIBUTING.md#デザインシステムを直すとき) にある。
 - app の Storybook でも Tailwind を適用するため、`.storybook/preview.ts` で `globals.css` を import する。
   - `@storybook-astro/framework` は `astro.config.mjs` の Vite plugin を読み込むので、Tailwind v4 は Astro と同じ `@tailwindcss/vite` の設定で動く。
 

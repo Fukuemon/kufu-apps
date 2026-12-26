@@ -98,15 +98,13 @@ pnpm check:css
 
 規則は [stylelint.config.mjs](stylelint.config.mjs) にある。行を外すときは、`/* stylelint-disable-next-line <規則名> -- <理由> */` のように理由を書く。
 
-Safari などに向けた接頭辞は、ビルド時に付く。開発サーバーでは接頭辞が付かない。`*.module.css` には接頭辞なしの宣言だけを書く。corporate-site の対象ブラウザは、[astro.config.mjs](apps/corporate-site/astro.config.mjs) の `vite.build.cssTarget` にある。
+Safari などに向けた接頭辞は、ビルド時に付く。開発サーバーでは接頭辞が付かない。`*.module.css` には接頭辞なしの宣言だけを書く。`-webkit-font-smoothing` のように、接頭辞なしのプロパティが存在しないものは、そのまま書く。corporate-site の対象ブラウザは、[astro.config.mjs](apps/corporate-site/astro.config.mjs) の `vite.build.cssTarget` にある。
 
-`packages/ui` の class の名前の型は、cmk（`@css-modules-kit/codegen`）が `packages/ui/generated/` に作る。型のファイルはコミットしない。
+`packages/ui` と corporate-site の class の名前の型は、cmk（`@css-modules-kit/codegen`）がそれぞれの `generated/` に作る。型のファイルはコミットしない。
 
 - `pnpm typecheck` は、型を作り直してから型を確認する。`.module.css` に無い class の名前を書くと失敗する。
-- `pnpm dev` は、`.module.css` の変更を監視して型を作り直す。`pnpm dev:corporate` は監視しないので、エディタに型を反映するときは `pnpm --filter @kufu/ui dev` を実行する。
+- `pnpm dev` は、`.module.css` の変更を監視して型を作り直す。`pnpm dev:corporate` は corporate-site の型だけを監視するので、`packages/ui` の型をエディタに反映するときは `pnpm --filter @kufu/ui dev` を実行する。
 - MDX で読む class の名前は、型のチェックの対象に入らない。カタログの表示で確認する。
-
-corporate-site では、最初の `.module.css` を足す変更で `typecheck` に cmk を入れる。対象のファイルが 1 つも無いと、cmk は失敗する。
 
 画面とコンポーネントを `.module.css` に移す変更では、移す前と後の computed style も比べる。手順は [e2e/README.md](e2e/README.md#computed-style-の比較) にある。
 

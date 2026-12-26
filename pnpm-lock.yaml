@@ -99,6 +99,9 @@ importers:
       '@astrojs/check':
         specifier: ^0.9.9
         version: 0.9.9(prettier@3.8.3)(typescript@6.0.3)
+      '@css-modules-kit/codegen':
+        specifier: 2.0.1
+        version: 2.0.1(typescript@6.0.3)
       '@storybook-astro/framework':
         specifier: ^1.10.0
         version: 1.10.0(b151ca622d20025d73b9b7e252abecc4)

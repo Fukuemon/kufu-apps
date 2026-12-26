@@ -1,0 +1,108 @@
+/*
+ * 問い合わせの帯の見た目。.root は共有の CSS の surface-inverse と、.tel は focus-ring と並べて使う。
+ */
+
+.root {
+  background-color: var(--kufu-color-surface-canvas);
+  color: var(--kufu-color-text);
+}
+
+.inner {
+  display: grid;
+  gap: var(--kufu-space-32);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-64) var(--kufu-space-20);
+}
+
+.copy {
+  display: grid;
+  gap: var(--kufu-space-12);
+}
+
+.title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-32-font-size);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 45rem;
+  color: var(--kufu-color-text-inverse-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.8;
+}
+
+.actions {
+  display: grid;
+  gap: var(--kufu-space-16);
+}
+
+.arrow {
+  font-family: var(--kufu-font-family-mono);
+}
+
+.tel {
+  display: grid;
+  gap: var(--kufu-space-4);
+  min-height: var(--kufu-space-44);
+  border: 1px solid var(--kufu-color-text);
+  border-radius: var(--kufu-radius-4);
+  padding: var(--kufu-space-12) var(--kufu-space-20);
+}
+
+.tel-label {
+  color: var(--kufu-color-primary-soft);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-text-eyebrow-line-height);
+  letter-spacing: 0.16em;
+}
+
+.tel-number {
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-heading-24-font-size);
+  line-height: var(--kufu-text-heading-24-line-height);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.tel-hours {
+  color: var(--kufu-color-text-inverse-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--kufu-space-48);
+  }
+
+  .title {
+    font-size: var(--kufu-text-heading-36-font-size);
+  }
+
+  .actions {
+    width: 20rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+
+  .title {
+    font-size: var(--kufu-text-heading-45-font-size);
+  }
+}

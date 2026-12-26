@@ -221,7 +221,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 
 ### スタイルのファイル
 
-- `packages/ui` のコンポーネントとトークンのページでは、スタイルを同じディレクトリの `.module.css` に置く。
+- `packages/ui` のコンポーネントとトークンのページ、corporate-site の `shared/ui/` と `layouts/` のコンポーネントでは、スタイルを同じディレクトリの `.module.css` に置く。
 - トークンを Tailwind の utility へ写す `@theme` は、`@kufu/ui/theme.css` だけに置く。app の entry がこれを import する。
 - デザインシステムの規則として app をまたいで働かせるスタイルは、`packages/ui/src/styles/` に置き、`@kufu/ui/theme.css` が読み込む。app に固有の要素の base のスタイルは、app の `base.css` に置く。
   - 要素の初期化は `reset.css` に置き、`@layer base` に入れる。
@@ -234,7 +234,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
   - `packages/ui` のソースの走査は、`@kufu/ui/theme.css`（実体は `packages/ui/src/tokens/theme.css`）が `@source "../base"` で指す。app の entry に書かない。
 - app の `src/styles/` は役割で分け、`globals.css` は `@import` だけの entry にする。
   - `base.css` は、`:root` のカスタムプロパティと、要素セレクタへの base のスタイルを持つ。
-  - `components.css` は、クラスセレクタを持つ。utility へ移して減らし、最後は消す。
+  - `components.css` は、クラスセレクタを持つ。コンポーネントの `.module.css` へ移して減らし、最後は消す。
   - `animations.css` は、`@keyframes` を持つ。
   - `utilities.css` は、`@utility` の拡張が要るときに足す。使う前に空のファイルを作らない。
 - 分けるときはファイルを動かすだけにし、`@layer` で包まない。素のセレクタの CSS を `@layer components` に入れると、Tailwind の utility との優先順位が変わり、表示が崩れる。
