@@ -1,0 +1,19 @@
+/* 内容の区切りの線。線の向き（orientation）ごとに class を持つ。 */
+
+.root {
+  flex-shrink: 0;
+  overflow: visible;
+  border-width: 0;
+  background-color: var(--kufu-color-border);
+}
+
+.horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.vertical {
+  align-self: stretch;
+  width: 1px;
+  height: auto;
+}
