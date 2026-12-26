@@ -68,7 +68,9 @@ route 側と違って container で撮らない。`@storybook/addon-vitest` が�
 
 撮影を安定させるために次の手当てを置いている。
 
-- **幅は固定し、高さは最小にする** (1280x10)。`fullPage` が内容の高さまで伸ばすので余白が残らない。幅を固定するのは、内容に合わせると `w-full` のコンポーネントが潰れるため
+- **幅は 1280px に固定し、高さは story の内容に合わせる**。幅を固定するのは、内容に合わせると横幅いっぱいのコンポーネントが潰れるため
+  - `packages/ui`（`@storycap-testrun/browser`）は viewport を `1280x2000` にし、`body` の `min-height: 100vh` を `0` にして `body` を 1 回で撮る。viewport の高さが内容より小さいと分割スクロール結合になり、下端の二重写りと `:hover` の誤発火が起きるため
+  - `apps/corporate-site`（`@storycap-testrun/node`）は `1280x10` のまま `fullPage` で内容の高さまで伸ばす
 - 高さを viewport から算出する story (`calc(100vh - ...)`) は `parameters.vrt.viewport` で上書きする
 - 撮影時だけスクロールバーとキャレットを CSS で隠す。どちらも画像の端で揺れる
 - `CompanySection` は撮影対象から外している (`parameters.screenshot.skip`)。並列実行時にページの load 状態が完了せず撮影が終わらない。原因は未特定で、#51 で扱う
