@@ -27,7 +27,7 @@
  * SOFTWARE.
  */
 
-/* utility より弱い layer に置き、要素ごとのユーティリティが上書きできるようにする */
+/* @layer base に置き、.module.css や @layer utilities が上書きできるようにする */
 @layer base {
   /*
     1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)

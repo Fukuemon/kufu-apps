@@ -59,12 +59,12 @@ testid の形と付け方は、[画面仕様書の規約](docs/screens/rules.md#
 - `primitive.json` と `semantic.json`: プリミティブトークンとセマンティックトークンの値。値はここで直す。
 - `tokens.css`: 2 つの JSON から生成する CSS。手で直さない。
 - `surface-inverse.css`: 暗い面（`.surface-inverse`）のセマンティックトークン。手で書く。
-- `theme.css`: Tailwind CSS のテーマ変数。手で書く。`tokens.css`、`surface-inverse.css` と、`packages/ui/src/styles/` の 2 つの CSS を読み込む。
 
 共有の CSS は `packages/ui/src/styles/` にあり、手で書く。
 
+- `global.css`: `@kufu/ui/global.css` のエントリ。`@layer theme, base, components, utilities;` の順を明示し、`tokens.css`、`surface-inverse.css`、`reset.css`、`shared.css` を読み込む。
 - `reset.css`: 要素の初期化。Tailwind CSS の preflight を写したもので、`@layer base` に置く。
-- `shared.css`: 見出しの折り返し、フォーカスの表示（`focus-ring`）、動きを減らす設定での止め方。
+- `shared.css`: 見出しの折り返し（`@layer base`）、フォーカスの表示（`focus-ring`、`@layer utilities`）、動きを減らす設定での止め方（`@layer utilities`）。
 
 JSON を直したら、次のコマンドで `tokens.css` を作り直し、JSON と同じコミットに入れる。
 
@@ -72,7 +72,7 @@ JSON を直したら、次のコマンドで `tokens.css` を作り直し、JSON
 pnpm build:tokens
 ```
 
-生成した CSS と JSON の食い違い、コントラスト、色の値、原則に反するユーティリティのチェックは、次のコマンドで流す。`pnpm check` と CI も、このコマンドを流す。
+生成した CSS と JSON の食い違い、コントラスト、色の値、デザインシステムの原則のチェックは、次のコマンドで流す。`pnpm check` と CI も、このコマンドを流す。
 
 ```sh
 pnpm check:design
@@ -84,9 +84,9 @@ pnpm check:design
 - `node scripts/check-contrast.mjs`: 通常の面のセマンティックトークンの組のコントラスト
 - `node scripts/check-contrast.mjs --root .surface-inverse <tokens.css と surface-inverse.css>`: 暗い面の組のコントラスト
 - `node scripts/check-raw-values.mjs`: corporate-site と `packages/ui` のコードの、色の値とプリミティブトークンの名前
-- `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`: コードの、原則に反するユーティリティ。今の規則は `TEXT-MIN-SIZE`、`FOCUS-ONE`、`MOTION-REDUCE`
+- `node scripts/check-design-rules.mjs --doc packages/ui/DESIGN.md`: `*.module.css` 以外のコードの `FOCUS-ONE` と `MOTION-REDUCE`。`DESIGN.md` の原則 ID も確認する
 
-`check-utilities.mjs` の規則を直したら、`pnpm test` でテスト（`scripts/check-utilities.test.mjs`）も流す。
+`check-design-rules.mjs` や `stylelint.config.mjs` の規則を直したら、`pnpm test` も流す。テストは `scripts/check-design-rules.test.mjs` と `scripts/lint/stylelint-config.test.mjs` にある。
 
 チェックから外している組と理由は、[packages/ui/design/tokens.md](packages/ui/design/tokens.md) にある。
 

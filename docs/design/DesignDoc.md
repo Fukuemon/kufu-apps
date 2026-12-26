@@ -110,7 +110,7 @@ React の app の標準の候補は [CMS の Design Doc](features/cms/DesignDoc.
 
 ## Interfaces
 
-- `@kufu/ui` は、コンポーネントのエントリ（`.`）と、スタイルシートの 2 つのエントリ（`theme.css`、`fonts.css`）を export する。
+- `@kufu/ui` は、コンポーネントのエントリ（`.`）と、スタイルシートの 2 つのエントリ（`global.css`、`fonts.css`）を export する。
   - 一覧は `packages/ui/package.json` の `exports` にある。
   - スタイルシートの使い分けは [context/codebase.md](../../context/codebase.md#スタイルのファイル) にある。
 - ルートのコマンドは [context/tech-stack.md](../../context/tech-stack.md#ルートのコマンド) にある。

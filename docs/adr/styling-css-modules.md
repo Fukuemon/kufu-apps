@@ -16,17 +16,11 @@
 - フォーカスの表示、動きを減らす設定での止め方、見出しの折り返しも、`packages/ui` の共有の CSS の 1 か所に置く。
 - site の演出の keyframes、画面に入ったときの現れ方、アンカーの位置は、app の共有の CSS に置く。
 - `.module.css` から app の共有の CSS にある keyframes を参照するときは、`animation` の値に `global(<名前>)` と書く。
-- 共有の CSS は `@layer` に入れ、`.module.css` は `@layer` の外に書く。
+- 共有の CSS は `@layer` に入れ、`packages/ui/src/styles/global.css` で `@layer theme, base, components, utilities;` の順を明示する。`.module.css` は `@layer` の外に書く。
+  - 例外として、`apps/corporate-site/src/styles/components.css` の `[data-reveal]` は `@layer` の外に置く。`@layer` に入れると `.module.css` の `opacity` や `transition` が `[data-reveal]` に勝ち、見た目と遷移が変わるため。
 - 画面の幅の段は、media query に値で書く。使える値は stylelint の設定に並べ、並べた値のほかを違反にする。並べるのは、今の画面が使う幅だけにする。
 - CSS のチェックは stylelint で、TypeScript と Astro のチェックは oxlint で行う。
-- Tailwind CSS が残る間は、次のとおりにする。
-  - 1 つのコンポーネントのファイルは、1 度に全て移す。同じファイルに utility と `.module.css` の class を混ぜない。
-  - Tailwind CSS の preflight は、最初に `packages/ui` の初期化の CSS に替え、utility より弱い layer に置く。
-  - `@layer` の外にあって utility を上書きしている今の CSS は、上書きする相手の utility がなくなるまで `@layer` に入れない。
-  - utility の名前ではなく、移す前にブラウザが計算した値に合わせて書く。
-- 移す変更では、見た目を変えない。確認は次の 2 つで行う。
-  - VRT の差分が 0 であること。
-  - VRT が撮らない状態と幅で、移す前と後のビルドの、全ての要素と疑似要素の computed style が一致すること。
+  - `*.module.css` の文字の大きさ、フォーカス（`FOCUS-ONE`）、動きを減らす設定（`MOTION-REDUCE`）の原則は stylelint で止める。`*.module.css` 以外のコード（JS、TS、Astro、共有の CSS）のチェックと `DESIGN.md` の原則 ID の確認は `scripts/check-design-rules.mjs` で行う。
 
 ## 理由（Why）
 
@@ -55,8 +49,6 @@
 
 ## 見直す条件
 
-- Tailwind CSS を外し終えたとき。Tailwind CSS が残る間の規則と、移す変更の確認の項目を消す。
-  - `scripts/check-utilities.mjs` を消すときは、フォーカスのセレクタの中の `outline`、`box-shadow`、`border` を stylelint で止める。同じスクリプトが `*.module.css` で止めている `prefers-reduced-motion` の条件の移し先も決める。
 - `@custom-media` を主要なブラウザが変換なしで読めるようになったとき。
 
 ## 関連
