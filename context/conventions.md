@@ -197,6 +197,8 @@ ADR: [spec の後始末の強制](../docs/adr/specs-closeout-enforcement.md)
   - variant のない固定の class のコンポーネントは、Tailwind の utility を直接書いてよい。
 - motion のトークンは役割で名前を付ける（`--kufu-motion-fast` など）。値と 1 対 1 の数値のトークンは作らない。
 - `*.module.css` の書き方は、`pnpm check:css`（`stylelint.config.mjs`）が確認する。
+  - `*.module.css` に `@import` を書かない。別のファイルの class は `composes` で使う。
+  - `font` で行の高さを数字で書きたいときは、`font-size` と `line-height` に分ける。
   - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
 - `*.module.css` の class は、`styles["root"]` の形で読む。
   - 型の宣言が index signature なので、`styles.root` は型のチェックが失敗する。値の型は `string | undefined` になり、無い class の名前は型のチェックで止まらない。
