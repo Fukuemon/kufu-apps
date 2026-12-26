@@ -19,23 +19,25 @@
 .copy {
   display: grid;
   gap: var(--kufu-space-16);
+  min-width: 0;
   max-width: 47.5rem;
 }
 
 .code {
   color: var(--kufu-color-primary);
   font-family: var(--kufu-font-family-mono);
-  font-size: var(--kufu-text-heading-24-font-size);
-  line-height: var(--kufu-text-heading-24-line-height);
+  font-size: var(--kufu-text-heading-20-font-size);
+  line-height: var(--kufu-text-heading-20-line-height);
   font-weight: 500;
   letter-spacing: 0.14em;
 }
 
 .title {
   font-family: var(--kufu-font-family-serif);
-  font-size: var(--kufu-text-heading-32-font-size);
-  line-height: 1.35;
+  font-size: var(--kufu-text-heading-24-font-size);
+  line-height: 1.4;
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 
 .lead {
@@ -85,6 +87,11 @@
     padding-inline: var(--kufu-space-32);
   }
 
+  .title {
+    font-size: var(--kufu-text-heading-36-font-size);
+    line-height: 1.3;
+  }
+
   .actions {
     flex-direction: row;
     flex-wrap: wrap;
@@ -104,6 +111,11 @@
   .inner {
     gap: var(--kufu-space-40);
     padding-block: var(--kufu-space-80) var(--kufu-space-96);
+  }
+
+  .code {
+    font-size: var(--kufu-text-heading-24-font-size);
+    line-height: var(--kufu-text-heading-24-line-height);
   }
 
   .title {

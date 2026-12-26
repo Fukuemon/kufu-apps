@@ -302,6 +302,22 @@ test.describe("404 ページ", () => {
       });
     });
 
+    test.describe("狭いモバイルの幅（320px）", () => {
+      test.use({ viewport: { width: 320, height: 900 } });
+
+      test("開いた場合、横方向のオーバーフローが無いこと", async ({ page }) => {
+        await page.goto("/does-not-exist");
+        await expect(page.getByTestId("site-notfound-content")).toBeVisible();
+
+        const hasOverflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth,
+        );
+        expect(hasOverflow).toBe(false);
+      });
+    });
+
     test.describe("モバイルの幅", () => {
       test.use({ viewport: { width: 390, height: 900 } });
 
