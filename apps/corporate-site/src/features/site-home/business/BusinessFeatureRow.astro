@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import styles from "./BusinessFeatureRow.module.css";
 
 export type Props = {
   number?: string;
@@ -26,22 +27,22 @@ const {
   imageLoading = "lazy",
 } = Astro.props;
 const mediaPositionClass = {
-  left: "min-[760px]:order-[-1]",
-  right: "",
+  left: styles["media-left"],
+  right: undefined,
 };
 ---
 
 <article
   data-reveal
-  class="business-row flex w-full flex-col gap-6 border-t border-divider py-8 text-text last:border-b min-[760px]:min-h-[32rem] min-[760px]:flex-row min-[760px]:items-center min-[760px]:gap-14 min-[760px]:py-14"
+  class={styles["root"]}
 >
   <div
-    class="relative flex flex-col gap-4 min-[760px]:flex-[0_0_30rem] min-[760px]:w-120"
+    class={styles["copy"]}
   >
     {
       number ? (
         <span
-          class="pointer-events-none absolute -top-8.5 -left-2.5 z-0 font-mono text-watermark-120 font-medium leading-none text-text-ghost md:text-watermark-140"
+          class={styles["number"]}
           aria-hidden="true"
         >
           {number}
@@ -49,19 +50,19 @@ const mediaPositionClass = {
       ) : null
     }
     <h3
-      class="relative z-1 font-serif text-heading-28 font-semibold leading-[1.45]"
+      class={styles["title"]}
     >
       {title}
     </h3>
     <p
-      class="relative z-1 text-text-secondary text-body leading-[1.75]"
+      class={styles["description"]}
     >
       {description}
     </p>
-    <ul class="relative z-1 flex flex-wrap gap-2 pt-1.5 list-none">
+    <ul class={styles["items"]}>
       {
         items.map((item) => (
-          <li class="business-tag bg-surface-subtle px-3 py-1.5 text-caption leading-[1.4] text-text">
+          <li class={styles["item"]}>
             {item}
           </li>
         ))
@@ -70,7 +71,7 @@ const mediaPositionClass = {
   </div>
   <div
     class:list={[
-      "business-media relative flex min-h-[18.75rem] items-end overflow-hidden bg-surface-media p-5 min-[760px]:min-h-[27.5rem] min-[760px]:flex-[1_1_auto]",
+      styles["media"],
       mediaPositionClass[mediaPosition],
     ]}
   >
@@ -85,12 +86,12 @@ const mediaPositionClass = {
           sizes="(min-width: 760px) 50vw, 100vw"
           format="webp"
           loading={imageLoading}
-          class="business-media-image absolute inset-0 h-full w-full object-cover"
+          class={styles["image"]}
         />
       ) : null
     }
-    <div class="absolute inset-0 bg-overlay-photo" aria-hidden="true"></div>
-    <span class="surface-inverse relative z-1 border border-text/40 bg-surface-canvas/70 px-3 py-2 font-mono text-caption font-medium tracking-[0.13em] text-text">
+    <div class={styles["overlay"]} aria-hidden="true"></div>
+    <span class:list={["surface-inverse", styles["label"]]}>
       {mediaLabel}
     </span>
   </div>

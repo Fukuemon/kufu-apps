@@ -24,7 +24,7 @@
 }
 
 /* 主要パネルとサイト固有のボタンに 4px の radius を付与
-   (面取り済みの business-media や円形ノードは対象外) */
+   (面取りする事業の写真と、円形の流れの番号は対象外) */
 .products-control-btn,
 .featured-carousel-arrow,
 .products-accordion-icon,
