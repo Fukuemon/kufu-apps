@@ -27,8 +27,12 @@
     },
     "packages/ui": {
       "project": ["src/**/*.{ts,tsx,css}", ".storybook/**/*.{ts,css}"],
-      // knip は MDX の import を読まないので、トークンのページの MDX だけが読む CSS を外す
-      "ignore": ["src/tokens/token-pages.module.css"]
+      // knip は tailwindcss が無いと CSS の @import を解析しないため、fonts.css から読み込むフォント依存を外す
+      "ignoreDependencies": [
+        "@fontsource-variable/geist-mono",
+        "@fontsource-variable/noto-sans-jp",
+        "@fontsource-variable/noto-serif-jp"
+      ]
     }
   },
   "ignoreBinaries": ["terraform"],
