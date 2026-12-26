@@ -131,14 +131,14 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
   let startX = 0;
   let startScroll = 0;
 
-  /** マウスドラッグのポインター捕捉と `.is-dragging` クラスを解除する。 */
+  /** マウスドラッグのポインター捕捉と `data-dragging` 属性を解除する。 */
   const endDrag = () => {
     if (pointerId === null) return;
     if (track.hasPointerCapture(pointerId)) {
       track.releasePointerCapture(pointerId);
     }
     pointerId = null;
-    track.classList.remove("is-dragging");
+    delete track.dataset["dragging"];
   };
 
   track.addEventListener("pointerdown", (event) => {
@@ -161,7 +161,7 @@ export function initFeaturedCarousel(carousel: HTMLElement): void {
     if (!dragging) {
       if (Math.abs(deltaX) < dragThreshold) return;
       dragging = true;
-      track.classList.add("is-dragging");
+      track.dataset["dragging"] = "true";
       track.setPointerCapture(event.pointerId);
     }
     track.scrollLeft = startScroll - deltaX;

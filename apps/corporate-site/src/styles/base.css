@@ -23,12 +23,6 @@
   }
 }
 
-/* 主要パネルとサイト固有のボタンに 4px の radius を付与
-   (面取りする事業の写真と、円形の流れの番号は対象外) */
-.featured-carousel-arrow {
-  border-radius: var(--radius-4);
-}
-
 body {
   margin: 0;
   font-family: var(--font-sans);

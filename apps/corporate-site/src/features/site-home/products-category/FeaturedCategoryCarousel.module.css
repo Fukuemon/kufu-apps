@@ -1,0 +1,100 @@
+/*
+ * 取扱製品カテゴリの写真のカードの並びの見た目。横にスクロールし、幅 64rem 以上は矢印を並びの外側へ寄せる。
+ * ドラッグ中は、並びの data-dragging で表す。並びには、共有の CSS の focus-ring と並べて使う。
+ */
+
+.root {
+  position: relative;
+  min-width: 0;
+}
+
+/* constraint: カードのフォーカスの表示（外へ 6px）を overflow で切らないように、padding で内側に余白を取り、同じ大きさの負の margin で位置を戻す */
+.viewport {
+  display: flex;
+  min-width: 0;
+  gap: var(--kufu-space-20);
+  margin: calc(-1 * var(--kufu-space-6));
+  padding: var(--kufu-space-6);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 3%,
+    black 97%,
+    transparent
+  );
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.viewport[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.item {
+  width: 16rem;
+  flex-shrink: 0;
+}
+
+/* constraint: ドラッグ中はカードを押せなくする。pointer-events と user-select は子に継がれるので、この要素が描くカードの枠に付ける */
+.viewport[data-dragging="true"] > .item {
+  pointer-events: none;
+  user-select: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kufu-space-44);
+  height: var(--kufu-space-44);
+  border: 1px solid var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  background: var(--kufu-color-surface-canvas);
+  color: var(--kufu-color-text);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-arrow-font-size);
+  line-height: var(--kufu-text-arrow-line-height);
+  transform: translateY(-50%);
+  transition:
+    border-color var(--kufu-motion-fast) var(--kufu-ease),
+    color var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+.arrow:hover:not([aria-disabled="true"]) {
+  border-color: var(--kufu-color-primary);
+  color: var(--kufu-color-primary);
+}
+
+/* constraint: 端で押せない矢印は、文字の色だけを薄くし、枠とフォーカスの表示を残す（FOCUS-ONE）。
+   pointer-events は止めない。止めると、下に重なるカードのリンクへクリックが通る */
+.arrow[aria-disabled="true"] {
+  color: var(--kufu-color-text-disabled);
+}
+
+.arrow-prev {
+  left: calc(-1 * var(--kufu-space-8));
+}
+
+.arrow-next {
+  right: calc(-1 * var(--kufu-space-8));
+}
+
+@media (min-width: 64rem) {
+  .arrow-prev {
+    left: -1.375rem;
+  }
+
+  .arrow-next {
+    right: -1.375rem;
+  }
+}
