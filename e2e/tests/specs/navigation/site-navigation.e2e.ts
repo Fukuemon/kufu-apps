@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 import { footerLink } from "../../selectors/home.ts";
+import {
+  notFoundContactLink,
+  notFoundHomeLink,
+  notFoundProductsLink,
+} from "../../selectors/not-found.ts";
 
 test.describe("トップ", () => {
   test.describe("ヘッダーのナビ", () => {
@@ -106,6 +111,41 @@ test.describe("取扱製品", () => {
 
       await expect(page).toHaveURL("/#company");
       await expect(page.getByTestId("site-home-company")).toBeInViewport();
+    });
+  });
+});
+
+test.describe("404 ページ", () => {
+  test.describe("案内のリンク", () => {
+    test("トップページへ戻るを押した場合、トップが開くこと", async ({
+      page,
+    }) => {
+      await page.goto("/does-not-exist");
+
+      await notFoundHomeLink(page).click();
+
+      await expect(page).toHaveURL("/");
+      await expect(page.getByTestId("site-home-hero")).toBeVisible();
+    });
+
+    test("取扱製品を見るを押した場合、取扱製品が開くこと", async ({ page }) => {
+      await page.goto("/does-not-exist");
+
+      await notFoundProductsLink(page).click();
+
+      await expect(page).toHaveURL("/products");
+      await expect(page.getByTestId("product-list-catalog")).toBeVisible();
+    });
+
+    test("お問い合わせを押した場合、お問い合わせが開くこと", async ({
+      page,
+    }) => {
+      await page.goto("/does-not-exist");
+
+      await notFoundContactLink(page).click();
+
+      await expect(page).toHaveURL("/contact");
+      await expect(page.getByTestId("contact-info-contacts")).toBeVisible();
     });
   });
 });

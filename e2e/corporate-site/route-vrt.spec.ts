@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-// route 側 VRT。3 route × desktop / mobile = 6 枚を撮る (docs/adr/visual-regression-testing-policy.md)。
+// route 側 VRT。4 route × desktop / mobile = 8 枚を撮る (docs/adr/visual-regression-testing-policy.md)。
 // baseline は Git 管理し、差分が PR レビューに乗るようにする。手順は README.md の VRT 節。
 
 const routes = [
   { name: "home", screen: "トップ", path: "/" },
   { name: "products", screen: "取扱製品", path: "/products" },
   { name: "contact", screen: "お問い合わせ", path: "/contact" },
+  { name: "not-found", screen: "ページが見つかりません", path: "/not-found" },
 ] as const;
 
 // mobile の 390x900 は tests/specs/navigation/site-navigation.e2e.ts のモバイルナビ検証と揃えている。
