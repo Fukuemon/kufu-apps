@@ -1,0 +1,29 @@
+/* 入力欄の枠。見出し、補足の文、誤りの文の見た目を持つ。欄と印の見た目は、それぞれのコンポーネントが持つ。 */
+
+.root {
+  display: grid;
+  gap: var(--kufu-space-8);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--kufu-space-8);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 500;
+  user-select: none;
+}
+
+.description {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+.error {
+  color: var(--kufu-color-danger);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  font-weight: 500;
+}
