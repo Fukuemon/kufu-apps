@@ -106,8 +106,6 @@ Safari などに向けた接頭辞は、ビルド時に付く。開発サーバ�
 - `pnpm dev` は、`.module.css` の変更を監視して型を作り直す。`pnpm dev:corporate` は corporate-site の型だけを監視するので、`packages/ui` の型をエディタに反映するときは `pnpm --filter @kufu/ui dev` を実行する。
 - MDX で読む class の名前は、型のチェックの対象に入らない。カタログの表示で確認する。
 
-画面とコンポーネントを `.module.css` に移す変更では、移す前と後の computed style も比べる。手順は [e2e/README.md](e2e/README.md#computed-style-の比較) にある。
-
 ## 画面仕様書を直すとき
 
 画面仕様書は `docs/screens/` にあり、1 画面を 1 つの Markdown で書く。書き方の規則は [docs/screens/rules.md](docs/screens/rules.md) に、画面の一覧と ID の規則は [docs/screens/index.md](docs/screens/index.md) に、進める順はスキル write-screen-spec にある。

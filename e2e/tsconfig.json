@@ -28,7 +28,6 @@
     "tests/**/*.ts",
     "corporate-site/**/*.ts",
     "screens/**/*.ts",
-    "screens/**/*.mts",
-    "computed-style/**/*.mts"
+    "screens/**/*.mts"
   ]
 }
