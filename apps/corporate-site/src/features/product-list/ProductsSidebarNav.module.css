@@ -1,0 +1,256 @@
+/*
+ * 取扱製品の索引の見た目。幅 64rem 未満は開閉できる箱にし、64rem 以上は画面に固定して一覧だけをスクロールする。
+ * 現在地の項目は aria-current、検索で隠れたカテゴリの項目は data-dimmed で表す。アンカーの位置は app の共有の CSS にある。
+ */
+
+.details {
+  border: 1px solid var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  background-color: var(--kufu-color-surface);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kufu-space-12);
+  padding: var(--kufu-space-16) var(--kufu-space-20);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary-title {
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 600;
+}
+
+.summary-icon {
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+}
+
+.details[open] .summary-icon {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: grid;
+  gap: var(--kufu-space-16);
+  padding: 0 var(--kufu-space-20) var(--kufu-space-20);
+}
+
+.search {
+  display: grid;
+  gap: var(--kufu-space-8);
+}
+
+/* constraint: 検索欄の名前は、画面に出さず、支援技術にだけ読ませる。display: none にすると読まれない */
+.search-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.field {
+  position: relative;
+  display: block;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--kufu-space-12);
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  pointer-events: none;
+  translate: 0 -50%;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--kufu-space-44);
+  border: 1px solid var(--kufu-color-border);
+  background-color: var(--kufu-color-surface-canvas);
+  padding-right: var(--kufu-space-12);
+  padding-left: var(--kufu-space-36);
+  font-size: var(--kufu-text-body-dense-font-size);
+  line-height: var(--kufu-text-body-dense-line-height);
+}
+
+.tools {
+  display: grid;
+  gap: var(--kufu-space-8);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--kufu-space-8);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kufu-space-40);
+  border: 1px solid var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  background: var(--kufu-color-surface-canvas);
+  padding: 0 var(--kufu-space-14);
+  color: var(--kufu-color-text);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    border-color var(--kufu-motion-fast) var(--kufu-ease),
+    color var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+.button:hover {
+  border-color: var(--kufu-color-primary);
+  color: var(--kufu-color-primary);
+}
+
+.result {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+.list {
+  display: grid;
+  gap: var(--kufu-space-16);
+  scrollbar-width: thin;
+  scrollbar-color: var(--kufu-color-scrollbar-thumb) transparent;
+}
+
+.list::-webkit-scrollbar {
+  width: var(--kufu-space-6);
+}
+
+.list::-webkit-scrollbar-thumb {
+  background: var(--kufu-color-scrollbar-thumb);
+  border-radius: 3px;
+}
+
+.group {
+  display: grid;
+  gap: var(--kufu-space-2);
+}
+
+.group + .group {
+  margin-top: var(--kufu-space-4);
+}
+
+.group-title {
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.items {
+  display: grid;
+  list-style-type: none;
+}
+
+/* constraint: hover の文字の色は app の共有の CSS の a の指定が決めるので、ここに書かない */
+.link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: var(--kufu-space-8);
+  padding-block: var(--kufu-space-6);
+  padding-left: var(--kufu-space-10);
+  transition:
+    opacity var(--kufu-motion-fast) var(--kufu-ease),
+    color var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+.link::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2px;
+  height: var(--kufu-space-16);
+  background: var(--kufu-color-primary);
+  content: "";
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+.link[aria-current="location"] {
+  color: var(--kufu-color-primary);
+}
+
+.link[aria-current="location"]::before {
+  opacity: 1;
+}
+
+.link[data-dimmed="true"] {
+  opacity: 0.3;
+}
+
+.number {
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-text-eyebrow-line-height);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.name {
+  font-size: var(--kufu-text-label-font-size);
+  line-height: 1.375;
+  font-weight: 500;
+}
+
+.count {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+@media (min-width: 64rem) {
+  .root {
+    position: sticky;
+    top: 7rem;
+    align-self: flex-start;
+  }
+
+  .summary {
+    display: none;
+  }
+
+  .body {
+    padding-top: var(--kufu-space-20);
+  }
+
+  .list {
+    max-height: calc(100vh - 18rem);
+    margin: calc(-1 * var(--kufu-space-6));
+    padding: var(--kufu-space-6);
+    overflow-y: auto;
+    scroll-padding: var(--kufu-space-6);
+  }
+}

@@ -190,7 +190,11 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
     navLinks.forEach((link) => {
       const target = link.dataset["navTarget"] ?? "";
       const item = document.getElementById(target);
-      link.classList.toggle("is-dimmed", Boolean(item?.hidden));
+      if (item?.hidden) {
+        link.dataset["dimmed"] = "true";
+      } else {
+        delete link.dataset["dimmed"];
+      }
     });
 
     if (result) {
@@ -271,12 +275,13 @@ const categoryGroups = [...itemsByGroupId.entries()].map(([groupId, items]) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const id = entry.target.id;
-          navLinks.forEach((link) =>
-            link.classList.toggle(
-              "is-active",
-              link.dataset["navTarget"] === id,
-            ),
-          );
+          navLinks.forEach((link) => {
+            if (link.dataset["navTarget"] === id) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
         });
       },
       { rootMargin: "-30% 0px -60% 0px", threshold: 0 },

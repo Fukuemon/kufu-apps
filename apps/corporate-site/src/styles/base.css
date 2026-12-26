@@ -25,9 +25,7 @@
 
 /* 主要パネルとサイト固有のボタンに 4px の radius を付与
    (面取りする事業の写真と、円形の流れの番号は対象外) */
-.products-control-btn,
-.featured-carousel-arrow,
-.products-nav {
+.featured-carousel-arrow {
   border-radius: var(--radius-4);
 }
 
@@ -40,9 +38,13 @@ html {
   scroll-behavior: smooth;
 }
 
-/* 取扱製品のカテゴリは、section[id] より広くずらす */
+/* 取扱製品のカテゴリと索引は、section[id] と違う幅でずらす */
 [data-category-item] {
   scroll-margin-top: 7rem;
+}
+
+[data-products-nav] {
+  scroll-margin-top: 6rem;
 }
 
 /* 固定ヘッダーぶんだけアンカー先頭をずらし、見出しが隠れないようにする */
