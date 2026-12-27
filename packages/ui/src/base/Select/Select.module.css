@@ -17,8 +17,8 @@
   border: 1px solid var(--kufu-color-border-field);
   border-radius: var(--kufu-radius-4);
   background-color: transparent;
-  padding: var(--kufu-space-14) var(--kufu-space-40) var(--kufu-space-14)
-    var(--kufu-space-14);
+  /* 高さを 48px に固定するため上下余白は 0 にし、選択中の文字が content-box で切れないようにする */
+  padding: 0 var(--kufu-space-40) 0 var(--kufu-space-14);
   color: var(--kufu-color-text);
   font-size: var(--kufu-text-body-dense-font-size);
   line-height: var(--kufu-space-20);
