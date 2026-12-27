@@ -1,8 +1,30 @@
 import { screenshot } from "@storycap-testrun/browser";
 import { afterEach, beforeEach } from "vitest";
-import { page } from "vitest/browser";
+import { commands, page } from "vitest/browser";
 import { STORY_RENDERED } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
+
+/**
+ * 引数なしの非同期ブラウザコマンドかを判定する。
+ * @param value - 確認する値
+ * @returns 関数として呼び出せるなら true
+ */
+function isAsyncVoidCommand(value: unknown): value is () => Promise<void> {
+  return typeof value === "function";
+}
+
+/**
+ * `vitest.config.ts` で登録した `resetPointer` コマンドを実行する。
+ * `vitest/browser` の `BrowserCommands` 拡張は型付き lint で複数インスタンス間に伝播しないため、
+ * 実行時の型ガードを通して呼び出す。
+ */
+async function resetPointer(): Promise<void> {
+  const fn: unknown = Reflect.get(commands, "resetPointer");
+  if (!isAsyncVoidCommand(fn)) {
+    throw new Error("ブラウザコマンド resetPointer が登録されていない");
+  }
+  await fn();
+}
 
 // 撮影時だけ当てる。スクロールバーは表示の有無が撮影ごとに揺れ、キャレットは点滅する。
 // どちらも画像の端で差分になり、許容 diff 0 と両立しない (実測)。
@@ -30,6 +52,7 @@ document.body.id = "storybook-root";
 
 beforeEach(async () => {
   await page.viewport(1280, 2000);
+  await resetPointer();
   addons.getChannel().emit(STORY_RENDERED);
 
   if (!document.getElementById("vrt-style")) {
