@@ -38,6 +38,11 @@ Node.js のバージョンは、`mise.toml` に書いてある。
   - Storybook は、`@storybook/addon-vitest` の peer が Vitest の範囲を決めるので、vite-plus を上げるときに合わせて上げる。
 - Storybook: `packages/ui` と、app の presentation のコンポーネントのレビューに使う。
 - Playwright: E2E と、route の VRT（`toHaveScreenshot`）に使う。E2E の workspace（`e2e/`、`@kufu/e2e`）で管理し、バージョンは `e2e/package.json` にある。
+  - 次のバージョンは同じ値にそろえる。
+    - `e2e/package.json` の `@playwright/test`
+    - `packages/ui/package.json` の `playwright`
+    - `.github/workflows/ci.yml` の Playwright の image
+  - ADR: [エビデンスを、Playwright の録画と字幕で撮る](../docs/adr/capture-evidence-with-playwright.md)
 - storycap-testrun と reg-cli: Storybook の story を撮影して比べる。
 - knip: 使っていないコードと export を検出する。ルートで管理する。
 - dependency-cruiser: 依存を解析する。ルートで管理する。

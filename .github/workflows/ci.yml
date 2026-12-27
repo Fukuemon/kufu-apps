@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --ipc=host
     steps:
       - uses: actions/checkout@v4
@@ -131,7 +131,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --ipc=host
     steps:
       - uses: actions/checkout@v4
@@ -156,6 +156,7 @@ jobs:
         with:
           name: vrt-story-diff-ui
           path: .vrt/
+          include-hidden-files: true
           retention-days: 7
           if-no-files-found: ignore
 
@@ -164,7 +165,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --ipc=host
     steps:
       - uses: actions/checkout@v4
@@ -189,6 +190,7 @@ jobs:
         with:
           name: vrt-story-diff-corporate-site
           path: .vrt/
+          include-hidden-files: true
           retention-days: 7
           if-no-files-found: ignore
 
@@ -200,7 +202,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --ipc=host
     env:
       # spec 側の skip 判定。撮影環境の条件を満たす実行だけ true にする。
