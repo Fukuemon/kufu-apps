@@ -161,9 +161,10 @@ ADR: [CI とローカルのフックの分担](../docs/adr/ci-local-hook-respons
   - 動いているフックは `lefthook.yml` にある。
 - Storybook の build は、CI と pull request のチェックにし、pre-commit の必須のチェックに含めない。
 - CI の実行時間の目標値は置かない。
-  - ジョブを足したら実行時間を測り、その値を見て required status checks の要否を判断し直す。
-- required status checks は設定しない。
-  - CI が赤いまま merge できる状態が残るので、merge の前に pull request のチェックの欄を見る。
+  - ジョブを足したら実行時間を測り、その値を見て `develop` での required status checks の要否を判断し直す。
+- required status checks は、`main` には設定し、`develop` には設定していない。
+  - `main` の ruleset `protect-main` は、`.github/workflows/ci.yml` と `.github/workflows/docs.yml` の全ジョブの通過を求める。
+  - `develop` 宛ての pull request は CI が赤いまま merge できる状態が残るので、merge の前に pull request のチェックの欄を見る。
 - VRT を CI だけで撮って判定する理由は [testing.md](testing.md#test-types-and-guarantees) にある。
 
 `pnpm check:specs` は、close した issue の spec のディレクトリが `docs/specs/` に残っていないかを確認する。  
