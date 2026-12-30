@@ -203,9 +203,14 @@ spec は issue の作業文書なので、issue を閉じるときに削除す�
 | `fix/<issue 番号>`         | 緊急でない不具合の修正         | `develop`                  | `develop`                  |
 | `hotfix/<issue 番号>`      | 本番環境の緊急の修正           | `main`                     | `main`、次に `develop`     |
 
-`main` と `develop` は保護するブランチにする。  
+`main` と `develop` は保護するブランチとする。  
 直接はコミットせず、pull request を通してマージする。  
-GitHub のブランチの保護で、直接の push、force push、ブランチの削除を止める。
+ローカルの `lefthook.yml` は、`main` と `develop` への直接のコミットと push を止める。
+
+GitHub の ruleset の設定は次のとおり。
+
+- `main`: ruleset `protect-main` を設定している。pull request の経由と、`.github/workflows/ci.yml` と `.github/workflows/docs.yml` の全ジョブの通過を求める。必要な承認の数は 0。force push とブランチの削除を止める規則はまだ設定していない。
+- `develop`: 保護する方針だが、ruleset はまだ設定していない。
 
 次の図は、要求の作業と不具合の修正を `develop` に集めて `main` へ反映し、その後で緊急の修正を `main` と `develop` にマージする流れを描く。
 
