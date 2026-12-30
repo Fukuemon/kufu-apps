@@ -207,10 +207,11 @@ spec は issue の作業文書なので、issue を閉じるときに削除す�
 直接はコミットせず、pull request を通してマージする。  
 ローカルの `lefthook.yml` は、`main` と `develop` への直接のコミットと push を止める。
 
-GitHub の ruleset の設定は次のとおり。
+GitHub の ruleset の設定は次のとおり。  
+どちらにも規則を迂回できる人は設定していない。
 
-- `main`: ruleset `protect-main` を設定している。pull request の経由と、`.github/workflows/ci.yml` と `.github/workflows/docs.yml` の全ジョブの通過を求める。必要な承認の数は 0。force push とブランチの削除を止める規則はまだ設定していない。
-- `develop`: 保護する方針だが、ruleset はまだ設定していない。
+- `main`: ruleset `protect-main` を設定している。pull request の経由、force push の禁止、ブランチの削除の禁止を求める。`.github/workflows/ci.yml` と `.github/workflows/docs.yml` の全ジョブの通過も必須で、必要な承認の数は 0。
+- `develop`: ruleset `protect-develop` を設定している。pull request の経由、force push の禁止、ブランチの削除の禁止を求める。必要な承認の数は 0 で、CI の通過は必須にしていない。
 
 次の図は、要求の作業と不具合の修正を `develop` に集めて `main` へ反映し、その後で緊急の修正を `main` と `develop` にマージする流れを描く。
 
