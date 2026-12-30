@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import FeaturedCategoryCard from "./FeaturedCategoryCard.astro";
+import styles from "./FeaturedCategoryCarousel.module.css";
+
+export type Props = {
+  categories: CollectionEntry<"productCategories">[];
+  makerCountsByCategoryId: Record<string, number>;
+};
+
+const { categories, makerCountsByCategoryId } = Astro.props;
+---
+
+<div
+  data-reveal
+  class={styles["root"]}
+  data-element="カテゴリの写真のカードの並び" data-testid="site-home-featured"
+  data-featured-carousel
+>
+  <div
+    class:list={["focus-ring", styles["viewport"]]}
+    data-carousel-track
+    tabindex="0"
+    role="group"
+    aria-label="取扱製品カテゴリ カルーセル（横スクロール・左右ボタンで操作）"
+  >
+    {
+      categories.map((category) => (
+        <div class={styles["item"]}>
+          <FeaturedCategoryCard
+            variant="carousel"
+            category={String(category.data.order).padStart(2, "0")}
+            count={`${makerCountsByCategoryId[category.id] ?? 0}社`}
+            title={`${category.data.name}`}
+            image={category.data.featuredImage}
+            href={`/products#${category.id}`}
+            data-element="カテゴリの写真のカードへのリンク"
+            data-kind="操作"
+            data-testid={`site-home-featured-item-${category.id}`}
+            data-repeat={category.id}
+          />
+        </div>
+      ))
+    }
+  </div>
+  {/* 矢印は、initFeaturedCarousel が横にあふれるときだけ出す。JS が無効のときは、横のスクロールだけで送る */}
+  <button
+    type="button"
+    class:list={["focus-ring", styles["arrow"], styles["arrow-prev"]]}
+    data-carousel-prev
+    data-element="「前のカテゴリ」ボタン" data-kind="操作" data-testid="site-home-featured-prev"
+    aria-label="前のカテゴリ"
+    aria-disabled="true"
+    hidden
+  >
+    ←
+  </button>
+  <button
+    type="button"
+    class:list={["focus-ring", styles["arrow"], styles["arrow-next"]]}
+    data-carousel-next
+    data-element="「次のカテゴリ」ボタン" data-kind="操作" data-testid="site-home-featured-next"
+    aria-label="次のカテゴリ"
+    aria-disabled="false"
+    hidden
+  >
+    →
+  </button>
+</div>
+
+<script>
+  import { initFeaturedCarousel } from "./featured-carousel.js";
+
+  const carousel = document.querySelector<HTMLElement>("[data-featured-carousel]");
+  if (carousel) initFeaturedCarousel(carousel);
+</script>

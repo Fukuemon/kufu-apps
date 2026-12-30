@@ -1,0 +1,50 @@
+---
+import styles from "./FeaturedCategoryCard.module.css";
+
+export type Props = {
+  category: string;
+  count?: string;
+  title: string;
+  image?: string | undefined;
+  href: string;
+  /** カルーセルに置くときは "carousel" にする。浮かせず、画面に入る前から表示する。 */
+  variant?: "default" | "carousel";
+  "data-element"?: string;
+  "data-kind"?: "操作";
+  "data-testid"?: string;
+  "data-repeat"?: string;
+};
+
+const { category, count, title, image, href, variant = "default", ...markers } = Astro.props;
+
+const variantClass = {
+  default: undefined,
+  carousel: styles["in-carousel"],
+};
+---
+
+<a
+  data-reveal
+  href={href}
+  {...markers}
+  class:list={["focus-ring", styles["root"], variantClass[variant]]}
+>
+  <div
+    class={styles["media"]}
+    style={image ? `background-image: linear-gradient(var(--kufu-color-overlay-photo), var(--kufu-color-overlay-photo)), url(${image})` : undefined}
+  >
+  </div>
+  <div class={styles["body"]}>
+    <div class={styles["meta"]}>
+      <p class={styles["category"]}>{category}</p>
+      {
+        count ? (
+          <p class={styles["count"]}>{count}</p>
+        ) : null
+      }
+    </div>
+    <p class={styles["title"]}>
+      {title}
+    </p>
+  </div>
+</a>

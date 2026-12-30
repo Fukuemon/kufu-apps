@@ -19,9 +19,9 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 
 持つものは次のとおり。
 
-- `apps/corporate-site` の 3 つの route と、全ページに共通の layout
-- 掲載する内容のデータ（`src/content/`）と、一次情報の文書との対応
-- コーポレートサイトの中で閉じる UI。section の中か `components/common/` に置く。
+- `apps/corporate-site` の 3 つの主な route と 404 ページ、全ページに共通の layout
+- 掲載する内容のデータ（`src/features/` の `content.ts`、`src/domain/`、`src/infrastructure/`）と、一次情報の文書との対応
+- コーポレートサイトの中で閉じる UI。`src/features/` の中か、`src/shared/ui/` と `src/layouts/` に置く。
 - ブランドの表現の指針
 
 持たないものは次のとおり。
@@ -40,7 +40,8 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
   - 表示だけの UI は、`@kufu/ui` のコンポーネントを `client:*` なしで静的に描画する。
   - ADR: [corporate-site の island の方針](../../docs/adr/corporate-site-island-policy.md)
 - 画像、フォント、スクリプトは、性能予算を意識して管理する。
-- コンポーネントは `components/sections/<section>/` の 1 階層に並べ、各 section の公開面は `index.ts` の再輸出だけにする。
+- コンポーネントは、画面ごとの `features/<画面 ID>/` に置く。`site-home` の下は section ごとの `features/site-home/<section>/` に分け、`SiteHome.astro` が section を並べる。  
+  各画面の公開面は、`index.ts` の画面のコンポーネントの再輸出だけにする。
   - 層と依存の向き、共有へ移す条件は [context/codebase.md](../../context/codebase.md#app-の中の層) にある。
   - ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 - `src/styles/` のファイルの分け方は [context/codebase.md](../../context/codebase.md#スタイルのファイル) にある。
@@ -54,19 +55,20 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 3 つの route と、全ページに共通の layout で構成する。  
 ADR: [corporate-site の IA を 3 route にする](../../docs/adr/corporate-site-three-route-ia.md)
 
-| ページ         | route       | 主な section                                                                                                                                                                 |
-| -------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| トップ         | `/`         | hero（理念と事業の要約）、相談の内容、事業の紹介（販売と加工のジグザグの構成と、小規模工事の事例）、取扱製品の索引（写真のカードと 18 カテゴリ）、会社の情報、問い合わせの帯 |
-| 取扱製品       | `/products` | 18 カテゴリの詳細（索引のパネルと、カテゴリごとの全メーカーの一覧）、問い合わせの帯                                                                                          |
-| お問い合わせ   | `/contact`  | 連絡先（TEL、FAX、メール）と問い合わせフォーム                                                                                                                               |
-| 全ページに共通 | なし        | ヘッダー（ナビと CTA）と、サイトマップ付きのフッター                                                                                                                         |
+| ページ                 | route       | 主な section                                                                                                                                                                 |
+| ---------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| トップ                 | `/`         | hero（理念と事業の要約）、相談の内容、事業の紹介（販売と加工のジグザグの構成と、小規模工事の事例）、取扱製品の索引（写真のカードと 18 カテゴリ）、会社の情報、問い合わせの帯 |
+| 取扱製品               | `/products` | 18 カテゴリの詳細（索引のパネルと、カテゴリごとの全メーカーの一覧）、問い合わせの帯                                                                                          |
+| お問い合わせ           | `/contact`  | 連絡先（TEL、FAX、メール）と問い合わせフォーム                                                                                                                               |
+| ページが見つかりません | `/404`      | ページが見つからないことの案内と、トップ、取扱製品、お問い合わせへの導線                                                                                                     |
+| 全ページに共通         | なし        | ヘッダー（ナビと CTA）と、サイトマップ付きのフッター                                                                                                                         |
 
-- 画面ごとの要素、操作、幅による配置は、画面仕様書（[site-home](../../docs/screens/site/site-home.md)、[product-list](../../docs/screens/product/product-list.md)、[contact-info](../../docs/screens/contact/contact-info.md)）にある。
+- 画面ごとの要素、操作、幅による配置は、画面仕様書（[site-home](../../docs/screens/site/site-home.md)、[site-notfound](../../docs/screens/site/site-notfound.md)、[product-list](../../docs/screens/product/product-list.md)、[contact-info](../../docs/screens/contact/contact-info.md)）にある。
 - 事業の内容と会社の情報は、トップの section に入れ、単独の route を作らない。直接の導線は、トップの中のアンカーで提供する。
 - トップと取扱製品の末尾には、同じ形の問い合わせの帯（暗い面）を置く。帯は、見出し、リード、`/contact` へのボタン、電話の番号と受付時間を持ち、section の外でページが並べる。
 - 取扱製品の写真のカードは、自動では動かさない。矢印とスワイプで送り、端で止める。
 - コンテナの幅と横の余白は、全ページで 1440px と横の padding 56 に揃える。実装は 1 つの max-width と共通の padding にする。
-- 3 つの route それぞれに、desktop とモバイルの表示を用意する。
+- 各 route に、desktop とモバイルの表示を用意する。
   - hover、focus、フォームのエラーのような状態は `@kufu/ui` の規約に従って実装し、Storybook で確認する。
 - `/products` のカテゴリとメーカーの検索は、`q` の query parameter だけを状態の基準にする。
   - 最初の表示、再読込、共有した URL から検索の条件を戻す。入力の途中では履歴を増やさない。空の文字列では `q` を消す。
@@ -92,7 +94,7 @@ ADR: [corporate-site の IA を 3 route にする](../../docs/adr/corporate-site
 - 会社概要の一次の情報（社名、所在地、代表、連絡先）は、トップの会社の情報を基準にする。フッターなどは参照にとどめる。
 - アクセスと地図、沿革のうち決まっていないものは、placeholder で公開できる状態を保つ。
 - グローバルナビ（トップの section へのアンカーと、取扱製品、お問い合わせ）と、全ページに共通の問い合わせの CTA で、どのページからも `/contact` に着けるようにする。
-  - ナビの項目は `src/content/navigation.ts` が持ち、ヘッダーとフッターが読む。項目の追加と並べ替えは、このファイルだけを直す。
+  - ナビの項目は `src/layouts/navigation.ts` が持ち、ヘッダーとフッターが読む。項目の追加と並べ替えは、このファイルだけを直す。
 
 ナビゲーションの構造は次のとおり。
 
@@ -155,24 +157,25 @@ flowchart TD
 
 ### section の構成
 
-section と、その公開面、使うページの対応は次のとおり。  
-section の名前はドメインで付けるので、ページとの対応はディレクトリから読めず、この表で表す。  
+画面、section、使うページの対応は次のとおり。  
+画面の列は画面 ID で示す。section に分けない画面は、section のディレクトリを「なし」にする。  
+画面ごとの公開面は、`features/<画面 ID>/index.ts` が再輸出する画面のコンポーネントである。  
 ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-site-fvsa-layers.md)
 
-| section             | 公開面（`index.ts` が再輸出する） | 内部の presentation                                                                     | 使うページ  |
-| ------------------- | --------------------------------- | --------------------------------------------------------------------------------------- | ----------- |
-| `hero`              | `Hero.astro`                      | なし                                                                                    | `/`         |
-| `business`          | `BusinessSection.astro`           | `BusinessFeatureRow.astro`                                                              | `/`         |
-| `company`           | `CompanySection.astro`            | なし                                                                                    | `/`         |
-| `consultation`      | `ConsultationSection.astro`       | なし                                                                                    | `/`         |
-| `products-category` | `ProductsCategorySection.astro`   | `FeaturedCategoryCarousel.astro`、`FeaturedCategoryCard.astro`                          | `/`         |
-| `products-detail`   | `ProductsDetailSection.astro`     | `ProductsHero.astro`、`ProductsSidebarNav.astro`、`ProductsCategoryAccordionList.astro` | `/products` |
-| `contact`           | `ContactSection.astro`            | なし                                                                                    | `/contact`  |
+| 画面（公開するコンポーネント）                  | section のディレクトリ | section のコンポーネント        | 内部の presentation                                                                     | 使うページ  |
+| ----------------------------------------------- | ---------------------- | ------------------------------- | --------------------------------------------------------------------------------------- | ----------- |
+| `site-home`（`SiteHome.astro`）                 | `hero`                 | `Hero.astro`                    | なし                                                                                    | `/`         |
+| `site-home`                                     | `consultation`         | `ConsultationSection.astro`     | なし                                                                                    | `/`         |
+| `site-home`                                     | `business`             | `BusinessSection.astro`         | `BusinessFeatureRow.astro`                                                              | `/`         |
+| `site-home`                                     | `products-category`    | `ProductsCategorySection.astro` | `FeaturedCategoryCarousel.astro`、`FeaturedCategoryCard.astro`                          | `/`         |
+| `site-home`                                     | `company`              | `CompanySection.astro`          | なし                                                                                    | `/`         |
+| `product-list`（`ProductsDetailSection.astro`） | なし                   | `ProductsDetailSection.astro`   | `ProductsHero.astro`、`ProductsSidebarNav.astro`、`ProductsCategoryAccordionList.astro` | `/products` |
+| `contact-info`（`ContactSection.astro`）        | なし                   | `ContactSection.astro`          | なし                                                                                    | `/contact`  |
+| `site-notfound`（`NotFoundSection.astro`）      | なし                   | `NotFoundSection.astro`         | なし                                                                                    | `/404`      |
 
-- 複数の section かページで使う site のコンポーネントは、`components/common/` の直下に平らに置く。
+- 複数の機能か `site-home` の複数の section で使うコンポーネントは `src/shared/ui/` に、全ページの layout、ヘッダー、フッターと問い合わせの帯は `src/layouts/` に平らに置く。
   - 例は `BaseLayout`、`SiteHeader`、`SiteFooter`、`SectionHeading`、`ContactCtaLink`、`ContactBand`。
-- `products-category` は products のドメインのデータ（`productCategories` と `categoryMakers` の collection）を扱うが、載せる先は `/` である。
-  - ドメインと載せるページが一致しないので、ディレクトリはドメインで分け、ページとの対応はこの表で表す。
+- `products-category` は products のドメインのデータ（`productCategories` と `categoryMakers` の collection）を扱うが、載せる先はトップなので、`site-home` の下に置く。
 
 ### コンテンツの一次情報
 
@@ -183,8 +186,8 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 - `.ai-out/` は AI エージェントが取り込むための未追跡の作業場所で、一次情報にしない。
 - 取扱製品は、カテゴリ（18 区分）から、そのカテゴリの取扱メーカーの一覧へ進むモデルで示す。
   - 同じメーカーが複数のカテゴリに出ることは、取扱の範囲として認める。
-- コードが読むデータは Astro の Content Collection と `src/content/` に置き、一次情報から手で写して保つ。
-  - 写したデータには、元の一次情報のパスを書く（`src/content/source-references.ts`）。
+- コードが読むデータは、Astro の Content Collection（`src/infrastructure/`）、業務の事実（`src/domain/`）、画面の文言（`src/features/` の `content.ts`）に分けて置く。どれも一次情報から手で写して保つ。
+  - 写したデータには、元の一次情報のパスを書く（`src/domain/source-references.ts`）。
   - 食い違いは、pull request のレビューと表示の確認で見つける。
 - 18 カテゴリとメーカーの一覧は、`/` の索引と `/products` の両方に出るので、1 つのデータを両方のページが参照する。ページに直接書いて二重に管理しない。
 
@@ -199,7 +202,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 トークンの値、名前、使う場面は、デザインシステムが持つ。この文書には写さない。
 
 - 規則: [デザインシステムの文書](../../packages/ui/DESIGN.md)。色、文字、余白、角丸、動きの使う場面は、[トークンの文書](../../packages/ui/design/tokens.md) にある。
-- 値: `packages/ui/src/tokens/` の `primitive.css`、`semantic.css`、`theme.css`。暗い面の参照先は `surface-inverse.css` に、font-face の登録は `fonts.css` にある。
+- 値: `packages/ui/src/tokens/` の `primitive.json` と `semantic.json`。CSS の変数は、JSON から生成する `tokens.css` にある。暗い面の参照先は `surface-inverse.css` に、font-face の登録は `fonts.css` に、共有 CSS のエントリは `packages/ui/src/styles/global.css` にある。
 - コンポーネントの使い方: [コンポーネントの文書](../../packages/ui/design/components.md)
 - 層の分け方
   - ADR: [デザイントークンを、JSON を正とするプリミティブトークンとセマンティックトークンの 2 つの層で持ち、CSS を生成してコミットする](../../docs/adr/design-tokens-json-source.md)
@@ -216,7 +219,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 
 - 書体の読み込み
   - 読み込みは `@fontsource-variable/*`（可変フォント）を使う。日本語は unicode-range で分けたサブセットにし、すべての glyph を一度に読み込まない。`font-display: swap`（FOUT を許す）にする。
-  - `components/common/BaseLayout.astro` が `@kufu/ui/fonts.css?url` を preload と link で読み込み、フォントの配信を document の head の側で制御する。
+  - `layouts/BaseLayout.astro` が `@kufu/ui/fonts.css?url` を preload と link で読み込み、フォントの配信を document の head の側で制御する。
 - section の見出し: 見出しの上に、mono の番号と、見出しにない情報を持つ和文のラベル（sans）を並べる。見出しと同じ意味のラベルと、英字だけのラベルは置かない。
 - 使わない表現
   - 飾りの em-dash。区切りは `/` を使う。
@@ -245,21 +248,21 @@ sequenceDiagram
 
 ## Interface
 
-- route: `src/pages/index.astro`、`src/pages/products.astro`、`src/pages/contact.astro`
-- section: `src/components/sections/<section>/index.ts`
-- 共有の site のコンポーネント: `src/components/common/`
-- 内容のデータ: `src/content/` と `src/content.config.ts`。一次情報への参照は `src/content/source-references.ts`
+- route: `src/pages/index.astro`、`src/pages/products.astro`、`src/pages/contact.astro`、`src/pages/404.astro`
+- 画面: `src/features/<画面 ID>/index.ts`
+- 共有の site のコンポーネント: `src/shared/ui/`。layout、ヘッダー、フッター、問い合わせの帯: `src/layouts/`
+- 内容のデータ: 画面の文言は `src/features/` の `content.ts`、業務の事実は `src/domain/`、製品のデータと読み取りの関数は `src/infrastructure/`。collection の定義は `src/content.config.ts`、一次情報への参照は `src/domain/source-references.ts`
 - スタイルの entry: `src/styles/globals.css`
 - app の Storybook: `.storybook/`
 - E2E のための script: `build`、`preview`、`e2e:serve`。取り決めは [context/testing.md](../../context/testing.md#runtime-requirements) にある。
-- section の境界のチェック: `scripts/check-section-boundary.mjs`。`lint` に含まれる。
+- 層と境界のチェック: ルートの `vite.config.ts` の fvsa の lint の規則（[層と置き場](../../context/conventions/code-layers.md)）
 
 ## Verification
 
 次の観点で確認する。
 
 - `apps/corporate-site` をビルドできる。
-- Cloudflare Pages の preview deployment で、主なページを表示できる。
+- Cloudflare Workers の Preview で、主なページを表示できる。
 - 主なページと問い合わせへの導線を、Playwright で確認できる。
 - Astro のページに、不要な React の island と client directive が増えていない。
 
@@ -270,8 +273,8 @@ route をまたいだ到達を、E2E で確認する。
 ADR: [E2E のテストのコードを層に分けて書き、ページ単位の Page Object をやめる](../../docs/adr/e2e-test-code-layers.md)
 
 - 回遊: `/` から `/products` へ進み、カテゴリを検索し（URL に検索の条件が残る）、`/contact` に着く。
-- ナビゲーション: ヘッダーとフッターのリンクと、モバイルのナビの開閉から、各 route へ着ける。
-- JavaScript が無効のとき: JavaScript を無効にしても、3 つの route の主な内容が表示され、問い合わせ先へ着ける。
+- ナビゲーション: ヘッダーとフッターのリンクと、モバイルのナビの開閉から、各 route へ着ける。存在しないパス（404 ページ）から、`/`、`/products`、`/contact` へ着ける。
+- JavaScript が無効のとき: JavaScript を無効にしても、主な 3 つの route と 404 ページの内容が表示され、問い合わせ先へ着ける。
 
 問い合わせフォームの送信のジャーニーは、フォームを実装したときに足す。
 
@@ -279,6 +282,6 @@ ADR: [E2E のテストのコードを層に分けて書き、ページ単位の 
 
 ADR: [VRT の方針](../../docs/adr/visual-regression-testing-policy.md)
 
-- 3 つの route（`/`、`/products`、`/contact`）を、desktop と mobile の 2 つの幅で撮り、baseline との差分を検出する。
+- 4 つの route（`/`、`/products`、`/contact`、`/not-found`）を、desktop と mobile の 2 つの幅で撮り、baseline との差分を検出する。
 - app の Storybook の story も撮る。
 - 許す差分は 0（完全一致）から始め、差分が出たら CI を失敗させる。

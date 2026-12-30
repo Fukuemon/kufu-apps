@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 import {
+  productsCurrentIndexLinks,
+  productsEmphasizedIndexLinks,
   productsHeroCategoryLink,
   productsIndexToggle,
   productsSearchBox,
@@ -104,6 +106,26 @@ test.describe("取扱製品", () => {
       await expect(
         page.getByTestId("product-list-makers-materials-bolts"),
       ).toBeVisible();
+    });
+
+    test("検索を 0 件にした場合は索引に現在位置が無く、解除した場合は強調のある項目が現在位置に戻ること", async ({
+      page,
+    }) => {
+      await page.goto("/products#fans-blowers-industrial");
+      await expect(productsCurrentIndexLinks(page)).toHaveCount(1);
+
+      await productsSearchBox(page).fill("zzzz");
+
+      await expect(productsCurrentIndexLinks(page)).toHaveCount(0);
+      await expect(productsEmphasizedIndexLinks(page)).toHaveCount(1);
+
+      await productsSearchBox(page).fill("");
+
+      await expect(productsCurrentIndexLinks(page)).toHaveCount(1);
+      await expect(productsCurrentIndexLinks(page)).toHaveAttribute(
+        "data-current",
+        "true",
+      );
     });
 
     test("最初の画面のカテゴリ一覧を見るを押した場合、カテゴリの索引の検索が画面に入っていること", async ({

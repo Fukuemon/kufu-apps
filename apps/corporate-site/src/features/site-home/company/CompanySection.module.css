@@ -1,0 +1,206 @@
+/*
+ * トップの会社概要の見た目。幅 64rem 以上は、会社の情報と、代表の挨拶と地図を 2 列に並べる。
+ */
+
+.root {
+  border-color: var(--kufu-color-border);
+  border-bottom-width: 1px;
+  background-color: var(--kufu-color-surface-canvas);
+}
+
+.inner {
+  display: grid;
+  gap: var(--kufu-space-32);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-56) var(--kufu-space-20);
+}
+
+.intro {
+  display: grid;
+  gap: var(--kufu-space-40);
+}
+
+.philosophy {
+  display: grid;
+  gap: var(--kufu-space-16);
+}
+
+.eyebrow {
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-sans);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  font-weight: 500;
+}
+
+.statement {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-28-font-size);
+  line-height: 1.65;
+  font-weight: 600;
+}
+
+.accent {
+  color: var(--kufu-color-primary);
+}
+
+.philosophy-lead {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.columns {
+  display: grid;
+  gap: var(--kufu-space-40);
+}
+
+.profile {
+  display: grid;
+  align-content: flex-start;
+}
+
+.profile-head {
+  padding-bottom: var(--kufu-space-16);
+}
+
+.heading {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-28-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.rows {
+  display: grid;
+  border-color: var(--kufu-color-border);
+  border-bottom-width: 1px;
+}
+
+.details {
+  display: grid;
+  gap: var(--kufu-space-36);
+}
+
+.message {
+  display: grid;
+  gap: var(--kufu-space-20);
+  border-color: var(--kufu-color-border);
+  border-bottom-width: 1px;
+  padding-bottom: var(--kufu-space-36);
+}
+
+.greeting {
+  display: grid;
+  gap: var(--kufu-space-16);
+  max-width: 40.5rem;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.75;
+}
+
+.emphasis {
+  color: var(--kufu-color-text);
+  font-weight: 600;
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: var(--kufu-space-16);
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  width: var(--kufu-space-96);
+  height: var(--kufu-space-96);
+  border-width: 1px;
+  border-color: var(--kufu-color-border);
+  background-color: var(--kufu-color-surface);
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  letter-spacing: 0.16em;
+}
+
+.representative {
+  display: grid;
+  gap: var(--kufu-space-6);
+}
+
+.representative-name {
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+  font-weight: 600;
+}
+
+.representative-title {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  letter-spacing: 0.16em;
+}
+
+.access {
+  display: grid;
+  gap: var(--kufu-space-20);
+}
+
+.map {
+  width: 100%;
+  border-width: 1px;
+  border-color: var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  aspect-ratio: 16 / 10;
+}
+
+.address {
+  color: var(--kufu-color-text);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-space-28);
+}
+
+.tel {
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-space-28);
+  letter-spacing: 0.12em;
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    gap: var(--kufu-space-40);
+    padding-block: var(--kufu-space-80);
+  }
+
+  .philosophy {
+    max-width: 38.75rem;
+  }
+
+  .statement {
+    font-size: var(--kufu-text-heading-36-font-size);
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+
+  .columns {
+    grid-template-columns: 30rem 1fr;
+    gap: var(--kufu-space-56);
+  }
+}

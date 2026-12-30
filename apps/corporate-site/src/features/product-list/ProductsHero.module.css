@@ -1,0 +1,182 @@
+/*
+ * 取扱製品ページの最初の画面の見た目。幅 64rem 以上は 2 列にし、写真を右の画面の端まで広げる。
+ * 写真を広げるマスクは、app の共有の CSS の値を使う。
+ */
+
+.root {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--kufu-color-surface-canvas);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--kufu-space-40);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-48) var(--kufu-space-20);
+}
+
+.layout {
+  display: grid;
+  gap: var(--kufu-space-40);
+}
+
+.copy {
+  display: grid;
+  gap: var(--kufu-space-20);
+}
+
+.breadcrumb {
+  display: flex;
+  gap: var(--kufu-space-8);
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  letter-spacing: 0.12em;
+}
+
+.current {
+  color: var(--kufu-color-primary);
+}
+
+.title {
+  max-width: 38rem;
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-36-font-size);
+  line-height: 1.22;
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 37rem;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.85;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kufu-space-16);
+}
+
+.arrow {
+  font-family: var(--kufu-font-family-mono);
+}
+
+/* constraint: a の文字の色は app の共有の CSS が決めるので、ここに書かない */
+.secondary {
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 500;
+}
+
+.media {
+  position: relative;
+  min-height: 26.25rem;
+  overflow: hidden;
+  border: 1px solid var(--kufu-color-border);
+  background-color: var(--kufu-color-surface-media);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--kufu-color-overlay-photo);
+  background-image: linear-gradient(
+    var(--kufu-color-overlay-photo),
+    var(--kufu-color-overlay-photo)
+  );
+}
+
+.caption {
+  position: absolute;
+  bottom: var(--kufu-space-24);
+  left: var(--kufu-space-24);
+  background-color: var(--kufu-color-overlay-panel);
+  padding: var(--kufu-space-12) var(--kufu-space-16);
+}
+
+.caption-title {
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+  font-weight: 600;
+}
+
+.caption-sub {
+  margin-top: var(--kufu-space-4);
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    gap: var(--kufu-space-64);
+    padding-block: var(--kufu-space-64);
+  }
+
+  .title {
+    font-size: var(--kufu-text-display-48-font-size);
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+
+  .layout {
+    grid-template-columns: 38.125rem 1fr;
+    align-items: center;
+    min-height: 28rem;
+  }
+
+  /* constraint: 写真をコピーの列より右にだけ置き、リードの背面に掛けない。
+     left は、.inner の左右の余白、.layout の 1 列目の幅と列の間の和である。どれかを変えたら合わせる */
+  .media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(50% - 50vw);
+    left: calc(3.5rem + 38.125rem + 2.5rem);
+    z-index: -1;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 0.9;
+    mask-image: var(--hero-bleed-mask);
+  }
+
+  .overlay,
+  .caption {
+    display: none;
+  }
+}

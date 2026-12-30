@@ -42,11 +42,11 @@
 
 - 出典: [BCD Design によるコンポーネントの分類](https://qiita.com/misuken/items/19f9f603ab165e228fe1)
 
-| 分類   | 置くもの                                                 | 配置先                                |
-| ------ | -------------------------------------------------------- | ------------------------------------- |
-| Base   | ドメインも場面も持たないコンポーネント                   | `packages/ui/src/base/<名前>/`        |
-| Case   | 場面を持ち、ドメインを持たないコンポーネント             | `packages/ui/src/case/<名前>/`        |
-| Domain | corporate-site の section と、app の共通のコンポーネント | `apps/corporate-site/src/components/` |
+| 分類   | 置くもの                                                 | 配置先                                                                                                        |
+| ------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Base   | ドメインも場面も持たないコンポーネント                   | `packages/ui/src/base/<名前>/`                                                                                |
+| Case   | 場面を持ち、ドメインを持たないコンポーネント             | `packages/ui/src/case/<名前>/`                                                                                |
+| Domain | corporate-site の section と、app の共通のコンポーネント | `apps/corporate-site/src/features/`、`apps/corporate-site/src/shared/ui/`、`apps/corporate-site/src/layouts/` |
 
 - `packages/ui` には、Base と Case だけを置く。Domain のコンポーネントは、今と同じく app に置く。
 - 最初に置くコンポーネントは、次のとおり。
@@ -76,13 +76,13 @@
 
 ### 5. `packages/ui` の exports は、名前で書いた 3 つにする
 
-| エントリ      | 指すファイル           | 使う側                            |
-| ------------- | ---------------------- | --------------------------------- |
-| `.`           | `src/index.ts`         | コンポーネントを import する app  |
-| `./theme.css` | `src/tokens/theme.css` | Tailwind CSS の entry を持つ app  |
-| `./fonts.css` | `src/tokens/fonts.css` | document の head で書体を読む app |
+| エントリ       | 指すファイル            | 使う側                            |
+| -------------- | ----------------------- | --------------------------------- |
+| `.`            | `src/index.ts`          | コンポーネントを import する app  |
+| `./global.css` | `src/styles/global.css` | トークンと共有の CSS を読む app   |
+| `./fonts.css`  | `src/tokens/fonts.css`  | document の head で書体を読む app |
 
-- Tailwind CSS を外すときに、`./theme.css` を、トークンと共有の CSS をまとめた `./global.css` に替える。エントリの数は 3 つのままにする。
+- Tailwind CSS を外したときに、`./theme.css` から、トークンと共有の CSS をまとめた `./global.css` へ切り替えた。エントリの数は 3 つのままにする。
   - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](styling-css-modules.md)
 - ワイルドカードのエントリ（`./components/*`、`./hooks/*`、`./lib/*`）と、`./components`、`./hooks`、`./lib`、`./lib/utils` を消す。
 - `package.json` の `imports`（`#components/*` など）を消し、相対パスで import する。

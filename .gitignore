@@ -15,8 +15,18 @@ test-results/
 __pycache__/
 *.pyc
 storybook-static
+packages/ui/generated/
+apps/corporate-site/generated/
 .storybook-pages
 .vrt
+.wrangler/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
 
 
 # APM dependencies

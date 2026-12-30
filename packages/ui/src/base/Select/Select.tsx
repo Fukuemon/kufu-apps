@@ -1,6 +1,8 @@
+import { clsx } from "clsx";
 import type * as React from "react";
 
 import { useFormFieldControl } from "../FormField/FormFieldContext.js";
+import styles from "./Select.module.css";
 
 type SelectProps = Omit<
   React.ComponentProps<"select">,
@@ -15,9 +17,9 @@ type SelectProps = Omit<
 function Select({ children, ...props }: SelectProps) {
   const control = useFormFieldControl(props);
   return (
-    <span data-slot="select" className="relative inline-grid w-full">
+    <span data-slot="select" className={styles["root"]}>
       <select
-        className="peer h-12 w-full min-w-0 appearance-none rounded-lg border border-field bg-transparent py-3.5 pr-10 pl-3.5 text-body-dense leading-5 text-text transition-colors enabled:not-aria-invalid:hover:border-text focus-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-danger [&:has(option[value='']:checked)]:text-text-secondary"
+        className={clsx(styles["control"], "focus-ring")}
         {...props}
         {...control}
       >
@@ -31,7 +33,7 @@ function Select({ children, ...props }: SelectProps) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-text-secondary peer-disabled:opacity-50"
+        className={styles["icon"]}
       >
         <path d="m6 9 6 6 6-6" />
       </svg>

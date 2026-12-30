@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import styles from "./ProductsCategoryAccordionList.module.css";
+
+export type Props = {
+  categoryGroups: {
+    eyebrow: string;
+    title: string;
+    items: {
+      category: CollectionEntry<"productCategories">;
+      makers: CollectionEntry<"categoryMakers">;
+    }[];
+  }[];
+};
+
+const { categoryGroups } = Astro.props;
+---
+
+<div
+  id="products-category-groups"
+  class={styles["root"]}
+>
+  <p class={styles["empty"]} hidden data-products-empty data-element="カテゴリとメーカーが無いことの文">
+    該当するカテゴリ・メーカーが見つかりませんでした。検索条件を変えてお試しください。
+  </p>
+  {
+    categoryGroups.map((group) => (
+      <div class={styles["group"]} data-products-group>
+        <div class={styles["heading"]} data-group-heading>
+          <p class={styles["eyebrow"]}>
+            {group.eyebrow}
+          </p>
+          <h3 class={styles["title"]}>
+            {group.title}
+          </h3>
+        </div>
+        {group.items.map(({ category, makers }) => (
+          <article
+            id={category.id}
+            data-reveal
+            class={styles["category"]}
+            data-testid={`product-list-category-${category.id}`}
+            data-repeat={category.id}
+            data-category-item
+            data-category-name={category.data.name}
+          >
+            <details class={styles["accordion"]} open>
+              <summary class:list={["focus-ring", styles["summary"]]} data-element="カテゴリの見出し" data-kind="操作" data-testid={`product-list-heading-${category.id}`} data-repeat={category.id}>
+                <span class={styles["number"]}>
+                  {String(category.data.order).padStart(2, "0")}
+                </span>
+                <span class={styles["label"]}>
+                  <span class={styles["name"]}>
+                    {category.data.name}
+                  </span>
+                  <span class={styles["count"]}>
+                    取扱メーカー {makers.data.makers.length}社
+                  </span>
+                </span>
+                <span class={styles["icon"]} aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div class={styles["panel"]}>
+                <ul
+                  class={styles["makers"]}
+                  data-element="メーカーの一覧"
+                  data-testid={`product-list-makers-${category.id}`}
+                  data-repeat={category.id}
+                  data-maker-list
+                >
+                  {makers.data.makers.map((maker) => (
+                    <li
+                      class={styles["maker"]}
+                      data-maker={maker}
+                    >
+                      {maker}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          </article>
+        ))}
+      </div>
+    ))
+  }
+</div>

@@ -46,6 +46,7 @@ const SITE = "apps/corporate-site/src";
 /** 0 件の状態を作るための、どのカテゴリの名前にもメーカーの名前にも当たらない語。 */
 const NO_MATCH_QUERY = "該当しない検索語";
 
+/** 狭い画面で閉じた索引を必要なら開いたうえで、該当しない検索語を入力し 0 件表示の状態を作る。 */
 const searchNoMatch = async (page: Page) => {
   const input = page.getByTestId("product-list-search");
   // constraint: 幅の狭い画面では索引が閉じているので、利用者と同じように見出しを押して開く
@@ -61,7 +62,7 @@ export const SCREENS: readonly ScreenTarget[] = [
     spec: "site/site-layout.md",
     // constraint: ヘッダーとフッターは全ての画面で同じなので、画像が最も小さくなる画面で撮る
     path: "/contact",
-    route: `${SITE}/components/common/BaseLayout.astro`,
+    route: `${SITE}/layouts/BaseLayout.astro`,
     states: [{ stateId: "initial" }],
   },
   {
@@ -70,6 +71,14 @@ export const SCREENS: readonly ScreenTarget[] = [
     path: "/",
     html: "index.html",
     route: `${SITE}/pages/index.astro`,
+    states: [{ stateId: "initial" }],
+  },
+  {
+    id: "site-notfound",
+    spec: "site/site-notfound.md",
+    path: "/not-found",
+    html: "404.html",
+    route: `${SITE}/pages/404.astro`,
     states: [{ stateId: "initial" }],
   },
   {

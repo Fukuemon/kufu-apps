@@ -1,4 +1,3 @@
-import { clsx } from "clsx";
 import type * as React from "react";
 
 import {
@@ -27,10 +26,7 @@ function LinkButton({
       data-disabled={disabled ? "" : undefined}
       aria-disabled={disabled}
       tabIndex={disabled ? -1 : props.tabIndex}
-      className={clsx(
-        buttonClassName({ variant, size }),
-        disabled && "pointer-events-none opacity-50",
-      )}
+      className={buttonClassName({ variant, size })}
       {...props}
     />
   );

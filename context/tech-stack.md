@@ -25,6 +25,8 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 - pnpm workspace: package を管理する。
 - Astro: コーポレートサイトの framework として使う。
 - TypeScript: 言語として使う。
+- stylelint: `*.module.css` の書き方を確認する。設定はルートの `stylelint.config.mjs` にある。
+- cmk（`@css-modules-kit/codegen`）: `*.module.css` から class 名の型を作る。`packages/ui` と corporate-site で使う。
 - Vite+（`vite-plus`）: 同梱の oxfmt で整形し、同梱の oxlint で lint を掛ける。設定はルートの `vite.config.ts` の `fmt` と `lint` にある。
   - 型を使う規則は、`lint.options.typeAware` で掛ける。
   - Markdown も整形の対象にする。
@@ -36,15 +38,23 @@ Node.js のバージョンは、`mise.toml` に書いてある。
   - Storybook は、`@storybook/addon-vitest` の peer が Vitest の範囲を決めるので、vite-plus を上げるときに合わせて上げる。
 - Storybook: `packages/ui` と、app の presentation のコンポーネントのレビューに使う。
 - Playwright: E2E と、route の VRT（`toHaveScreenshot`）に使う。E2E の workspace（`e2e/`、`@kufu/e2e`）で管理し、バージョンは `e2e/package.json` にある。
+  - 次のバージョンは同じ値にそろえる。
+    - `e2e/package.json` の `@playwright/test`
+    - `packages/ui/package.json` の `playwright`
+    - `.github/workflows/ci.yml` の Playwright の image
+  - ADR: [エビデンスを、Playwright の録画と字幕で撮る](../docs/adr/capture-evidence-with-playwright.md)
 - storycap-testrun と reg-cli: Storybook の story を撮影して比べる。
 - knip: 使っていないコードと export を検出する。ルートで管理する。
 - dependency-cruiser: 依存を解析する。ルートで管理する。
-- Tailwind CSS v4 と `@tailwindcss/vite`: スタイリングに使う。
+- CSS Modules: `packages/ui` と app のコンポーネントのスタイリングに使う。
+  - ADR: [画面とコンポーネントの見た目を CSS Modules で書き、Tailwind CSS を外す](../docs/adr/styling-css-modules.md)
 - clsx: `packages/ui` のコンポーネントの class の組み立てに使う。コンポーネントは、React とネイティブの HTML の要素で書く。
   - ADR: [packages/ui のコンポーネントをネイティブの要素と clsx で書く](../docs/adr/ui-components-native-elements.md)
 - `@astrojs/react`: React のコンポーネントを Astro で描画する。使い方は [codebase.md](codebase.md#react-island-の境界) にある。
 - lefthook: Git のフックからチェックを実行する。
 - textlint: Markdown の文章をチェックする。
+- Terraform: `infra/` の Cloudflare 基盤をコードで管理する。provider のバージョンは `infra/*/.terraform.lock.hcl` に固定する。
+- Wrangler: `apps/corporate-site` の Cloudflare Workers への配信と Preview に使う。バージョンは `apps/corporate-site/package.json` にある。
 
 使う前に先に決めておく候補は次のとおり。
 
@@ -59,8 +69,10 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 役割は次のとおり。
 
 - `pnpm dev`: すべての app を起動する。コーポレートサイトだけなら `pnpm dev:corporate` を使う。
+  - 開発サーバーのショートカットを使うときと、エージェントから起動するときは、`pnpm --filter @kufu/corporate-site dev:astro` を使う。このコマンドは class 名の型を監視しない。
+  - エージェントから起動すると、Astro のサーバーはバックグラウンドで動き、起動のコマンドとは別に残る。停止するときは `pnpm --filter @kufu/corporate-site exec astro dev stop` を実行する。
 - `pnpm build`: `build` の script を持つ workspace をビルドする。今は corporate-site だけが持つ。
-- `pnpm check`: ルートの `vp check` で全体の整形と lint を確認し、続けて `pnpm -r check` で workspace ごとのチェックを実行する。自動の修正は `pnpm check:fix`（`vp check --fix`）を使う。
+- `pnpm check`: corporate-site の `astro sync` の後に、ルートの `vp check` で全体の整形と lint を確認し、続けて `pnpm -r check` で workspace ごとのチェックを実行する。自動の修正は `pnpm check:fix`（`astro sync` の後に `vp check --fix`）を使う。
 - `pnpm typecheck`: 型をチェックする。
 - `pnpm test`: unit test を実行する。
 - `pnpm e2e`: E2E を実行する。`@kufu/e2e` の `e2e` の script を呼ぶ。デフォルトの対象は corporate-site である。
@@ -70,6 +82,9 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 - `pnpm vrt:route`: route の VRT を Playwright の公式の container で実行する。baseline の撮り直しは `pnpm vrt:route:update` を使う。
 - `pnpm knip && pnpm depcruise`: リポジトリの健全さをチェックする。
 - `pnpm check:specs`: close した issue の spec が残っていないかを確認する。実行の時期は [conventions.md](conventions.md#チェックの実行点) にある。
+- `pnpm infra:check`: `infra/` の書式（`terraform fmt -check`）と構文（`terraform validate`）を credential なしで確認する。
+- `pnpm infra:init` / `pnpm infra:plan` / `pnpm infra:apply`: `infra/cloudflare/` に対して Terraform を実行する。
+- `pnpm infra:bootstrap:init` / `pnpm infra:bootstrap:apply`: 初回に手元で `infra/bootstrap/`（state 用の R2 バケット）を実行する。
 - 依存の追加: `pnpm --filter @kufu/<module> add <package>` を使う。
 
 テストのコマンドの使い分けは [testing.md](testing.md) にある。

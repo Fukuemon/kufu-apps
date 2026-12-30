@@ -39,7 +39,7 @@ story 側と route 側の 2 系統がある。方針の基準は [VRT の ADR](d
 | 系統  | 撮影対象                              | 撮影                          | 実行             |
 | ----- | ------------------------------------- | ----------------------------- | ---------------- |
 | story | Storybook の全 story (fixture は除く) | `@storycap-testrun`           | `pnpm vrt:story` |
-| route | 3 route × desktop / mobile = 6 枚     | Playwright `toHaveScreenshot` | `pnpm vrt:route` |
+| route | 4 route × desktop / mobile = 8 枚     | Playwright `toHaveScreenshot` | `pnpm vrt:route` |
 
 baseline はどちらもリポジトリで Git 管理し、**CI (ubuntu-latest / amd64) で撮った画像を正とする**。ホストとはフォント描画が違うため、ローカル実行では差分が出る。撮り直しは `ci.yml` の `workflow_dispatch` から行い、artifact の PNG を commit する。
 
@@ -68,7 +68,9 @@ route 側と違って container で撮らない。`@storybook/addon-vitest` が�
 
 撮影を安定させるために次の手当てを置いている。
 
-- **幅は固定し、高さは最小にする** (1280x10)。`fullPage` が内容の高さまで伸ばすので余白が残らない。幅を固定するのは、内容に合わせると `w-full` のコンポーネントが潰れるため
+- **幅は 1280px に固定し、高さは story の内容に合わせる**。幅を固定するのは、内容に合わせると横幅いっぱいのコンポーネントが潰れるため
+  - `packages/ui`（`@storycap-testrun/browser`）は viewport を `1280x2000` にし、`body` の `min-height: 100vh` を `0` にして `body` を 1 回で撮る。viewport の高さが内容より小さいと分割スクロール結合になり、下端の二重写りと `:hover` の誤発火が起きるため
+  - `apps/corporate-site`（`@storycap-testrun/node`）は `1280x10` のまま `fullPage` で内容の高さまで伸ばす
 - 高さを viewport から算出する story (`calc(100vh - ...)`) は `parameters.vrt.viewport` で上書きする
 - 撮影時だけスクロールバーとキャレットを CSS で隠す。どちらも画像の端で揺れる
 - `CompanySection` は撮影対象から外している (`parameters.screenshot.skip`)。並列実行時にページの load 状態が完了せず撮影が終わらない。原因は未特定で、#51 で扱う
@@ -85,7 +87,7 @@ Playwright の baseline はファイル名に platform を含み、macOS で撮�
 - **image tag は `e2e/package.json` の `@playwright/test` の版から導出する**。二重管理だとブラウザ版だけ取り残される
 - **アーキテクチャも固定する**。CI の runner は amd64 で、arm64 で撮った画像とは一致しない (測ると 6 枚中 2 枚が変わった)
 - container 内でホストとは別に `pnpm install` をやり直す。`node_modules` は名前付き volume に隔離する。掃除は `docker volume ls | grep kufu-e2e` から `docker volume rm`
-- `pnpm vrt:route` を経由しない実行は skip される。6 件すべての実行を JSON レポートで確認する
+- `pnpm vrt:route` を経由しない実行は skip される。8 件すべての実行を JSON レポートで確認する
 
 **Linux ホストでの注意**: container は root でリポジトリを read-write に bind mount する。生成物が root 所有で残り、以降のホスト実行が失敗しうる。
 

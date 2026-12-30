@@ -1,42 +1,35 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import styles from "./token-pages.module.css";
 
 <Meta title="トークン/余白と角丸" />
 
 # 余白と角丸
 
-使う場面は、トークンの文書（`packages/ui/design/tokens.md`）の「レイアウト、角丸、影、動き」にある。値は `src/tokens/theme.css` と `src/tokens/primitive.css` にある。
+使う場面は、トークンの文書（`packages/ui/design/tokens.md`）の「レイアウト、角丸、影、動き」にある。値は `src/tokens/semantic.json` と `src/tokens/primitive.json` にある。
 
 ## 余白
 
-余白は Tailwind のデフォルトの段（1 段 4px）で書く（`SPACING-SCALE`）。
+余白は `--kufu-space-<px>` のセマンティックトークン（4px を基準にした段）で書く（`SPACING-SCALE`）。
 
-<div className="sb-unstyled grid gap-2">
-  {[2, 4, 6, 8].map((step) => (
-    <div className="flex items-center gap-4" key={step}>
-      <code className="w-16 text-caption">{`gap-${step}`}</code>
-      <span className="h-4 bg-primary" style={{ width: `${step * 4}px` }} />
-      <span className="text-caption text-text-secondary">{`${step * 4}px`}</span>
+<div className={`sb-unstyled ${styles["list"]}`}>
+  {[8, 16, 24, 32].map((px) => (
+    <div className={styles["row"]} key={px}>
+      <code className={styles["space-name"]}>{`--kufu-space-${px}`}</code>
+      <span className={styles["space-bar"]} style={{ width: `${px}px` }} />
+      <span className={styles["note"]}>{`${px}px`}</span>
     </div>
   ))}
 </div>
 
 ## 角丸
 
-<div className="sb-unstyled flex flex-wrap gap-6">
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-4 border border-field bg-surface" />
-    <code className="text-caption">rounded-4</code>
+<div className={`sb-unstyled ${styles["swatch-list"]}`}>
+  <div className={styles["swatch"]}>
+    <div className={styles["radius-4"]} />
+    <code className={styles["caption"]}>--kufu-radius-4</code>
   </div>
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-8 border border-field bg-surface" />
-    <code className="text-caption">rounded-8</code>
-  </div>
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-lg border border-field bg-surface" />
-    <code className="text-caption">rounded-lg</code>
-  </div>
-  <div className="grid justify-items-center gap-2">
-    <div className="size-16 rounded-md border border-field bg-surface" />
-    <code className="text-caption">rounded-md</code>
+  <div className={styles["swatch"]}>
+    <div className={styles["radius-8"]} />
+    <code className={styles["caption"]}>--kufu-radius-8</code>
   </div>
 </div>

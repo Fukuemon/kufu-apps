@@ -34,9 +34,9 @@
 ### 2. Turborepo を外し、ルートのコマンドを buddy に合わせる
 
 - ルートのコマンドは、`pnpm check`、`pnpm typecheck`、`pnpm test`、`pnpm build` にする。
-  - `pnpm check` は、ルートの `vp check` でリポジトリの全体を整形と lint で確認し、続けて `pnpm -r check` を実行する。
+  - `pnpm check` は、corporate-site の `astro sync` の後に、ルートの `vp check` でリポジトリの全体を整形と lint で確認する。続けて `pnpm -r check` を実行する。
   - `pnpm typecheck`、`pnpm test`、`pnpm build` は、`pnpm -r` で workspace の同じ名前の script を実行する。
-  - 整形と lint の自動の修正は、`pnpm check:fix`（`vp check --fix`）で実行する。
+  - 整形と lint の自動の修正は、`pnpm check:fix` で実行する。`pnpm check:fix` は、`astro sync` の後に `vp check --fix` を実行する。
 - workspace は、自分に要る script だけを持つ。`check` は、その workspace だけのチェックがある workspace が持つ。
   - buddy は workspace ごとに `vp check` を実行する。このリポジトリは、ルートのスクリプトと `e2e/` も確認するために、ルートで 1 回実行する。
 - タスクのキャッシュは持たない。workspace が 3 つで、キャッシュで縮む時間が小さいためである。
@@ -58,7 +58,7 @@
 - Node.js と apm のバージョンは `mise.toml` で、pnpm のバージョンは `packageManager` で固定する。`vp env` と `vp install` は使わない。
   - buddy は pnpm のバージョンを `mise.toml` にも書く。2 か所に書くと片方だけを上げる誤りが起きるので、合わせない。
 - TypeScript は 6 のままにする。7 に上げるのは、`astro check` が TypeScript 7 で動くようになったときにする。
-- knip、dependency-cruiser、`check-section-boundary.mjs`、`check-token-usage.mjs`、textlint、commitlint は変えない。
+- knip、dependency-cruiser、textlint、commitlint は変えない。
   - buddy は knip と dependency-cruiser を使っていない。外す理由がないので、残す。
 
 ### 6. app の最初の scaffold は、公式の create のコマンドを優先する

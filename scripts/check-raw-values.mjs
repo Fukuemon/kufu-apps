@@ -58,6 +58,7 @@ for (let i = 2; i < process.argv.length; i++) {
 const basePrefixes = prefixes.length ? prefixes : BASE_PREFIXES;
 const excluded = (excludes.length ? excludes : EXCLUDES).map((p) => resolve(p));
 
+/** 正規表現のメタ文字をバックスラッシュでエスケープする。 */
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const patterns = [
   // 直前が英数字、&（文字参照）、.（private のフィールド）なら色にしない。_ はユーティリティのクラスの値の区切り（0_2px_8px_#000、#fff_0%）なので、前後にあっても色にする
@@ -76,10 +77,11 @@ const patterns = [
   })),
 ];
 
+/** 絶対パスが除外対象ディレクトリまたはその配下に含まれるかを返す。 */
 const isExcluded = (abs) =>
   excluded.some((e) => abs === e || abs.startsWith(e + sep));
 
-// 読めないパス（壊れたシンボリックリンクを含む）は、読めなかったファイルを通ったことにしないよう、終了コード 2 で止める
+/** パスの `statSync` を実行し、壊れたシンボリックリンク等で読めない場合は、読めなかったファイルを通ったことにしないよう、終了コード 2 で止める。 */
 const statOrExit = (p) => {
   try {
     return statSync(p);
@@ -90,6 +92,7 @@ const statOrExit = (p) => {
 };
 
 const files = [];
+/** 指定パス配下から除外対象・`node_modules`・ドット始まりを除き、対象拡張子のファイルを `files` へ収集する。 */
 const collect = (p) => {
   const abs = resolve(p);
   if (isExcluded(abs)) return;
@@ -105,15 +108,18 @@ const collect = (p) => {
 };
 for (const p of paths.length ? paths : TARGETS) collect(p);
 
+/** 改行を残したままコメント範囲の文字を空白に置き換え、行番号を維持する。 */
 const blank = (s) => s.replace(/[^\n]/g, " ");
-// 閉じる印の後ろの位置を返す。閉じていないコメントは、ファイルの終わりまで続く。行のコメントは改行を残す
+/** `from` 以降で `marker` が閉じる位置を返す。閉じていない場合は末尾位置を返し、行コメントでは改行を残す。 */
 const close = (text, marker, from, includeMarker = true) => {
   const at = text.indexOf(marker, from);
   if (at === -1) return text.length;
   return includeMarker ? at + marker.length : at;
 };
-// コメントを空白に置き換える。改行は残し、行の番号をずらさない
-// 引用符の中は文字列なので、コメントの印があってもそのまま残す。' と " の文字列は行末で閉じたものとして扱う
+/**
+ * 文字列リテラルやテンプレート式を残したまま、コメントを改行保持の空白に置き換える。
+ * `'` と `"` の文字列は行末で閉じたものとして扱う。
+ */
 const stripComments = (text, lineComments) => {
   let out = "";
   let quote = null;

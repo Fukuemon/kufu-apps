@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { clsx } from "clsx";
 
 import { expect, userEvent, within } from "storybook/test";
 
 import { LinkButton } from "./LinkButton.js";
+import storyFrame from "../../test/story-frame.module.css";
 import { expectTargetSize } from "../../test/target-size.js";
 
 const meta = {
@@ -19,6 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  /** 標準リンクボタンのタップ領域が最小サイズ基準を満たすことを検証する。 */
   play: async ({ canvasElement }) => {
     await expectTargetSize(within(canvasElement).getByRole("link"));
   },
@@ -38,8 +41,9 @@ export const LongLabel: Story = {
 };
 
 export const Cta: Story = {
+  /** リンク用途の CTA バリアント 3 サイズ（`cta-sm`・`cta-lg`・`cta-hero`）を並べて描画する。 */
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className={storyFrame["wrap-md"]}>
       <LinkButton href="#" variant="cta" size="cta-sm">
         cta-sm
       </LinkButton>
@@ -51,6 +55,7 @@ export const Cta: Story = {
       </LinkButton>
     </div>
   ),
+  /** 描画したすべての CTA リンクボタンがタップ領域の最小サイズ基準を満たすことを検証する。 */
   play: async ({ canvasElement }) => {
     for (const link of within(canvasElement).getAllByRole("link")) {
       await expectTargetSize(link);
@@ -60,6 +65,7 @@ export const Cta: Story = {
 
 // Tab キーでフォーカスした状態。focus-ring の表示を、VRT で見る。
 export const Focused: Story = {
+  /** Tab キーでフォーカスを当て、transition 完了（400ms）後の focus-ring 状態を整える。 */
   play: async ({ canvasElement }) => {
     await userEvent.tab();
     await expect(within(canvasElement).getByRole("link")).toHaveFocus();
@@ -70,11 +76,13 @@ export const Focused: Story = {
 
 // 暗い面（.surface-inverse）の上でフォーカスした状態。黄の影が暗い面で見分けられることを、VRT で見る。
 export const FocusedOnInverse: Story = {
+  /** 暗い面（`.surface-inverse`）上に CTA リンクボタンを配置して描画する。 */
   render: (args) => (
-    <div className="surface-inverse bg-surface-canvas p-8">
+    <div className={clsx("surface-inverse", storyFrame["inverse-stage"])}>
       <LinkButton {...args} variant="cta" />
     </div>
   ),
+  /** Tab キーで暗い面上のリンクボタンへフォーカスを当て、transition 完了まで 400ms 待つ。 */
   play: async ({ canvasElement }) => {
     await userEvent.tab();
     await expect(within(canvasElement).getByRole("link")).toHaveFocus();
@@ -85,7 +93,7 @@ export const FocusedOnInverse: Story = {
 // 押している状態。storybook-addon-pseudo-states で :active の見た目を出す。
 export const Active: Story = {
   parameters: { pseudo: { active: true } },
-  // 表示の transition が終わるのを待つ
+  /** `:active` の表示 transition が終わるまで 400ms 待つ。 */
   play: async () => {
     await new Promise((resolve) => setTimeout(resolve, 400));
   },
@@ -94,7 +102,7 @@ export const Active: Story = {
 // マウスを乗せた状態。storybook-addon-pseudo-states で :hover の見た目を出す。
 export const Hover: Story = {
   parameters: { pseudo: { hover: true } },
-  // 表示の transition が終わるのを待つ
+  /** `:hover` の表示 transition が終わるまで 400ms 待つ。 */
   play: async () => {
     await new Promise((resolve) => setTimeout(resolve, 400));
   },

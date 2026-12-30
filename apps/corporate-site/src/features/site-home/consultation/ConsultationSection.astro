@@ -1,0 +1,76 @@
+---
+import SectionHeading from "../../../shared/ui/SectionHeading.astro";
+import { consultationContent } from "./content.js";
+import styles from "./ConsultationSection.module.css";
+
+export type Props = {
+  number: string;
+};
+
+const { number } = Astro.props;
+---
+
+<section
+  id="consultation"
+  data-reveal
+  class={styles["root"]}
+  data-element="相談の内容" data-testid="site-home-consultation"
+>
+  <div class={styles["inner"]}>
+    <SectionHeading
+      number={number}
+      eyebrow={consultationContent.heading.eyebrow}
+      title={consultationContent.heading.title}
+      description={consultationContent.heading.description}
+    />
+
+    <div class={styles["columns"]}>
+      <div class={styles["cases"]}>
+        {
+          consultationContent.cases.map((item) => (
+            <article data-reveal class={styles["case"]}>
+              <p class={styles["case-title"]}>
+                {item.title}
+              </p>
+              <p class={styles["case-description"]}>
+                {item.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <aside data-element="相談から納品まで" class={styles["flow"]}>
+        <div class={styles["flow-head"]}>
+          <h3 class={styles["flow-title"]}>
+            {consultationContent.flowHeading.title}
+          </h3>
+          <span class={styles["flow-count"]}>
+            {consultationContent.flowHeading.count}
+          </span>
+        </div>
+        <ol class={styles["steps"]}>
+          {
+            consultationContent.flow.map((item) => (
+              <li class={styles["step"]}>
+                <span class={styles["marker"]} aria-hidden="true">
+                  <span class={styles["node"]}>
+                    {item.step}
+                  </span>
+                </span>
+                <div class={styles["step-body"]}>
+                  <p class={styles["step-title"]}>
+                    {item.title}
+                  </p>
+                  <p class={styles["step-description"]}>
+                    {item.description}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>

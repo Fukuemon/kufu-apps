@@ -4,6 +4,7 @@
 
 - [コードベースの構造](codebase.md) — app と package の境界、app の中の層と依存の向き、island の規約、状態の置き場、共有へ移す条件、Edge API の共通の契約。コードから読み取れる構造は書かない
 - [コードと文書の規約](conventions.md) — 命名、Storybook の title、デザインの制作物の置き場、共有の設定とルートのタスク、チェックの実行点、スタイリングの書き方、チェックの除外。lint で検出できる規則は書かない（draft）
+- [層と置き場](conventions/code-layers.md) — corporate-site の層の置き場、組み立ての場所、層の責務と import してよい向き、lint の規則に渡す値（draft）
 - [業務の知識](domain.md) — コーポレートサイト、app、package、island、セマンティックトークンの用語と、コードの識別子との対応。状態と不変条件を持つ概念は未定（draft）
 - [基盤と運用](operations.md) — 環境ごとの用途、Cloudflare に任せること、kufu-infra へ渡す取り決め、問い合わせフォームが基盤に求めるもの、公開の条件、観測点、シークレットの置き場（draft）
 - [技術スタック](tech-stack.md) — 採用しているツールの役割とバージョンの所在、先に決めておく採用の候補、ルートのコマンド、ツールを上げるときの確認、新しい app の作り始め。バージョンそのものと選んだ理由は書かない（draft）

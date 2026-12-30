@@ -1,0 +1,54 @@
+/* 短い文字の印。.root に、色の意味（.tone-*）と大きさ（.size-*）を 1 つずつ足して使う。 */
+
+.root {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kufu-space-4);
+  width: fit-content;
+  overflow: hidden;
+  white-space: nowrap;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.15s;
+}
+
+.tone-default {
+  background-color: var(--kufu-color-primary);
+  color: var(--kufu-color-text-inverse);
+}
+
+.tone-required {
+  background-color: var(--kufu-color-primary-tint);
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  letter-spacing: 0.08em;
+}
+
+.tone-optional {
+  background-color: var(--kufu-color-text-secondary-tint);
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  letter-spacing: 0.08em;
+}
+
+.size-default {
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: var(--kufu-radius-4);
+  padding: var(--kufu-space-6) var(--kufu-space-12);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.size-sm {
+  height: auto;
+  border-width: 0;
+  border-radius: var(--kufu-radius-4);
+  padding: var(--kufu-space-2) var(--kufu-space-6);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 1.4;
+  font-weight: 600;
+}

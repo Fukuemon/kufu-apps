@@ -11,6 +11,12 @@ import {
 } from "../../selectors/contact-band.ts";
 import { footerLink, homeCategoryLinks } from "../../selectors/home.ts";
 import {
+  notFoundContactLink,
+  notFoundHeading,
+  notFoundHomeLink,
+  notFoundProductsLink,
+} from "../../selectors/not-found.ts";
+import {
   productsCategoryArticles,
   productsCategoryLinks,
   productsText,
@@ -221,6 +227,123 @@ test.describe("お問い合わせ", () => {
         "href",
         "tel:0794926465",
       );
+    });
+  });
+});
+
+test.describe("404 ページ", () => {
+  test.describe("表示", () => {
+    test("存在しないパスを開いた場合、HTTP 404 で共通レイアウトと案内と各リンクが出ること", async ({
+      page,
+    }) => {
+      const response = await page.goto("/does-not-exist");
+
+      expect(response?.status()).toBe(404);
+      await expect(page).toHaveTitle(
+        "ページが見つかりません | 有限会社フクウラ",
+      );
+      await expect(page.getByTestId("site-layout-header")).toBeVisible();
+      await expect(page.getByTestId("site-layout-footer")).toBeVisible();
+      await expect(page.getByTestId("site-notfound-content")).toBeVisible();
+      await expect(notFoundHeading(page)).toHaveText(
+        "お探しのページは見つかりませんでした。",
+      );
+      await expect(page.getByTestId("site-notfound-content")).toContainText(
+        "URLが変更されたか、ページが削除された可能性があります。URLをご確認のうえ、トップページまたは下記の案内よりお進みください。",
+      );
+      await expect(notFoundHomeLink(page)).toHaveAttribute("href", "/");
+      await expect(notFoundProductsLink(page)).toHaveAttribute(
+        "href",
+        "/products",
+      );
+      await expect(notFoundContactLink(page)).toHaveAttribute(
+        "href",
+        "/contact",
+      );
+      // ヘッダーの既存ナビ項目のいずれにも現在ページ表示が付かないこと
+      for (const testId of [
+        "site-layout-nav-home",
+        "site-layout-nav-business",
+        "site-layout-nav-products",
+        "site-layout-nav-company",
+      ] as const) {
+        await expect(page.getByTestId(testId)).not.toHaveAttribute(
+          "aria-current",
+          "page",
+        );
+      }
+    });
+
+    test("深い階層の存在しないパスを開いた場合、HTTP 404 で案内が出ること", async ({
+      page,
+    }) => {
+      const response = await page.goto("/unknown/nested?foo=bar");
+
+      expect(response?.status()).toBe(404);
+      await expect(page.getByTestId("site-notfound-content")).toBeVisible();
+      await expect(notFoundHeading(page)).toHaveText(
+        "お探しのページは見つかりませんでした。",
+      );
+    });
+
+    test.describe("デスクトップの幅", () => {
+      test.use({ viewport: { width: 1280, height: 800 } });
+
+      test("開いた場合、横方向のオーバーフローが無いこと", async ({ page }) => {
+        await page.goto("/does-not-exist");
+        await expect(page.getByTestId("site-notfound-content")).toBeVisible();
+
+        const hasOverflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth,
+        );
+        expect(hasOverflow).toBe(false);
+      });
+    });
+
+    test.describe("狭いモバイルの幅（320px）", () => {
+      test.use({ viewport: { width: 320, height: 900 } });
+
+      test("開いた場合、横方向のオーバーフローが無いこと", async ({ page }) => {
+        await page.goto("/does-not-exist");
+        await expect(page.getByTestId("site-notfound-content")).toBeVisible();
+
+        const hasOverflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth,
+        );
+        expect(hasOverflow).toBe(false);
+      });
+    });
+
+    test.describe("モバイルの幅", () => {
+      test.use({ viewport: { width: 390, height: 900 } });
+
+      test("開いた場合、案内リンクの押せる高さが 44px 以上で、横方向のオーバーフローが無いこと", async ({
+        page,
+      }) => {
+        await page.goto("/does-not-exist");
+
+        for (const link of [
+          notFoundHomeLink(page),
+          notFoundProductsLink(page),
+          notFoundContactLink(page),
+        ]) {
+          await expect(link).toBeVisible();
+          // 押せる高さは要素の状態で表せないので、描画した箱を読んで比べる
+          const box = await link.boundingBox();
+          expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+        }
+
+        const hasOverflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth,
+        );
+        expect(hasOverflow).toBe(false);
+      });
     });
   });
 });

@@ -12,7 +12,7 @@
 - domain には、会社の情報、連絡先と受付時間、製品の分類のような業務の事実を、使う機能が 1 つでも置く。
 - shared には、業務の知識を持たず、複数の機能か、`site-home` の複数の section が使うコンポーネントを置く。
 - 組み立ての場所は、`pages/`、`layouts/`、`content.config.ts` にする。
-  - `layouts/` には、全ページに共通の layout、ヘッダー、フッター、ナビの項目と、複数のページの末尾に置く問い合わせの帯を置く。
+  - `layouts/` には、全ページに共通の layout、ヘッダー、フッター、ナビの項目と、複数のページの末尾に置く問い合わせの帯を置く。帯の文言を持つ `contact-band-content.ts` と、フッターの文言を持つ `footer-content.ts` も置く。
 - 層の向き、機能の間の import、層の外への配置、ページから機能の内部のコンポーネントへの import は、fvsa の lint の規則を oxlint で実行して止める。境界を調べる独自のスクリプトは持たない。
 - `packages/ui` は対象に含めない。
 - story の題は `Sections/<Section>/<Component>` と `Common/<Component>` を使い、層と画面の名前を入れない。`<Section>` は、`product-list` では `ProductsDetail`、`contact-info` では `Contact` にする。
@@ -50,6 +50,12 @@
   - `index.ts` が、画面のコンポーネントだけを再輸出すること。
   - `site-home` の下のディレクトリに `index.ts` を置かないこと。
   - ページが、`site-home` の下のディレクトリの `content.ts` を import しないこと。
+  - ページが、機能の `index.ts` と `content.ts` のほかの `.ts` を import しないこと。
+  - `layouts/` が `pages/` を import しないこと。
+  - `layouts/` が、機能の `index.ts` と、機能の中の `.ts` を import しないこと。
+    - 例外は、story が画面の `content.ts` を import すること。今の `ContactBand.stories.ts` が当てはまる。
+  - `pages/` と `layouts/` が、機能の中の `.astro` を `import type` で読み込まないこと。
+  - `site-home` の下のテストが、親と兄弟のディレクトリを import しないこと。
 - **受け入れた制約:** 規則は lint を実行した場所からのパスで置き場を決めるので、リポジトリのルートから実行する。ほかの場所から実行すると、違反があっても指摘が出ない。
 
 ## 見直す条件

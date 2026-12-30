@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+
+import ContactCtaLink from "../../../shared/ui/ContactCtaLink.astro";
+import heroImage from "../../../assets/corporate-hero-industrial.png";
+import { heroContent, servicePillars } from "./content.js";
+import styles from "./Hero.module.css";
+---
+
+<section
+  class={styles["root"]}
+  data-element="最初の画面" data-testid="site-home-hero"
+>
+  <div
+    class={styles["inner"]}
+  >
+    <div class={styles["copy"]}>
+      <h1 data-element="ページのタイトル" class={styles["title"]}>
+        {heroContent.titleLines.map((line) => <span class={styles["title-line"]}>{line}</span>)}
+      </h1>
+      <p class={styles["lead"]}>
+        {heroContent.lead.split("\n").map((line) => (
+          <>
+            {line}
+            <br />
+          </>
+        ))}
+      </p>
+    </div>
+
+    <div class={styles["actions"]}>
+      <ContactCtaLink
+        href={heroContent.primaryCta.href}
+        size="hero"
+        data-element="最初の画面のお見積り・お問い合わせへのリンク" data-kind="操作" data-testid="site-home-hero-contact"
+      >
+        {heroContent.primaryCta.label}
+        <span class={styles["arrow"]} aria-hidden="true">→</span>
+      </ContactCtaLink>
+      <a
+        class:list={["focus-ring", styles["secondary"]]}
+        href={heroContent.secondaryCta.href}
+        data-element="取扱製品を見るリンク" data-kind="操作" data-testid="site-home-hero-products"
+      >
+        {heroContent.secondaryCta.label}
+      </a>
+    </div>
+
+    <div class={styles["media"]}>
+      <Image
+        src={heroImage}
+        alt={heroContent.imageAlt}
+        width={860}
+        height={459}
+        widths={[430, 860, 1290]}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+        class={styles["image"]}
+      />
+      <div class={styles["overlay"]} aria-hidden="true"></div>
+      <p
+        class={styles["caption"]}
+      >
+        {
+          heroContent.mediaCaptionLines.map((line, index) => (
+            <>
+              <span class={index === 0 ? styles["caption-main"] : styles["caption-sub"]}>{line}</span>
+              {index < heroContent.mediaCaptionLines.length - 1 ? <br /> : null}
+            </>
+          ))
+        }
+      </p>
+    </div>
+
+    <div class={styles["pillars"]} data-element="3 本の柱">
+      {
+        servicePillars.map((pillar) => (
+          <div class={styles["pillar"]}>
+            <p class={styles["pillar-title"]}>
+              {pillar.title}
+            </p>
+            <p class={styles["pillar-lead"]}>
+              {pillar.lead}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

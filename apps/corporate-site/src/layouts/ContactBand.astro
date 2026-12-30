@@ -1,0 +1,56 @@
+---
+import ContactCtaLink from "../shared/ui/ContactCtaLink.astro";
+import { contactBandContent } from "./contact-band-content.js";
+import { contactInfo } from "../domain/contact.js";
+import styles from "./ContactBand.module.css";
+
+export type Props = {
+  title: string;
+  lead: string;
+  "data-testid": string;
+};
+
+const { title, lead, "data-testid": testId } = Astro.props;
+---
+
+<section class:list={["surface-inverse", styles["root"]]} data-element="問い合わせの帯" data-testid={testId}>
+  <div class={styles["inner"]}>
+    <div class={styles["copy"]}>
+      <h2 class={styles["title"]}>
+        {title}
+      </h2>
+      <p class={styles["lead"]}>
+        {lead}
+      </p>
+    </div>
+    <div class={styles["actions"]}>
+      <ContactCtaLink
+        href={contactBandContent.cta.href}
+        size="lg"
+        data-element="帯のお見積り・お問い合わせへのリンク"
+        data-kind="操作"
+        data-testid={`${testId}-contact`}
+      >
+        {contactBandContent.cta.label}{" "}
+        <span class={styles["arrow"]} aria-hidden="true">→</span>
+      </ContactCtaLink>
+      <a
+        class:list={["focus-ring", styles["tel"]]}
+        href={contactInfo.telHref}
+        data-element="帯の電話のリンク"
+        data-kind="操作"
+        data-testid={`${testId}-tel`}
+      >
+        <span class={styles["tel-label"]}>
+          {contactBandContent.telLabel}
+        </span>
+        <span class={styles["tel-number"]}>
+          {contactInfo.tel}
+        </span>
+        <span class={styles["tel-hours"]}>
+          {contactBandContent.hours}
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

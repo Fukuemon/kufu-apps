@@ -1,0 +1,78 @@
+---
+import SectionHeading from "../../../shared/ui/SectionHeading.astro";
+import BusinessFeatureRow from "./BusinessFeatureRow.astro";
+import machiningImage from "../../../assets/corporate-machining-service.png";
+import supplyImage from "../../../assets/corporate-products-supply.png";
+import type { ImageMetadata } from "astro";
+import { businessContent } from "./content.js";
+import styles from "./BusinessSection.module.css";
+
+export type Props = {
+  number: string;
+};
+
+const { number } = Astro.props;
+const featureImages: Record<(typeof businessContent.features)[number]["id"], ImageMetadata> = {
+  sales: supplyImage,
+  machining: machiningImage,
+};
+// FB の原本では、小規模工事の事例を別作・特注対応のパネルの直後に同じ形で置いている
+const panels = [businessContent.customOrder, businessContent.smallWorks];
+---
+
+<section
+  id="business"
+  data-reveal
+  class={styles["root"]}
+  data-element="事業の紹介" data-testid="site-home-business"
+>
+  <div class={styles["inner"]}>
+    <SectionHeading
+      number={number}
+      eyebrow={businessContent.heading.eyebrow}
+      title={businessContent.heading.title}
+      description={businessContent.heading.description}
+    />
+
+    <div class={styles["rows"]}>
+      {
+        businessContent.features.map((feature) => (
+          <BusinessFeatureRow
+            number={feature.number}
+            title={feature.title}
+            description={feature.description}
+            items={[...feature.items]}
+            mediaLabel={feature.mediaLabel}
+            mediaCaption={feature.mediaCaption}
+            mediaPosition={feature.mediaPosition}
+            image={featureImages[feature.id]}
+          />
+        ))
+      }
+    </div>
+
+    <div class={styles["panels"]} data-element="別作と小規模工事の事例">
+      {
+        panels.map((panel) => (
+          <div data-reveal class={styles["panel"]}>
+            <div class={styles["panel-head"]}>
+              <p class={styles["panel-title"]}>
+                {panel.title}
+              </p>
+            </div>
+            <div class={styles["panel-items"]}>
+              {panel.items.map((item) => (
+                <div class={styles["panel-item"]}>
+                  <span class={styles["panel-marker"]} aria-hidden="true"></span>
+                  <p class={styles["panel-text"]}>
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

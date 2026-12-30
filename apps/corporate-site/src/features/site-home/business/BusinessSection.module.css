@@ -1,0 +1,110 @@
+/*
+ * トップの事業の紹介の見た目。.panel は、別作と小規模工事の事例の枠である。
+ */
+
+.root {
+  border-color: var(--kufu-color-border);
+  border-bottom-width: 1px;
+  background-color: var(--kufu-color-surface);
+}
+
+.inner {
+  display: grid;
+  gap: var(--kufu-space-64);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-56) var(--kufu-space-20);
+}
+
+.rows {
+  display: grid;
+}
+
+.panels {
+  display: grid;
+  gap: var(--kufu-space-24);
+}
+
+.panel {
+  display: grid;
+  border-width: 1px;
+  border-color: var(--kufu-color-border);
+  background-color: var(--kufu-color-surface);
+  box-shadow: inset 0 0 0 1px var(--kufu-color-primary-hairline);
+}
+
+.panel-head {
+  border-color: var(--kufu-color-border);
+  border-bottom-width: 1px;
+  padding: var(--kufu-space-20);
+}
+
+.panel-title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-20-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+.panel-items {
+  display: grid;
+  gap: var(--kufu-space-12) var(--kufu-space-28);
+  padding: var(--kufu-space-24) var(--kufu-space-20);
+}
+
+.panel-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kufu-space-10);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.5;
+}
+
+.panel-marker {
+  flex-shrink: 0;
+  width: var(--kufu-space-14);
+  height: var(--kufu-space-2);
+  margin-top: calc(0.5lh - 1px);
+  background-color: var(--kufu-color-primary);
+}
+
+.panel-text {
+  min-width: 0;
+  color: var(--kufu-color-text);
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    gap: var(--kufu-space-80);
+    padding-block: var(--kufu-space-80);
+  }
+
+  .panel {
+    grid-template-columns: 13.125rem 1fr;
+  }
+
+  .panel-head {
+    border-bottom-width: 0;
+    border-right-width: 1px;
+    padding: var(--kufu-space-24) var(--kufu-space-28);
+  }
+
+  .panel-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: var(--kufu-space-28);
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+}

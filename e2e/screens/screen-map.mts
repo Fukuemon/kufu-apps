@@ -28,8 +28,13 @@ type Element = {
 
 type Region = { elements: Element[]; testids: Set<string> };
 
+/** 構成要素一覧と testid 集合が空の領域オブジェクトを作る。 */
 const emptyRegion = (): Region => ({ elements: [], testids: new Set() });
 
+/**
+ * HTML の DOM ツリーを再帰走査し、`<main>` 内外に分けて `data-element` と `data-testid` を収集する。
+ * `data-repeat` の無い重複や testid 末尾の不一致は例外を投げる。
+ */
 function collect(
   node: DefaultTreeAdapterTypes.Node,
   regions: { main: Region; layout: Region },
@@ -81,12 +86,14 @@ function collect(
   }
 }
 
+/** ビルド済み HTML 文字列を解析し、画面領域と共通レイアウト領域の構成要素一覧を返す。 */
 function readPage(html: string): { main: Region; layout: Region } {
   const regions = { main: emptyRegion(), layout: emptyRegion() };
   collect(parse(html), regions, false, undefined);
   return regions;
 }
 
+/** サイトをビルドして各画面の HTML から対応表を組み立て、仕様書側の構成要素との欠落を検査する。 */
 function buildMap(): unknown {
   try {
     execFileSync("pnpm", ["--filter", APP.workspace, "build"], {

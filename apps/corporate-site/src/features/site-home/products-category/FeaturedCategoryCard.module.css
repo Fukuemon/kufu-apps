@@ -1,0 +1,79 @@
+/*
+ * 取扱製品カテゴリの写真のカードの見た目。hover で浮かせて、写真を拡大する。
+ * カルーセルに置くカードは、浮かせず、画面に入る前から表示する。
+ * a の文字の色は app の共有の CSS が決めるので、.root には書かない。
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  background-color: var(--kufu-color-surface);
+  transition:
+    opacity var(--kufu-motion-slow) var(--kufu-ease),
+    transform var(--kufu-motion-fast) var(--kufu-ease),
+    border-color var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+.root:hover {
+  border-color: var(--kufu-color-primary);
+  transform: translateY(-0.35rem);
+}
+
+/* constraint: 共有の CSS の [data-reveal] の初期非表示（詳細度 0,2,0）より強くする。下げると、ビルドの並び順でカードが消える */
+.root.in-carousel[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.media {
+  height: 9.375rem;
+  background-color: var(--kufu-color-surface-subtle);
+  background-position: center;
+  background-size: cover;
+  background-blend-mode: multiply;
+  transition: transform var(--kufu-motion-medium) var(--kufu-ease);
+}
+
+.root:hover .media {
+  transform: scale(1.04);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kufu-space-8);
+  padding: var(--kufu-space-14) var(--kufu-space-16) var(--kufu-space-16);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* constraint: 件数の有無で行の高さがずれないように、カテゴリの番号と件数の行の高さを同じ 1rem にする */
+.category {
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-space-16);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}
+
+.count {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-space-16);
+}
+
+.title {
+  color: var(--kufu-color-text);
+  font-size: var(--kufu-text-heading-16-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+}

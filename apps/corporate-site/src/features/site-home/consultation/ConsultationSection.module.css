@@ -1,0 +1,197 @@
+/*
+ * トップの相談の内容の見た目。.flow は相談から納品までの流れの枠で、幅 48rem 以上はスクロールに追従する。
+ * 流れの番号は、次の番号があるときだけ、下に線を引いてつなぐ。
+ */
+
+.root {
+  border-color: var(--kufu-color-border);
+  border-bottom-width: 1px;
+  background-color: var(--kufu-color-surface);
+}
+
+.inner {
+  display: grid;
+  gap: var(--kufu-space-40);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-56) var(--kufu-space-20);
+}
+
+.columns {
+  display: grid;
+  gap: var(--kufu-space-32);
+}
+
+.cases {
+  display: grid;
+  align-content: flex-start;
+}
+
+.case {
+  display: grid;
+  gap: var(--kufu-space-8);
+  border-color: var(--kufu-color-border);
+  border-top-width: 1px;
+  padding-block: var(--kufu-space-24);
+}
+
+.case:last-child {
+  border-bottom-width: 1px;
+}
+
+.case-title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-17-font-size);
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.case-description {
+  max-width: 42.5rem;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 1.8;
+}
+
+.flow {
+  position: relative;
+  display: grid;
+  align-content: flex-start;
+  border-width: 1px;
+  border-color: var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  background-color: var(--kufu-color-surface-subtle);
+}
+
+.flow-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--kufu-space-16);
+  border-color: var(--kufu-color-border);
+  border-bottom-width: 1px;
+  padding: var(--kufu-space-20);
+}
+
+.flow-title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-24-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.flow-count {
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.steps {
+  display: grid;
+  padding: var(--kufu-space-24) var(--kufu-space-20);
+  list-style-type: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: var(--kufu-space-16);
+  padding-bottom: var(--kufu-space-28);
+}
+
+.step:last-child {
+  padding-bottom: 0;
+}
+
+.marker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.step:not(:last-child) .marker::after {
+  position: absolute;
+  top: var(--kufu-space-36);
+  bottom: calc(-1 * var(--kufu-space-28));
+  left: 50%;
+  width: 2px;
+  background: var(--kufu-color-primary-connector);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kufu-space-36);
+  height: var(--kufu-space-36);
+  border: 1px solid var(--kufu-color-primary);
+  border-radius: 50%;
+  background: var(--kufu-color-surface-canvas);
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-text-eyebrow-line-height);
+  font-weight: 600;
+}
+
+.step-body {
+  display: grid;
+  gap: var(--kufu-space-6);
+  padding-top: var(--kufu-space-4);
+}
+
+.step-title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-16-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.step-description {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 1.75;
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    gap: var(--kufu-space-48);
+    padding-block: var(--kufu-space-72);
+  }
+
+  .flow {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .flow-head,
+  .steps {
+    padding-inline: var(--kufu-space-24);
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    align-items: flex-start;
+    gap: var(--kufu-space-48);
+  }
+}

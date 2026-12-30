@@ -1,0 +1,61 @@
+/*
+ * packages/ui の story でコンポーネントを囲む枠の見た目。
+ * 製品コードのコンポーネントからは読み込まない。
+ */
+
+.wrap-sm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kufu-space-8);
+}
+
+.wrap-md {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kufu-space-12);
+}
+
+.inverse-stage {
+  background-color: var(--kufu-color-surface-canvas);
+  padding: var(--kufu-space-32);
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
+.max-w-2xl {
+  max-width: 42rem;
+}
+
+.bottom-space {
+  padding-bottom: var(--kufu-space-16);
+}
+
+.width-72 {
+  width: 18rem;
+}
+
+.divider-stack {
+  display: grid;
+  max-width: 28rem;
+  gap: var(--kufu-space-16);
+}
+
+.divider-text {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+}
+
+.divider-row {
+  display: flex;
+  height: var(--kufu-space-48);
+  align-items: center;
+  gap: var(--kufu-space-16);
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+}

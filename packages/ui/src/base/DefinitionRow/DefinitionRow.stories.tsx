@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { DefinitionRow } from "./DefinitionRow.js";
+import storyFrame from "../../test/story-frame.module.css";
 
 const meta = {
   title: "コンポーネント/Base/DefinitionRow",
@@ -11,7 +12,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <dl className="max-w-2xl">
+      <dl className={storyFrame["max-w-2xl"]}>
         <Story />
       </dl>
     ),
@@ -27,6 +28,7 @@ export const Default: Story = {
 };
 
 export const MultipleRows: Story = {
+  /** 既定レイアウトで複数の定義行を縦に並べて描画する。 */
   render: () => (
     <>
       <DefinitionRow term="Status">Ready</DefinitionRow>
@@ -37,6 +39,7 @@ export const MultipleRows: Story = {
 };
 
 export const Compact: Story = {
+  /** `compact` レイアウト（見出し幅 6.5rem）で複数の定義行を描画する。 */
   render: () => (
     <>
       <DefinitionRow layout="compact" term="Status">

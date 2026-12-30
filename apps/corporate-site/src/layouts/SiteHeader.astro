@@ -1,0 +1,143 @@
+---
+import { Image } from "astro:assets";
+
+import ContactCtaLink from "../shared/ui/ContactCtaLink.astro";
+import fukuuraMark from "../assets/fukuura-mark.png";
+import { companyProfile } from "../domain/company.js";
+import { headerContactCta, headerNavItems } from "./navigation.js";
+import styles from "./SiteHeader.module.css";
+
+export type Props = {
+  currentPath: string;
+};
+
+const { currentPath } = Astro.props;
+/** ページ内アンカーを除き、`href` が表示中のパスと一致するかを返す。 */
+const isCurrent = (href: string) => !href.includes("#") && currentPath === href;
+---
+
+<header
+  class={styles["root"]}
+  data-element="ヘッダー" data-testid="site-layout-header"
+>
+  <div
+    class={styles["bar"]}
+  >
+    <a class:list={["focus-ring", styles["brand"]]} href="/">
+      <Image
+        src={fukuuraMark}
+        alt=""
+        width={34}
+        height={29}
+        densities={[2, 3]}
+        loading="eager"
+        class={styles["brand-mark"]}
+      />
+      <span class={styles["brand-text"]}>
+        <span class={styles["brand-name"]}>
+          {companyProfile.name}
+        </span>
+        <span
+          class={styles["brand-roman"]}
+        >
+          {companyProfile.nameRoman}
+        </span>
+      </span>
+    </a>
+
+    <button
+      class:list={["focus-ring", styles["toggle"]]}
+      type="button"
+      aria-label="ナビゲーションを開く"
+      aria-controls="site-nav-menu"
+      aria-expanded="false"
+      data-element="「ナビゲーションを開く」ボタン" data-kind="操作" data-testid="site-layout-nav-toggle"
+    >
+      <span class={styles["toggle-line"]} aria-hidden="true"></span>
+      <span class={styles["toggle-line"]} aria-hidden="true"></span>
+    </button>
+
+    <nav
+      id="site-nav-menu"
+      class={styles["menu"]}
+      aria-label="サイトナビゲーション"
+      data-open="false"
+      data-element="全体のナビゲーション" data-testid="site-layout-nav" data-element-top
+    >
+      {
+        headerNavItems.map((item) => (
+          <a
+            class:list={["focus-ring", styles["link"], item.isPage && styles["link-page"]]}
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+            data-element={item.element}
+            data-kind="操作"
+            data-testid={item.testId}
+          >
+            <span class={styles["label"]}>
+              {item.label}
+              {item.isPage && (
+                <span class={styles["page-icon"]} aria-hidden="true">
+                  ↗
+                </span>
+              )}
+            </span>
+          </a>
+        ))
+      }
+      <ContactCtaLink
+        href={headerContactCta.href}
+        size="sm"
+        data-element={headerContactCta.element}
+        data-kind="操作"
+        data-testid={headerContactCta.testId}
+      >
+        {headerContactCta.label}{" "}
+        <span class={styles["arrow"]} aria-hidden="true">→</span>
+      </ContactCtaLink>
+    </nav>
+  </div>
+  <div class={styles["divider"]} aria-hidden="true"></div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '[aria-controls="site-nav-menu"]',
+  );
+  const menu = document.getElementById("site-nav-menu");
+
+  if (toggle && menu) {
+    /** モバイルのナビゲーションメニューを閉じ、トグルボタンの `aria-expanded` と `aria-label` を閉じた状態に戻す。 */
+    const close = () => {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "ナビゲーションを開く");
+      menu.dataset["open"] = "false";
+    };
+
+    /** モバイルのナビゲーションメニューを開き、トグルボタンの `aria-expanded` と `aria-label` を開いた状態にする。 */
+    const open = () => {
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "ナビゲーションを閉じる");
+      menu.dataset["open"] = "true";
+    };
+
+    toggle.addEventListener("click", () => {
+      if (toggle.getAttribute("aria-expanded") === "true") {
+        close();
+        return;
+      }
+
+      open();
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", close);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        close();
+      }
+    });
+  }
+</script>

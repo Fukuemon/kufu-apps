@@ -52,26 +52,59 @@ testid の形と付け方は、[画面仕様書の規約](docs/screens/rules.md#
 
 トークン、コンポーネント、デザインシステムの文書、カタログのページは、同じ変更で直す。書き方の規則は、スキル write-design-system と [DESIGN.md](packages/ui/DESIGN.md) にある。
 
-文書は `packages/ui/DESIGN.md` と `packages/ui/design/` にある。トークンの 3 つの層は `packages/ui/src/tokens/` にある。
+文書は `packages/ui/DESIGN.md` と `packages/ui/design/` にある。
 
-トークンの 3 つの層と、暗い面（`.surface-inverse`）のファイル `surface-inverse.css` は、`packages/ui/src/tokens/` にある。
+トークンは `packages/ui/src/tokens/` にある。
 
-コントラスト、色の値、原則に反するユーティリティのチェックは、次のコマンドで流す。`pnpm check` と CI も、このコマンドを流す。
+- `primitive.json` と `semantic.json`: プリミティブトークンとセマンティックトークンの値。値はここで直す。
+- `tokens.css`: 2 つの JSON から生成する CSS。手で直さない。
+- `surface-inverse.css`: 暗い面（`.surface-inverse`）のセマンティックトークン。手で書く。
+
+共有の CSS は `packages/ui/src/styles/` にあり、手で書く。
+
+- `global.css`: `@kufu/ui/global.css` のエントリ。`@layer theme, base, components, utilities;` の順を明示し、`tokens.css`、`surface-inverse.css`、`reset.css`、`shared.css` を読み込む。
+- `reset.css`: 要素の初期化。Tailwind CSS の preflight を写したもので、`@layer base` に置く。
+- `shared.css`: 見出しの折り返し（`@layer base`）、フォーカスの表示（`focus-ring`、`@layer utilities`）、動きを減らす設定での止め方（`@layer utilities`）。
+
+JSON を直したら、次のコマンドで `tokens.css` を作り直し、JSON と同じコミットに入れる。
+
+```sh
+pnpm build:tokens
+```
+
+生成した CSS と JSON の食い違い、コントラスト、色の値、デザインシステムの原則のチェックは、次のコマンドで流す。`pnpm check` と CI も、このコマンドを流す。
 
 ```sh
 pnpm check:design
 ```
 
-`check:design` は、次の 4 つを順に流す。
+`check:design` は、次を順に流す。
 
+- `pnpm build:tokens --check`: `tokens.css` が JSON から生成した内容と一致するか
 - `node scripts/check-contrast.mjs`: 通常の面のセマンティックトークンの組のコントラスト
-- `node scripts/check-contrast.mjs --root .surface-inverse <3 つのファイル>`: 暗い面の組のコントラスト
+- `node scripts/check-contrast.mjs --root .surface-inverse <tokens.css と surface-inverse.css>`: 暗い面の組のコントラスト
 - `node scripts/check-raw-values.mjs`: corporate-site と `packages/ui` のコードの、色の値とプリミティブトークンの名前
-- `node scripts/check-utilities.mjs --doc packages/ui/DESIGN.md`: コードの、原則に反するユーティリティ。今の規則は `TEXT-MIN-SIZE`、`FOCUS-ONE`、`MOTION-REDUCE`
+- `node scripts/check-design-rules.mjs --doc packages/ui/DESIGN.md`: `*.module.css` 以外のコードの `FOCUS-ONE` と `MOTION-REDUCE`。`DESIGN.md` の原則 ID も確認する
 
-`check-utilities.mjs` の規則を直したら、`pnpm test` でテスト（`scripts/check-utilities.test.mjs`）も流す。
+`check-design-rules.mjs` や `stylelint.config.mjs` の規則を直したら、`pnpm test` も流す。テストは `scripts/check-design-rules.test.mjs` と `scripts/lint/stylelint-config.test.mjs` にある。
 
 チェックから外している組と理由は、[packages/ui/design/tokens.md](packages/ui/design/tokens.md) にある。
+
+`*.module.css` の書き方は、次のコマンドで確認する。`pnpm check` と CI も、このコマンドを流す。
+
+```sh
+pnpm check:css
+```
+
+規則は [stylelint.config.mjs](stylelint.config.mjs) にある。行を外すときは、`/* stylelint-disable-next-line <規則名> -- <理由> */` のように理由を書く。
+
+Safari などに向けた接頭辞は、ビルド時に付く。開発サーバーでは接頭辞が付かない。`*.module.css` には接頭辞なしの宣言だけを書く。`-webkit-font-smoothing` のように、接頭辞なしのプロパティが存在しないものは、そのまま書く。corporate-site の対象ブラウザは、[astro.config.mjs](apps/corporate-site/astro.config.mjs) の `vite.build.cssTarget` にある。
+
+`packages/ui` と corporate-site の class の名前の型は、cmk（`@css-modules-kit/codegen`）がそれぞれの `generated/` に作る。型のファイルはコミットしない。
+
+- `pnpm typecheck` は、型を作り直してから型を確認する。`.module.css` に無い class の名前を書くと失敗する。
+- `pnpm dev` は、`.module.css` の変更を監視して型を作り直す。`pnpm dev:corporate` は corporate-site の型だけを監視するので、`packages/ui` の型をエディタに反映するときは `pnpm --filter @kufu/ui dev` を実行する。
+- MDX で読む class の名前は、型のチェックの対象に入らない。カタログの表示で確認する。
 
 ## 画面仕様書を直すとき
 

@@ -1,0 +1,120 @@
+/*
+ * 取扱製品の一覧の section の見た目。幅 64rem 以上は、索引と一覧を 2 列にする。
+ * 「カテゴリ先頭へ」ボタンは、幅 64rem 未満で画面の右下に浮かせる。共有の CSS の focus-ring と並べて使う。
+ */
+
+.root {
+  background-color: var(--kufu-color-surface-subtle);
+}
+
+.inner {
+  display: grid;
+  gap: var(--kufu-space-32);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-56) var(--kufu-space-20);
+}
+
+.intro {
+  display: grid;
+  gap: var(--kufu-space-16);
+}
+
+.title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-32-font-size);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 45rem;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.75;
+}
+
+.layout {
+  display: grid;
+  gap: var(--kufu-space-32);
+}
+
+.backtop {
+  position: fixed;
+  right: var(--kufu-space-20);
+  bottom: var(--kufu-space-24);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kufu-space-8);
+  border: 1px solid var(--kufu-color-border);
+  border-radius: var(--kufu-radius-4);
+  background: var(--kufu-color-surface-canvas);
+  padding: var(--kufu-space-10) var(--kufu-space-14);
+  color: var(--kufu-color-text);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 600;
+  transition:
+    border-color var(--kufu-motion-fast) var(--kufu-ease),
+    color var(--kufu-motion-fast) var(--kufu-ease);
+}
+
+/* constraint: フォーカス中は影を付けない。.module.css は @layer の外にあるので、付けると focus-ring の黄の影が上書きされて消える */
+.backtop:not(:focus-visible) {
+  box-shadow: 0 0.5rem 1.5rem var(--kufu-color-shadow-floating);
+}
+
+.backtop:hover {
+  border-color: var(--kufu-color-primary);
+  color: var(--kufu-color-primary);
+}
+
+.backtop[hidden] {
+  display: none;
+}
+
+.backtop-arrow {
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: 1;
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    gap: var(--kufu-space-40);
+    padding-block: var(--kufu-space-80);
+  }
+
+  .title {
+    font-size: var(--kufu-text-heading-45-font-size);
+  }
+
+  .backtop {
+    right: var(--kufu-space-32);
+    bottom: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+
+  .layout {
+    grid-template-columns: 19.5rem minmax(0, 1fr);
+    align-items: flex-start;
+    gap: var(--kufu-space-40);
+  }
+
+  .backtop {
+    display: none;
+  }
+}

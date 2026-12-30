@@ -1,0 +1,91 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import styles from "./ProductsSidebarNav.module.css";
+
+export type Props = {
+  categoryGroups: {
+    title: string;
+    items: { category: CollectionEntry<"productCategories"> }[];
+  }[];
+  makerCountById: Record<string, number>;
+};
+
+const { categoryGroups, makerCountById } = Astro.props;
+---
+
+<aside data-reveal class={styles["root"]}>
+  <details id="products-nav" class={styles["details"]} open data-products-nav>
+    <summary class:list={["focus-ring", styles["summary"]]}>
+      <span class={styles["summary-title"]}>カテゴリを探す</span>
+      <span class={styles["summary-icon"]} aria-hidden="true">▾</span>
+    </summary>
+
+    <div class={styles["body"]}>
+      <label class={styles["search"]}>
+        <span class={styles["search-name"]}>カテゴリ・メーカー名で検索</span>
+        <span class={styles["field"]}>
+          <span class={styles["search-icon"]} aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            class:list={["focus-ring", styles["input"]]}
+            placeholder="カテゴリ・メーカー名で検索"
+            aria-controls="products-category-groups"
+            data-products-search
+            data-element="検索の入力欄" data-kind="入力" data-testid="product-list-search"
+          />
+        </span>
+      </label>
+
+      <div class={styles["tools"]}>
+        <div class={styles["buttons"]}>
+          <button type="button" class:list={["focus-ring", styles["button"]]} data-expand-all data-element="「すべて開く」ボタン" data-kind="操作" data-testid="product-list-expand-all">すべて開く</button>
+          <button type="button" class:list={["focus-ring", styles["button"]]} data-collapse-all data-element="「すべて閉じる」ボタン" data-kind="操作" data-testid="product-list-collapse-all">すべて閉じる</button>
+        </div>
+        <p class={styles["result"]} data-products-result aria-live="polite" hidden></p>
+      </div>
+
+      <nav
+        class={styles["list"]}
+        aria-label="取扱製品カテゴリ索引"
+        data-element="カテゴリの索引" data-kind="操作" data-testid="product-list-index"
+        data-category-nav
+      >
+        {
+          categoryGroups.map((group) => (
+            <div class={styles["group"]}>
+              <p class={styles["group-title"]}>
+                {group.title}
+              </p>
+              <ul class={styles["items"]}>
+                {group.items.map(({ category }) => (
+                  <li>
+                    <a
+                      class:list={["focus-ring", styles["link"]]}
+                      href={`#${category.id}`}
+                      data-nav-target={category.id}
+                      data-element="索引のカテゴリへのリンク"
+                      data-kind="操作"
+                      data-testid={`product-list-index-item-${category.id}`}
+                      data-repeat={category.id}
+                    >
+                      <span class={styles["number"]}>
+                        {String(category.data.order).padStart(2, "0")}
+                      </span>
+                      <span class={styles["name"]}>
+                        {category.data.name}
+                      </span>
+                      <span class={styles["count"]}>
+                        {makerCountById[category.id] ?? 0}社
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+  </details>
+</aside>

@@ -1,6 +1,7 @@
 /*
  * 暗い面のセマンティックトークン。section の要素に .surface-inverse を付けると、その中の面、文字、枠の参照先を替える。ダークモードは持たない。
- * コントラストのチェックを、通常の面（primitive.css と semantic.css）と暗い面（3 つのファイルと --root .surface-inverse）に分けて流すため、semantic.css から分けて置く。
+ * コントラストのチェックを、通常の面（tokens.css）と暗い面（2 つのファイルと --root .surface-inverse）に分けて流すため、生成する tokens.css から分け、手で書く。
+ * 値を書かず、プリミティブトークンへの参照だけを書く。
  */
 
 .surface-inverse {

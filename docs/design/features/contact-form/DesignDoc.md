@@ -10,7 +10,7 @@ status: draft
 ## Overview
 
 `/contact` の問い合わせフォームから、訪問者の問い合わせを Kufu へメールで知らせる。  
-コーポレートサイトの静的な配信を保ったまま、送信だけを Cloudflare Pages Functions（Workers）で中継する。  
+コーポレートサイトの静的な配信を保ったまま、送信だけを Cloudflare Workers で中継する。  
 ADR: [corporate-site の問い合わせの送信は Cloudflare Workers の Worker script で中継する](../../../adr/corporate-site-contact-form-on-worker.md)
 
 全体像は [design/DesignDoc.md](../../DesignDoc.md) に、フォームを置くページは [コーポレートサイトの Design Doc](../../../../apps/corporate-site/DesignDoc.md#問い合わせフォーム) にある。  
@@ -61,7 +61,7 @@ flowchart TD
     Fill --> ClientValid{"client の検証を通るか"}
     ClientValid -->|"通らない"| ClientError["項目ごとのエラーを表示<br/>入力した値を保つ"]
     ClientValid -->|"通る"| Token["Turnstile の token を得る"]
-    Token --> Post["POST /api/contact<br/>同一オリジンの Pages Functions"]
+    Token --> Post["POST /api/contact<br/>同一オリジンの Cloudflare Workers"]
     Post --> ServerValid{"Workers の検証とセキュリティを通るか"}
     ServerValid -->|"validation_error"| FieldError["400 と項目ごとのエラー"]
     ServerValid -->|"turnstile_failed"| SpamError["400 とスパムの判定のエラー"]
@@ -73,14 +73,14 @@ flowchart TD
     NotifyResult -->|"失敗"| SendFailed["502 と、ほかの連絡先への案内"]
 ```
 
-island、Pages Functions、外部のサービスの間のやりとりは次のとおり。
+island、Cloudflare Workers、外部のサービスの間のやりとりは次のとおり。
 
 ```mermaid
 sequenceDiagram
     actor User as 訪問者
     participant Island as フォームの island
     participant TS as Cloudflare Turnstile
-    participant Fn as Pages Functions /api/contact
+    participant Fn as Workers /api/contact
     participant Resend as Resend API
     participant Mail as 受信箱
 
@@ -126,7 +126,7 @@ sequenceDiagram
 ## Interface
 
 - endpoint: `POST /api/contact`
-- runtime: Cloudflare Pages Functions（Workers）
+- runtime: Cloudflare Workers
 - request: [入力の項目と検証](#入力の項目と検証) の項目と、`company_url` と `cf-turnstile-response`
 - 成功: `200 { "ok": true }`
 - 失敗: `{ "ok": false, "code": string, "message"?: string, "errors"?: object }`
@@ -152,4 +152,4 @@ sequenceDiagram
   - 導線、エラーの表示、入力した値が保たれることを確認する。
 - Turnstile は test mode の key を使う。honeypot は正常な場合に空のままにし、値があるときに捨てる処理は Workers の unit test で確認する。
 - Workers の検証、honeypot、Turnstile の分岐、エラーのコードの対応づけは、Vitest の unit test で確認する。
-- Cloudflare Pages Functions と、Resend と secret の実際の結線は、Cloudflare Pages の preview で手で smoke test をする。
+- Cloudflare Workers と、Resend と secret の実際の結線は、Cloudflare Workers の Preview で手で smoke test をする。

@@ -1,0 +1,116 @@
+---
+import { DefinitionRow } from "@kufu/ui";
+
+import SectionHeading from "../../../shared/ui/SectionHeading.astro";
+import { companyContent } from "./content.js";
+import { companyProfile } from "../../../domain/company.js";
+import styles from "./CompanySection.module.css";
+
+export type Props = {
+  number: string;
+};
+
+const { number } = Astro.props;
+
+// API キー不要の埋め込み URL。住所からピンを立てる
+const mapQuery = encodeURIComponent(companyProfile.streetAddress);
+const mapSrc = `https://maps.google.com/maps?q=${mapQuery}&z=16&hl=ja&output=embed`;
+---
+
+<section
+  id="company"
+  data-reveal
+  class={styles["root"]}
+  data-element="会社概要" data-testid="site-home-company"
+>
+  <div class={styles["inner"]}>
+    <div class={styles["intro"]}>
+      <SectionHeading
+        number={number}
+        title={companyContent.heading.title}
+      />
+      <div class={styles["philosophy"]}>
+        <p class={styles["eyebrow"]}>
+          {companyContent.philosophyEyebrow}
+        </p>
+        <p class={styles["statement"]}>
+          <span class={styles["accent"]}>「創意」</span>と
+          <span class={styles["accent"]}>「誠意」</span>で真心奉仕
+        </p>
+        <p class={styles["philosophy-lead"]}>
+          {companyContent.philosophyLead}
+        </p>
+      </div>
+    </div>
+
+    <div class={styles["columns"]}>
+      <div class={styles["profile"]}>
+        <div class={styles["profile-head"]}>
+          <h3 class={styles["heading"]}>
+            {companyContent.profileSection.title}
+          </h3>
+        </div>
+        <div class={styles["rows"]}>
+          {
+            companyContent.rows.map(([label, value]) => (
+              <DefinitionRow layout="compact" term={label}>
+                {value}
+              </DefinitionRow>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class={styles["details"]}>
+        <div class={styles["message"]}>
+          <h3 class={styles["heading"]}>
+            {companyContent.messageSection.title}
+          </h3>
+          <div class={styles["greeting"]}>
+            {
+              companyContent.greeting.map((paragraph) => (
+                <p>{paragraph.map((segment) =>
+                  "emphasis" in segment && segment.emphasis ? (
+                    <strong class={styles["emphasis"]}>{segment.text}</strong>
+                  ) : (
+                    segment.text
+                  ),
+                )}</p>
+              ))
+            }
+          </div>
+          <div class={styles["signature"]}>
+            <div class={styles["portrait"]}>
+              {companyContent.portraitPlaceholder}
+            </div>
+            <div class={styles["representative"]}>
+              <p class={styles["representative-name"]}>{companyProfile.representativeName}</p>
+              <p class={styles["representative-title"]}>
+                {companyProfile.representativeTitle}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class={styles["access"]}>
+          <h3 class={styles["heading"]}>
+            {companyContent.accessSection.title}
+          </h3>
+          <iframe
+            title={companyContent.mapTitle}
+            src={mapSrc}
+            class={styles["map"]}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            data-element="アクセスの地図" data-testid="site-home-access-map"
+          ></iframe>
+          <p class={styles["address"]}>{companyProfile.address}</p>
+          <p class={styles["tel"]}>
+            {companyContent.telFax}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

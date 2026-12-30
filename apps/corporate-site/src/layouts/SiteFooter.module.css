@@ -1,0 +1,85 @@
+/*
+ * サイトのフッターの見た目。.root は共有の CSS の surface-inverse と、.link は focus-ring と並べて使う。
+ */
+
+.root {
+  background-color: var(--kufu-color-surface-canvas);
+  color: var(--kufu-color-text);
+}
+
+.inner {
+  display: grid;
+  gap: var(--kufu-space-40);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-48) var(--kufu-space-20);
+}
+
+.profile {
+  display: grid;
+  gap: var(--kufu-space-16);
+}
+
+.column {
+  display: grid;
+  gap: var(--kufu-space-12);
+}
+
+.name {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-24-font-size);
+  line-height: var(--kufu-text-heading-24-line-height);
+  font-weight: 600;
+}
+
+.philosophy {
+  color: var(--kufu-color-primary-soft);
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-16-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.0625rem;
+}
+
+.summary {
+  max-width: 18.75rem;
+  color: var(--kufu-color-text-inverse-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 1.9;
+}
+
+.note {
+  color: var(--kufu-color-text-inverse-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-space-28);
+}
+
+.link {
+  color: var(--kufu-color-text-inverse-secondary);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-space-28);
+}
+
+.link:hover {
+  color: var(--kufu-color-primary-soft);
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    grid-template-columns: 1fr 1.2fr 1fr;
+    padding-block: var(--kufu-space-64);
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+}

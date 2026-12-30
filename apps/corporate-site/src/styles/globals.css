@@ -1,5 +1,4 @@
-@import "tailwindcss";
-@import "@kufu/ui/theme.css";
+@import "@kufu/ui/global.css";
 @import "./base.css";
 @import "./components.css";
 @import "./animations.css";

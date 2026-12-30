@@ -1,0 +1,56 @@
+---
+import { footerContent } from "./footer-content.js";
+import { companyProfile } from "../domain/company.js";
+import { contactInfo } from "../domain/contact.js";
+import { footerNav } from "./navigation.js";
+import styles from "./SiteFooter.module.css";
+---
+
+<footer
+  class:list={["surface-inverse", styles["root"]]}
+  data-element="フッター" data-testid="site-layout-footer"
+>
+  <div
+    class={styles["inner"]}
+  >
+    <div class={styles["profile"]}>
+      <p class={styles["name"]}>{companyProfile.name}</p>
+      <p class={styles["philosophy"]}>
+        {companyProfile.philosophy}
+      </p>
+      <p class={styles["summary"]}>
+        {footerContent.footerSummary}
+      </p>
+    </div>
+
+    <nav
+      class={styles["column"]}
+      aria-label="フッターナビゲーション"
+      data-element="フッターのサイトマップ" data-kind="操作" data-testid="site-layout-sitemap"
+    >
+      {
+        footerNav.items.map((item) => (
+          <a class:list={["focus-ring", styles["link"]]} href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class={styles["column"]} data-element="フッターの連絡先" data-kind="操作" data-testid="site-layout-contacts">
+      <p class={styles["note"]}>
+        {companyProfile.postalCode}
+      </p>
+      <p class={styles["note"]}>
+        {companyProfile.streetAddress}
+      </p>
+      <a class:list={["focus-ring", styles["link"]]} href={contactInfo.telHref}>
+        {footerContent.tel}
+      </a>
+      <p class={styles["note"]}>{footerContent.fax}</p>
+      <a class:list={["focus-ring", styles["link"]]} href={contactInfo.emailHref}>
+        {contactInfo.email}
+      </a>
+    </div>
+  </div>
+</footer>

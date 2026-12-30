@@ -1,0 +1,60 @@
+---
+import styles from "./SectionHeading.module.css";
+
+export type Props = {
+  number?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  level?: 1 | 2 | 3;
+  align?: "start" | "center";
+};
+
+const {
+  number,
+  eyebrow,
+  title,
+  description,
+  level = 2,
+  align = "start",
+} = Astro.props;
+const HeadingTag = `h${level}` as const;
+
+const alignClass = {
+  start: undefined,
+  center: styles["root-center"],
+};
+---
+
+<div
+  class:list={[styles["root"], alignClass[align]]}
+>
+  {
+    number || eyebrow ? (
+      <div class={styles["meta"]}>
+        {number ? (
+          <p class={styles["number"]}>
+            {number}
+          </p>
+        ) : null}
+        {eyebrow ? (
+          <p class={styles["eyebrow"]}>
+            {eyebrow}
+          </p>
+        ) : null}
+      </div>
+    ) : null
+  }
+  <HeadingTag
+    class={styles["title"]}
+  >
+    {title}
+  </HeadingTag>
+  {
+    description ? (
+      <p class={styles["description"]}>
+        {description}
+      </p>
+    ) : null
+  }
+</div>

@@ -1,0 +1,236 @@
+/*
+ * トップの最初の画面の見た目。幅 48rem 以上は 2 列にし、写真を右の画面の端まで広げる。
+ * 副のリンクは、共有の CSS の focus-ring と並べて使う。写真を広げる幅とマスクは、app の共有の CSS の値を使う。
+ */
+
+.root {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--kufu-color-surface-canvas);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--kufu-space-24);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-40) var(--kufu-space-20) var(--kufu-space-64);
+}
+
+.copy {
+  display: grid;
+  gap: var(--kufu-space-24);
+  /* constraint: keyframes は app の共有の CSS にある。global() を外すと、CSS Modules が名前をハッシュ化して参照できず、動きが止まる */
+  animation: global(section-rise) var(--kufu-motion-slow) var(--kufu-ease-out)
+    both;
+}
+
+.title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-36-font-size);
+  line-height: 1.18;
+  font-weight: 600;
+}
+
+.title-line {
+  display: block;
+}
+
+.lead {
+  max-width: 41.6875rem;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.95;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kufu-space-16);
+  padding-top: var(--kufu-space-4);
+}
+
+.arrow {
+  margin-left: var(--kufu-space-12);
+  font-family: var(--kufu-font-family-mono);
+}
+
+/* constraint: 文字の色と下線は app の共有の CSS の a の指定が決めるので、ここに書かない */
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--kufu-space-36);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  font-weight: 500;
+  text-underline-offset: 8px;
+}
+
+.media {
+  position: relative;
+  min-height: 18.75rem;
+  overflow: hidden;
+  border-radius: var(--kufu-radius-4);
+  background-color: var(--kufu-color-surface-media);
+  box-shadow: 0 2rem 5rem var(--kufu-color-shadow-media);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--kufu-color-overlay-photo);
+  background-image: linear-gradient(
+    var(--kufu-color-overlay-photo),
+    var(--kufu-color-overlay-photo)
+  );
+}
+
+.caption {
+  position: absolute;
+  bottom: var(--kufu-space-28);
+  left: var(--kufu-space-28);
+  z-index: 1;
+  background-color: var(--kufu-color-overlay-panel);
+  padding: var(--kufu-space-12) var(--kufu-space-16);
+  color: var(--kufu-color-text);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-space-20);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.caption-main {
+  color: var(--kufu-color-text);
+}
+
+.caption-sub {
+  color: var(--kufu-color-text-secondary);
+}
+
+.pillars {
+  display: grid;
+  max-width: 38.75rem;
+}
+
+.pillar {
+  display: grid;
+  gap: var(--kufu-space-8);
+  border-color: var(--kufu-color-border);
+  border-top-width: 1px;
+  padding-block: var(--kufu-space-16);
+}
+
+.pillar-title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-16-font-size);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.pillar-lead {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 1.7;
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    grid-template-columns: minmax(0, 43.75rem) minmax(24rem, 36.25rem);
+    align-items: flex-start;
+    gap: var(--kufu-space-48);
+    min-height: 46.75rem;
+    padding-top: var(--kufu-space-56);
+    padding-bottom: var(--kufu-space-96);
+  }
+
+  .copy {
+    grid-column-start: 1;
+    grid-row-start: 1;
+    padding-top: var(--kufu-space-24);
+  }
+
+  .title {
+    font-size: var(--kufu-text-display-48-font-size);
+    line-height: 1.16;
+  }
+
+  .actions {
+    grid-column-start: 1;
+    grid-row-start: 3;
+  }
+
+  .media {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(50% - 50vw);
+    left: auto;
+    z-index: -1;
+    grid-column-start: 2;
+    grid-row: 1 / span 3;
+    width: var(--hero-bleed-width);
+    max-width: var(--hero-bleed-max-width);
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 0.9;
+    mask-image: var(--hero-bleed-mask);
+  }
+
+  .overlay,
+  .caption {
+    display: none;
+  }
+
+  .pillars {
+    grid-column-start: 1;
+    grid-row-start: 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+
+  .copy {
+    padding-top: var(--kufu-space-80);
+  }
+}
+
+@media (min-width: 80rem) {
+  .title {
+    font-size: var(--kufu-text-heading-45-font-size);
+  }
+}
+
+@media (min-width: 96rem) {
+  .title {
+    font-size: var(--kufu-text-display-57-font-size);
+  }
+}

@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+
+import ContactCtaLink from "../../shared/ui/ContactCtaLink.astro";
+import productsImage from "../../assets/corporate-products-supply.png";
+import { productsHeroContent } from "./content.js";
+import styles from "./ProductsHero.module.css";
+---
+
+<section class={styles["root"]} data-element="最初の画面">
+  <div class={styles["inner"]}>
+    <div class={styles["layout"]}>
+      <div data-reveal class={styles["copy"]}>
+        <nav class={styles["breadcrumb"]} aria-label="パンくず" data-element="パンくず" data-kind="操作" data-testid="product-list-breadcrumb">
+          <a class="focus-ring" href="/">{productsHeroContent.breadcrumb.home}</a>
+          <span>/</span>
+          <span class={styles["current"]}>{productsHeroContent.breadcrumb.current}</span>
+        </nav>
+        <h1 data-element="ページのタイトル" class={styles["title"]}>
+          {productsHeroContent.title}
+        </h1>
+        <p class={styles["lead"]}>
+          {productsHeroContent.lead}
+        </p>
+        <div class={styles["actions"]}>
+          <ContactCtaLink href={productsHeroContent.primaryCta.href} size="lg" data-element="製品について相談するリンク" data-kind="操作" data-testid="product-list-hero-contact">
+            {productsHeroContent.primaryCta.label}{" "}
+            <span class={styles["arrow"]} aria-hidden="true">→</span>
+          </ContactCtaLink>
+          <a class:list={["focus-ring", styles["secondary"]]} href={productsHeroContent.secondaryCta.href} data-element="カテゴリ一覧を見るリンク" data-kind="操作" data-testid="product-list-hero-index">
+            {productsHeroContent.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+      <div data-reveal class={styles["media"]}>
+        <Image
+          src={productsImage}
+          alt={productsHeroContent.imageAlt}
+          width={784}
+          height={502}
+          widths={[392, 784, 1176]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class={styles["image"]}
+        />
+        <div class={styles["overlay"]} aria-hidden="true"></div>
+        <div class={styles["caption"]}>
+          <p class={styles["caption-title"]}>{productsHeroContent.mediaCaption.title}</p>
+          <p class={styles["caption-sub"]}>
+            {productsHeroContent.mediaCaption.sub}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

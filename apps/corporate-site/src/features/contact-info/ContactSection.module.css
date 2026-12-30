@@ -1,0 +1,208 @@
+/*
+ * お問い合わせの画面の本文の見た目。幅 64rem 以上は、連絡先とフォームの枠を 2 列に並べる。
+ * 電話とメールのリンク、入力欄は、共有の CSS の focus-ring と並べて使う。
+ */
+
+.root {
+  background-color: var(--kufu-color-surface-canvas);
+}
+
+.inner {
+  display: grid;
+  gap: var(--kufu-space-32);
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: var(--kufu-space-48) var(--kufu-space-20) var(--kufu-space-72);
+}
+
+.intro {
+  display: grid;
+  gap: var(--kufu-space-16);
+}
+
+.breadcrumb {
+  display: flex;
+  gap: var(--kufu-space-8);
+  color: var(--kufu-color-text-secondary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+  letter-spacing: 0.14em;
+}
+
+.title {
+  font-family: var(--kufu-font-family-serif);
+  font-size: var(--kufu-text-heading-36-font-size);
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 47.5rem;
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-body-font-size);
+  line-height: 1.75;
+}
+
+.columns {
+  display: grid;
+  gap: var(--kufu-space-28);
+}
+
+.contacts {
+  display: grid;
+  align-content: flex-start;
+  gap: var(--kufu-space-16);
+  border-radius: var(--kufu-radius-4);
+  background-color: var(--kufu-color-surface);
+  padding: var(--kufu-space-24);
+}
+
+.contact {
+  display: grid;
+  gap: var(--kufu-space-6);
+}
+
+.contact-label {
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-eyebrow-font-size);
+  line-height: var(--kufu-text-eyebrow-line-height);
+  letter-spacing: 0.16em;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: flex-start;
+  min-height: var(--kufu-space-44);
+  font-size: var(--kufu-text-heading-20-font-size);
+  line-height: var(--kufu-text-heading-20-line-height);
+  font-weight: 600;
+}
+
+.contact-value {
+  font-size: var(--kufu-text-body-font-size);
+  line-height: var(--kufu-text-body-line-height);
+}
+
+.address-label {
+  color: var(--kufu-color-primary);
+  font-family: var(--kufu-font-family-mono);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+  letter-spacing: 0.16em;
+}
+
+.notice {
+  padding-top: var(--kufu-space-8);
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: 1.75;
+}
+
+.form {
+  display: grid;
+  gap: var(--kufu-space-16);
+  border-radius: var(--kufu-radius-4);
+  background-color: var(--kufu-color-surface);
+  padding: var(--kufu-space-24);
+}
+
+.fields {
+  display: grid;
+  gap: var(--kufu-space-16);
+}
+
+.field {
+  display: grid;
+  gap: var(--kufu-space-8);
+  font-size: var(--kufu-text-label-font-size);
+  line-height: var(--kufu-text-label-line-height);
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: var(--kufu-space-8);
+}
+
+.input,
+.select,
+.textarea {
+  border-width: 1px;
+  border-color: var(--kufu-color-border-field);
+  background-color: var(--kufu-color-surface-canvas);
+  font-size: var(--kufu-text-body-dense-font-size);
+}
+
+.input,
+.select {
+  min-height: var(--kufu-space-48);
+  padding-inline: var(--kufu-space-12);
+  line-height: var(--kufu-text-body-dense-line-height);
+}
+
+.select,
+.textarea {
+  color: var(--kufu-color-text-secondary);
+}
+
+.textarea {
+  min-height: 10rem;
+  padding: var(--kufu-space-12);
+  line-height: 1.75;
+}
+
+.submit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kufu-space-16);
+}
+
+.submit-note {
+  color: var(--kufu-color-text-secondary);
+  font-size: var(--kufu-text-caption-font-size);
+  line-height: var(--kufu-text-caption-line-height);
+}
+
+.arrow {
+  font-family: var(--kufu-font-family-mono);
+}
+
+@media (min-width: 40rem) {
+  .inner {
+    padding-inline: var(--kufu-space-32);
+  }
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    gap: var(--kufu-space-40);
+  }
+
+  .title {
+    font-size: var(--kufu-text-display-57-font-size);
+  }
+
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .submit {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 64rem) {
+  .inner {
+    padding-inline: var(--kufu-space-56);
+  }
+
+  .columns {
+    grid-template-columns: 22.5rem 1fr;
+  }
+}
