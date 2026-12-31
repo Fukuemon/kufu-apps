@@ -56,6 +56,7 @@ ADR: [コーポレートサイトを Astro の静的な生成で作る](../adr/a
 
 ## Architecture
 
+リポジトリにコードがある実行の単位と、配信の先の関係を示す。  
 利用者と外部のシステムの関係（C4 の L1）は、[PRD の System Context](../PRD.md#system-context) にある。
 
 ```mermaid

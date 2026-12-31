@@ -31,9 +31,9 @@
   | `cloudflare_worker`         | `account_id` / `name`                       | **持たない**                              | **持たない**    |
   | `cloudflare_worker_version` | `account_id` / `worker_id`                  | 持つ                                      | 持つ            |
 
-  **Pages は、箱と中身が 1 つの resource にまとまっている。**
+  **Pages は、project のリソースと中身が 1 つの resource にまとまっている。**
   Terraform に持たせると secret まで抱え、`ignore_changes` で管理の外の範囲を作るしかない。
-  **Workers は、箱と中身が別の resource に分かれている。**
+  **Workers は、Worker のリソースと中身が別の resource に分かれている。**
 
 - 開発は 1 名なので、自分の変更を自分が承認することになり、レビューによる職務の分離は成り立たない。
 - 手本にした fukuemon.dev は、次の内容を承認し、初回の apply まで済ませている。
@@ -129,7 +129,7 @@ backend "s3" {
 
 ### 4. 配信を Workers static assets にし、Cloudflare Pages を使わない
 
-- Workers では、箱と中身が別の resource に分かれ、5 の管轄の原則が例外なく当てはまる。
+- Workers では、Worker のリソースと中身が別の resource に分かれ、5 の管轄の原則が例外なく当てはまる。
 - Astro の出力は `output: "static"` のまま変えない。
   `dist/` を、そのまま Worker の static assets として配る。
 - `/api/contact` は Worker script が処理する。
@@ -152,7 +152,7 @@ backend "s3" {
 | リソース                                                           | 管轄      | 根拠                                                                                                  |
 | ------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------- |
 | Zone / DNS record / TLS                                            | Terraform | deploy と独立し、ドメインへの到達に直結する                                                           |
-| `cloudflare_worker`（箱）                                          | Terraform | 名前、`tags`、`logpush` だけを持つ。`observability` は設定しない                                      |
+| `cloudflare_worker`（Worker のリソース）                           | Terraform | 名前、`tags`、`logpush` だけを持つ。`observability` は設定しない                                      |
 | `cloudflare_workers_custom_domain`                                 | Terraform | 必須の項目は `account_id` / `hostname` / `service` の 3 つ                                            |
 | Rate Limiting ルール（`/api/contact`）                             | Terraform | deploy と独立した、濫用を抑える設定                                                                   |
 | R2 バケット（Terraform state 用）                                  | Terraform | `infra/bootstrap/` が作る                                                                             |
@@ -175,7 +175,7 @@ backend "s3" {
   `logpush` と `tags` は wrangler が送らないので、Terraform が持つ。
   `cloudflare_workers_script_subdomain` は Terraform で管理しない。
 - この分担は、値の受け渡しを増やす。
-  Worker の名前は、Terraform（箱と custom domain の `service`）と `wrangler.jsonc` の両方に現れる。
+  Worker の名前は、Terraform（Worker と custom domain の `service`）と `wrangler.jsonc` の両方に現れる。
   受け渡しの方法は基盤への取り決めとして定め、対象が 2 つ目になる前に整える。
 - 運用で使う管轄の表は context/operations.md に置き、リソースが増減したらそちらを更新する。
   この ADR の表は決定のときの割り当てで、後から書き換えない。
