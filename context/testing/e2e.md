@@ -61,7 +61,7 @@ status: draft
 
 配布元のテストは ESLint の RuleTester で書かれている。import の 3 行を替えて、oxlint の RuleTester で流す。
 
-1. `diff .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.mjs e2e/lint/e2e-authoring-rule.mjs` で差分を見て、規則のファイルを写す。
+1. `diff .claude/skills/setup-e2e-lint/references/e2e-authoring-rule.mjs e2e/lint/e2e-authoring-rule.mjs` で差分を見て、規則をコピーする。
 2. 配布元のテストを `e2e/lint/` に写し、import の 3 行を替える。RuleTester は、ルートの依存の `vite-plus/lint/plugins-dev` から読む。
 
    ```sh
