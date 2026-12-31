@@ -22,7 +22,7 @@
   - `develop` には ruleset `protect-develop` を設定し、pull request の経由、force push の禁止、ブランチの削除の禁止を求める（必要な承認の数は 0）。required status checks は設定しておらず、`develop` 宛ての pull request は CI が赤いまま merge できるので、merge の前にチェックの欄を見る運用で補う。
   - どちらの ruleset にも、規則を迂回できる人は設定していない。
   - `main` と `develop` への直接のコミットと push は、ローカルの `lefthook.yml` の `pre-commit` と `pre-push` が止める。`main` と `develop` への直接の push は ruleset も止める。
-- 次の 2 つは、CI のジョブの構成の対象にしない。
+- 次の確認は、CI のジョブの構成の対象にしない。
   - `pnpm check:specs` は、`.github/workflows/spec-residue.yml` がすでに CI で実行している。
     この workflow は、意図して pull request のチェックから外している。
     別の pull request で spec を消す運用では、issue は閉じたが spec が残っている間に、関係のない pull request が失敗するため。

@@ -31,7 +31,7 @@ ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信�
 デザインシステムの資産は、資産の種類ごとに置き場と移す条件を決める。  
 ADR: [デザイントークンの持ち方](../docs/adr/design-tokens-json-source.md)
 
-| 資産の種類                     | 置き場                              | 移す条件                                   |
+| 資産の種類                     | 配置先                              | 移す条件                                   |
 | ------------------------------ | ----------------------------------- | ------------------------------------------ |
 | デザイントークン               | 常に `packages/ui`（`src/tokens/`） | 移さない。app の配下で定義しない           |
 | フォントと共有のスタイルシート | 常に `packages/ui`                  | 移さない。app の配下で定義しない           |
@@ -45,7 +45,7 @@ ADR: [デザインの基準を実装にする](../docs/adr/design-source-of-trut
 ### app の中の層
 
 Astro の app は、`features/`、`infrastructure/`、`domain/`、`shared/` の 4 つの層と、層の外の `pages/`、`layouts/`、`content.config.ts` に分ける。  
-層ごとに置くものと import してよい向きは [層と置き場](conventions/code-layers.md) にある。  
+層ごとに置くものと import してよい向きは [層とディレクトリ](conventions/code-layers.md) にある。  
 機能は画面ごとに `features/<画面 ID>/` に置き、`site-home` の下だけを section ごとの `features/site-home/<section>/` に分ける。  
 どの画面の一部かを、ディレクトリから読めるようにするためである。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
@@ -83,14 +83,14 @@ package の間の依存の向きは次のとおり。
 - 循環する依存、宣言していない依存、devDependency の実行時のコードへの流入を禁じる。
   - チェックはルートの `.dependency-cruiser.cjs` が行う。
 
-app の中の依存の向きは、[層と置き場](conventions/code-layers.md) の表のとおりにする。  
+app の中の依存の向きは、[層とディレクトリ](conventions/code-layers.md) の表のとおりにする。  
 ADR: [corporate-site を fvsa の層で構成する](../docs/adr/corporate-site-fvsa-layers.md)
 
 - `pages` は、画面のコンポーネントを再輸出する機能の `index.ts` と、ページが渡す文言の `content.ts` だけを import する。
 - 機能の間と、`site-home` の section の間で import しない。
   - 共有が要るコンポーネントは、app の中なら `shared/ui/` へ、複数の app なら `packages/ui` へ移す。
 
-app の中の依存の向きは、fvsa の lint の規則がチェックする。規則に渡す値、実行する場所、lint で止まらずレビューで確認する項目は、[層と置き場](conventions/code-layers.md#lint-rule-options) にある。
+app の中の依存の向きは、fvsa の lint の規則がチェックする。規則に渡す値、実行する場所、lint で止まらずレビューで確認する項目は、[層とディレクトリ](conventions/code-layers.md#lint-rule-options) にある。
 
 - dependency-cruiser は、`.ts` と `.js` の層の package の境界、循環、宣言していない依存を受け持つ。
 - lint の規則は、ルートの `pnpm check`、lefthook の pre-commit、CI の 3 か所で実行する。
@@ -191,7 +191,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 - Content Collection は、要る feature を実装するときに `src/content.config.ts` に loader を定義する。空の collection を先に作らない。
   - CMS へ移すときは loader を差し替える。
 
-実装の中に値を直接書くかは、次の 3 つで決める。
+実装の中に値を直接書くかは、次の基準で決める。
 
 1. 文言とリスト: `content.ts` に置く。業務の事実は `src/domain/` に置く。コンポーネントの中に直接書かない。story の fixture は除く。
 2. 繰り返し使う値（数値、URL、閾値）: 定数にする。内容に由来するなら `content.ts` か `src/domain/` に、表示のロジックに由来するなら section の中の定数に置く。
@@ -200,11 +200,11 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 `aria-label`、`alt`、sr-only のような機能の文言と、1 か所だけで使う一時的な値は、直接書いてよい。  
 同じ値が 2 か所以上に現れたら定数にする。
 
-### corporate-site の中の置き場
+### corporate-site の中の記述先
 
 文言、連絡先、ナビの項目、番号の置き場は、次のとおりにする。後のタスクが 1 か所を直せば済むようにするためである。
 
-| 対象           | 置き場                      | 規則                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 対象           | 記述先                      | 規則                                                                                                                                                                                                                                                                                                                                                                                                              |
 | -------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 文言           | 使う画面の `content.ts`     | ページと section の見出し、リード、ボタンの文言、キャプションを、コンポーネントに直接書かない。改行が描画に出る文言は、`\n` を含む文字列で持つ                                                                                                                                                                                                                                                                    |
 | 連絡先         | `src/domain/contact.ts`     | 電話、FAX、メールの値を、このファイルの 1 か所だけに書く。受付時間は時間だけをここに置く。見出し「受付時間 / 」は、表示する側の文言のファイル（`layouts/contact-band-content.ts`、`features/contact-info/content.ts`）に置く。`tel:` と `mailto:` のリンクは `contactInfo` から組み立てる。会社概要の「TEL … ／ FAX …」の行は、`features/site-home/company/content.ts` で組み立てる。ほかのファイルに値を書かない |
@@ -239,7 +239,7 @@ ADR: [packages/ui のコンポーネントをネイティブの要素と clsx �
 ### Edge API
 
 Cloudflare Workers で app の API を足すときは、次に従う。  
-endpoint ごとの request、response、error code は feature の Design Doc が持つ。  
+endpoint ごとの request、response、error code は feature の Design Doc に書く。  
 問い合わせフォームの契約とセキュリティの規則は [問い合わせフォームの Design Doc](../docs/design/features/contact-form/DesignDoc.md) にある。
 
 - API は同一オリジンの `/api/*` に置く。ブラウザから第三者の API を直接呼ぶ構成を標準にしない。Workers を中継点にする。

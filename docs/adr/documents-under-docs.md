@@ -23,7 +23,7 @@ PRD、Design Doc、ADR、spec は、`docs/` の下に置く。
   - 3 つのリポジトリで、スキルが同じ場所を読み書きするためである。
 - ADR の索引は `docs/adr/index.md`、テンプレートは `docs/adr/template.md` にする。
 - `docs/specs/` は、作業中の spec がある間だけ存在し、README を置かない。
-  - spec の書き方は、スキル write-design-docs が持つ。
+  - spec の書き方は、スキル write-design-docs にある。
   - このリポジトリだけの取り決め（必須確認、命名の規約、closeout の手順）は、`CONTRIBUTING.md` に置く。
 - `context/`、`AGENTS.md`、`CONTRIBUTING.md`、`README.md` は、ルートに置く。buddy も同じ場所に置く。
 - app の Design Doc（`apps/corporate-site/DesignDoc.md`）は、コードの隣に置く。

@@ -1,6 +1,6 @@
 # Kufu のデザインシステムのカタログ
 
-この文書は、[Kufu のデザインシステム](../DESIGN.md)の一部である。Storybook のカタログのページの組み方と、載せてよいものの規則を持つ。構成と公開先の判断は [カタログの ADR](../../../docs/adr/storybook-catalog.md) にある。
+全体は [Kufu のデザインシステム](../DESIGN.md) にある。構成と公開先の判断は [カタログの ADR](../../../docs/adr/storybook-catalog.md) にある。
 
 ## カタログのページ
 

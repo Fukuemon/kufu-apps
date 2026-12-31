@@ -146,7 +146,7 @@ node .claude/skills/write-screen-spec/scripts/copy-screen-templates.mts --diff
 
 ## spec を書くとき
 
-spec の節の構成と書き方は、スキル write-design-docs が持つ。このリポジトリだけの取り決めを次に書く。
+spec の節の構成と書き方は、スキル write-design-docs にある。このリポジトリだけの取り決めを次に書く。
 
 ### 名前
 
@@ -212,8 +212,6 @@ GitHub の ruleset の設定は次のとおり。
 
 - `main`: ruleset `protect-main` を設定している。pull request の経由、force push の禁止、ブランチの削除の禁止を求める。`.github/workflows/ci.yml` と `.github/workflows/docs.yml` の全ジョブの通過も必須で、必要な承認の数は 0。
 - `develop`: ruleset `protect-develop` を設定している。pull request の経由、force push の禁止、ブランチの削除の禁止を求める。必要な承認の数は 0 で、CI の通過は必須にしていない。
-
-次の図は、要求の作業と不具合の修正を `develop` に集めて `main` へ反映し、その後で緊急の修正を `main` と `develop` にマージする流れを描く。
 
 ```mermaid
 gitGraph

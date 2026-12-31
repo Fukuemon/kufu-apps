@@ -32,7 +32,7 @@ corporate-site の問い合わせの送信を、**Cloudflare Workers の Worker 
 9. **メールの生成でのインジェクションの対策**: Resend へ渡す宛先と件名をサーバーの固定値にし、利用者の入力を本文に plain text としてだけ埋め込む。
 10. **API のエラーの契約**: エラーは、すべての code に共通の schema で返す。
 
-入力の項目、API の契約、セキュリティの細目は [問い合わせフォームの Design Doc](../design/features/contact-form/DesignDoc.md) が持つ。
+入力の項目、API の契約、セキュリティの細目は [問い合わせフォームの Design Doc](../design/features/contact-form/DesignDoc.md) にある。
 
 ## Considered Options
 

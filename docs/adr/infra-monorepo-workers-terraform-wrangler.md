@@ -36,9 +36,9 @@
   **Workers は、箱と中身が別の resource に分かれている。**
 
 - 開発は 1 名なので、自分の変更を自分が承認することになり、レビューによる職務の分離は成り立たない。
-- 手本にした fukuemon.dev は、次の 5 つを承認し、初回の apply まで済ませている。
+- 手本にした fukuemon.dev は、次の内容を承認し、初回の apply まで済ませている。
   monorepo の `infra/`、Workers static assets、custom domain を Terraform が持つこと、R2 の state、credential の 2 系統である。
-  Worker の箱と Rate Limiting は Terraform で持たず、Worker は `wrangler deploy` が作る。
+  Worker と Rate Limiting は Terraform で持たず、Worker は `wrangler deploy` が作る。
   この点は、この ADR と違う。
   - 出典: [fukuemon.dev の ADR-0005](https://github.com/Fukuemon/fukuemon.dev/blob/bb59afc0353a92d0137b3aa014f644176bf027a4/docs/adr/0005-workers-terraform-wrangler-boundary.md)
 
@@ -70,7 +70,7 @@ infra/
     ├── provider.tf              # terraform{}、backend（R2）、provider
     ├── vars.tf
     ├── dns.tf                   # zone のレベル
-    ├── worker.tf                # Worker の箱
+    ├── worker.tf                # Worker のリソース
     ├── workers_domain.tf        # custom domain
     └── rate_limiting.tf
 ```
@@ -180,7 +180,6 @@ backend "s3" {
 - 運用で使う管轄の表は context/operations.md に置き、リソースが増減したらそちらを更新する。
   この ADR の表は決定のときの割り当てで、後から書き換えない。
 
-管轄の境界を次の図に描く。  
 どのリソースも、Terraform の枠か Wrangler の枠のどちらか一方にだけ入るので、二重の管理は生じていない。  
 破線は名前での参照で、管理ではない。  
 runtime secret の値は、どの IaC のファイルにも置かない。
@@ -189,8 +188,8 @@ runtime secret の値は、どの IaC のファイルにも置かない。
 
 ### 6. bootstrap の順序
 
-Terraform が Worker の箱を作れるので、Pages のように運用者が手で project を作る手順はない。  
-初回に運用者の手元で `infra/bootstrap/` を apply して state の置き場を作った後、次の順にする。
+Terraform が Worker を作れるので、Pages のように運用者が手で project を作る手順はない。  
+初回に運用者がローカル環境で `infra/bootstrap/` を apply して state の置き場を作った後、次の順にする。
 
 1. `terraform apply` が `cloudflare_worker` を作る。Zone / DNS / TLS は、11 のとおり import する。
 2. deploy の workflow が `wrangler deploy` で version を上げ、deployment を切り替える。
@@ -215,7 +214,7 @@ Version URL（version ごとの URL）は使わない。
   Cloudflare は、custom domain にワイルドカードの DNS record と証明書を作る。
   本番のサブドメインとワイルドカードがぶつからないよう、専用のホスト名（`previews.<ドメイン>`）にし、[サブドメインの ADR](subdomains-and-workers.md) の割り当ての表に載せる。
   - 出典: [Cloudflare: Previews の Custom domains](https://developers.cloudflare.com/workers/previews/custom-domains/)
-- 実装のときに、次の 2 つを確認して決め、context/operations.md に書く。
+- 実装のときに、次の項目を確認して決め、context/operations.md に書く。
   - custom domain の Preview を公開のままにするか。Preview の URL は誰でも開け、Cloudflare は custom domain の Preview に `X-Robots-Tag: noindex` を付けない。Cloudflare Access で閉じるか、`noindex` を返すかを決める。
   - `*.previews.<ドメイン>` を、corporate-site とほかの配信物の Preview で共有できるか。共有できなければ、配信物ごとのホスト名を決める。
 
@@ -277,7 +276,7 @@ deploy より強い権限を使う操作は、2 と 4 に限る。
 - サイトのホスト名の DNS record は、import の対象から外し、custom domain に作らせる。
   custom domain は DNS record を自動で作り、既に CNAME があるホスト名には張れないためである。
   - 出典: [Cloudflare: Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
-- custom domain、Worker の箱、`/api/contact` の Rate Limiting のルール、state 用の R2 バケットは、新しく作る。
+- custom domain、Worker、`/api/contact` の Rate Limiting のルール、state 用の R2 バケットは、新しく作る。
 - apply の前に Dashboard を棚卸しして実在するリソースを確定し、見込みと食い違ったら棚卸しの結果を正とする。
 
 稼働中のサイトは、次の順で Pages から Worker へ切り替える。

@@ -17,14 +17,14 @@ Astro によるコーポレートサイトを、高い表示の速さと保守�
 
 ## Scope
 
-持つものは次のとおり。
+対象は次のとおり。
 
 - `apps/corporate-site` の 3 つの主な route と 404 ページ、全ページに共通の layout
 - 掲載する内容のデータ（`src/features/` の `content.ts`、`src/domain/`、`src/infrastructure/`）と、一次情報の文書との対応
 - コーポレートサイトの中で閉じる UI。`src/features/` の中か、`src/shared/ui/` と `src/layouts/` に置く。
 - ブランドの表現の指針
 
-持たないものは次のとおり。
+対象外は次のとおり。
 
 - Astro で完結できる機能の React 化
 - CMS による内容の管理。候補は [CMS の Design Doc](../../docs/design/features/cms/DesignDoc.md) にある。
@@ -199,7 +199,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 
 ### デザイントークン
 
-トークンの値、名前、使う場面は、デザインシステムが持つ。この文書には写さない。
+トークンの値、名前、使う場面は、デザインシステムにある。この文書には写さない。
 
 - 規則: [デザインシステムの文書](../../packages/ui/DESIGN.md)。色、文字、余白、角丸、動きの使う場面は、[トークンの文書](../../packages/ui/design/tokens.md) にある。
 - 値: `packages/ui/src/tokens/` の `primitive.json` と `semantic.json`。CSS の変数は、JSON から生成する `tokens.css` にある。暗い面の参照先は `surface-inverse.css` に、font-face の登録は `fonts.css` に、共有 CSS のエントリは `packages/ui/src/styles/global.css` にある。
@@ -209,7 +209,7 @@ ADR: [corporate-site を fvsa の層で構成する](../../docs/adr/corporate-si
 
 ### トーンとマナー
 
-ブランドの表現の基準は、デザインシステムの文書が持つ。
+ブランドの表現の基準は、デザインシステムの文書にある。
 
 - 残す色、書体、ロゴ、装飾の語彙と、使う場所: [デザインシステムの文書](../../packages/ui/DESIGN.md#kufu-の見た目として残すもの) の「Kufu の見た目として残すもの」
 - 書体と文字のスタイルの使う場面、面の構成、余白の段、section の余白: [トークンの文書](../../packages/ui/design/tokens.md)
@@ -255,7 +255,7 @@ sequenceDiagram
 - スタイルの entry: `src/styles/globals.css`
 - app の Storybook: `.storybook/`
 - E2E のための script: `build`、`preview`、`e2e:serve`。取り決めは [context/testing.md](../../context/testing.md#runtime-requirements) にある。
-- 層と境界のチェック: ルートの `vite.config.ts` の fvsa の lint の規則（[層と置き場](../../context/conventions/code-layers.md)）
+- 層と境界のチェック: ルートの `vite.config.ts` の fvsa の lint の規則（[層とディレクトリ](../../context/conventions/code-layers.md)）
 
 ## Verification
 

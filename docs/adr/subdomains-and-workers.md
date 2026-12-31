@@ -5,7 +5,7 @@
 ドメインの下に、corporate-site のほかに、カタログと将来の app を置く。  
 どれを corporate-site と同じホスト名に置き、どれをサブドメインに分けるかを決める必要がある。
 
-- 配信は Cloudflare Workers static assets で行う。Worker の箱と custom domain は Terraform が、deploy は Wrangler が管理する。
+- 配信は Cloudflare Workers static assets で行う。Worker と custom domain は Terraform が、deploy は Wrangler が管理する。
   - ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](infra-monorepo-workers-terraform-wrangler.md)
 - カタログは、基盤が決まったら、サイトとは別の Worker に静的なアセットとして出し、ドメインを `design.<ドメイン>` にすると決めている。それまでは GitHub Pages に出している。
   - ADR: [packages/ui の Storybook をカタログの本体にし、corporate-site の Storybook を画面のカタログとして並べて公開する](storybook-catalog.md)
@@ -41,7 +41,7 @@
 | `*.previews.<ドメイン>` | 配信物ごとの Preview | 規則の外。配信と基盤の ADR が Preview を出すホスト名で、ワイルドカードが本番のサブドメインとぶつからないよう専用にする |
 
 - `apps/cms` のような新しい app は、足すときに、この規則でホスト名を割り当てる。
-- Worker の箱と custom domain は、配信と基盤の ADR の管轄のとおり Terraform で管理する。
+- Worker と custom domain は、配信と基盤の ADR の管轄のとおり Terraform で管理する。
 
 ## Considered Options
 
@@ -60,5 +60,5 @@
 
 ### Negative
 
-- 配信物を足すたびに、Worker の箱と custom domain を Terraform に足し、apply する。
+- 配信物を足すたびに、Worker と custom domain を Terraform に足し、apply する。
 - カタログの pull request ごとのプレビューを、GitHub Pages から Worker の Preview へ移すかは、カタログを移す作業で決める。

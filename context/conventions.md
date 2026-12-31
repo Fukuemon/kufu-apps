@@ -50,7 +50,7 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
   - 乱用せず、先に Domain、Base、Case で表せないかを確認する。
 
 feature は `Domain + Case` を基本に切る。  
-corporate-site の機能は、画面ごとに画面 ID で切る。詳細は [層と置き場](conventions/code-layers.md) にある。  
+corporate-site の機能は、画面ごとに画面 ID で切る。詳細は [層とディレクトリ](conventions/code-layers.md) にある。  
 corporate-site のような静的なサイトでは、route、section、内容のまとまりが実装の単位になる場合がある。
 
 - 一覧の表示が feature の主な価値なら、feature の側に置く。
@@ -65,7 +65,7 @@ title は物理的な配置から機械的に決め、story を作るときに�
 - app の story: `Sections/<Section>/<Component>` か `Common/<Component>`
 - `packages/ui` の story: `コンポーネント/Base/<名前>`。はじめにとトークンのページを含む題の決め方は、[カタログの文書](../packages/ui/design/catalog.md#題の決め方) にある。
 - `<Section>` は、section のディレクトリの名前（kebab-case）を PascalCase にしたものにする。例は `products-category` から `ProductsCategory`。ほかの変換の規則は使わない。
-  - 例外は 2 つある。`features/product-list/` の `<Section>` は `ProductsDetail`、`features/contact-info/` の `<Section>` は `Contact` にする。title を変えると VRT の画像の名前が変わるためである。
+  - 例外は次のとおり。`features/product-list/` の `<Section>` は `ProductsDetail`、`features/contact-info/` の `<Section>` は `Contact` にする。title を変えると VRT の画像の名前が変わるためである。
 
 ## Comments
 

@@ -21,7 +21,7 @@ token と key の値は macOS のキーチェーンに置き、ファイルに�
 
 ## 独自ドメイン
 
-`site_domain` が空の間は、Worker の箱（`cloudflare_worker`）だけを作る。  
+`site_domain` が空の間は、Worker（`cloudflare_worker`）だけを作る。  
 独自ドメインを指定するときに足す設定は次のとおり。
 
 - GitHub の `infra` environment に variable `SITE_DOMAIN` と secret `CLOUDFLARE_ZONE_ID` を追加する。
@@ -31,9 +31,9 @@ token と key の値は macOS のキーチェーンに置き、ファイルに�
 
 ログインを付ける前に公開の URL ができないよう、次の順で進める。
 
-1. 手元で `infra/bootstrap/` を apply し、state 用の R2 バケットを作る。
+1. ローカル環境で `infra/bootstrap/` を apply し、state 用の R2 バケットを作る。
 2. GitHub に `infra` environment を作る。承認者を設定し、使えるブランチを `develop` と `main` だけに制限する。管理者が保護を迂回できる設定を無効にする。environment の設定を確認してから、apply 用の secret を登録する。`infra` environment を作って保護を設定する前に **Terraform Apply** を実行すると、保護のない environment ができる。
-3. **Terraform Apply** を `scope=worker-only` で実行し、`cloudflare_worker` の箱だけを作る。
+3. **Terraform Apply** を `scope=worker-only` で実行し、`cloudflare_worker` だけを作る。
 4. Cloudflare dashboard の Worker `kufu-corporate-site` で、**Access** の **All traffic** を有効にする。有効にできないときは、ここで止める。
 5. Worker `kufu-corporate-site` の **Domains** タブで、Preview の `workers.dev` URL を有効にする。
 6. deploy 用の token を、対象の Worker だけの Editor で作り、GitHub の secret に登録する。
@@ -49,7 +49,7 @@ token と key の値は macOS のキーチェーンに置き、ファイルに�
 
 コンフリクトのある PR を閉じると workflow が動かず、`pr-<番号>` の Preview が残る。  
 Preview を削除する job が失敗したときも、`pr-<番号>` の Preview が残る。  
-`pr-<番号>` の Preview が残ったときは、手元で次のコマンドを実行する。
+`pr-<番号>` の Preview が残ったときは、ローカル環境で次のコマンドを実行する。
 
 ```sh
 (

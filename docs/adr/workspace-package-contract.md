@@ -6,7 +6,7 @@
 - `packages/ui` の `exports` には、`./components/*` のようなワイルドカードのエントリがある。
 - `packages/config` は、`tsconfig`、`oxlint`、`vitest` の設定を export する。`vitest/base.ts` を読むために、Node.js 23.6 以上が要る。
 - 型のチェックは、workspace ごとに実行する。corporate-site は `astro check`、packages は `tsc --noEmit` を使う。TypeScript の project references は入れていない。
-- 手元では、3 つの workspace の型のチェックが 10 秒で終わる。
+- ローカル環境では、3 つの workspace の型のチェックが 10 秒で終わる。
 - `astro check` は、`tsc -b` と project references を使わない。
 - buddy の `packages/ui` は、`src/` を export し、build の script を持たない。buddy に、設定を配る package はない。各 package が `tsconfig.json` を自分で持ち、lint と整形の設定はルートの `vite.config.ts` にある。project references は使っていない。
   - 出典: [buddy の packages/ui/package.json](https://github.com/Fukuemon/buddy/blob/c53390a6e64f4ef39d468dedd529425ae4aca0e5/packages/ui/package.json#L5-L16)
