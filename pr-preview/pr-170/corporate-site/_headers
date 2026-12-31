@@ -1,0 +1,10 @@
+# セキュリティヘッダーと静的アセットのキャッシュ設定
+# Preview（PR・develop）の X-Robots-Tag: noindex は Preview 配信 workflow が dist/_headers に追記する
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self'
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
