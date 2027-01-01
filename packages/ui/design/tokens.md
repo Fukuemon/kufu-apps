@@ -1,6 +1,6 @@
 # Kufu のデザインシステムのトークン
 
-値は、[Kufu のデザインシステム](../DESIGN.md)の「知りたいことごとの参照先」の表が指すコードを参照先にする。層の分け方の判断は [デザイントークンの持ち方の ADR](../../../docs/adr/design-tokens-json-source.md) にある。
+値は、[Kufu のデザインシステム](../DESIGN.md)の「関連ドキュメント」の表が指すコードを参照先にする。層の分け方の判断は [デザイントークンの持ち方の ADR](../../../docs/adr/design-tokens-json-source.md) にある。
 
 ## 色
 
