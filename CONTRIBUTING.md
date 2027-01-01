@@ -72,7 +72,7 @@ JSON を直したら、次のコマンドで `tokens.css` を作り直し、JSON
 pnpm build:tokens
 ```
 
-生成した CSS と JSON の食い違い、コントラスト、色の値、デザインシステムの原則のチェックは、次のコマンドで流す。`pnpm check` と CI も、このコマンドを流す。
+生成した CSS と JSON の食い違い、コントラスト、色の値、デザインシステムの原則のチェックは、次のコマンドで実行する。`pnpm check` と CI も、このコマンドを実行する。
 
 ```sh
 pnpm check:design
@@ -90,7 +90,7 @@ pnpm check:design
 
 チェックから外している組と理由は、[packages/ui/design/tokens.md](packages/ui/design/tokens.md) にある。
 
-`*.module.css` の書き方は、次のコマンドで確認する。`pnpm check` と CI も、このコマンドを流す。
+`*.module.css` の書き方は、次のコマンドで確認する。`pnpm check` と CI も、このコマンドを実行する。
 
 ```sh
 pnpm check:css
@@ -255,7 +255,7 @@ gitGraph
 2. 検証を除く子のタスクごとに `feature/<issue 番号>` を切り、pull request で `requirement/<要求の番号>` にマージする。
 3. 最初の子のタスクをマージしたら、`requirement/<要求の番号>` から `develop` への pull request を Draft で開く。
 4. 実装と文書の子のタスクを全部マージしたら、`requirement/<要求の番号>` に最新の `develop` を取り込み、pull request を Ready にしてマージする。検証のタスクが残っていても、この手順に進む。
-5. 開発環境で、要求の受け入れの条件を確認する。検証のタスクの pull request は `develop` に出す。
+5. 開発環境で、要求の受け入れ条件を確認する。検証のタスクの pull request は `develop` に出す。
 
 ### 本番環境への反映
 
@@ -309,7 +309,7 @@ gitGraph
   - `develop` への作業用のブランチの pull request には、`Closes #<番号>` を書く。
   - `requirement/<要求の番号>` と `main` への pull request には、`Refs #<番号>` を書く。
   - `requirement/<要求の番号>` にマージしたタスクの issue は、マージした人が閉じる。
-  - `requirement/<要求の番号>` から `develop` への pull request には `Refs #<要求の番号>` を書き、要求は開発環境で受け入れの条件を確認してから閉じる。
+  - `requirement/<要求の番号>` から `develop` への pull request には `Refs #<要求の番号>` を書き、要求は開発環境で受け入れ条件を確認してから閉じる。
   - 緊急の修正では、`develop` への pull request にだけ `Closes #<番号>` を書く。
 
 ### 承認を記録する場所

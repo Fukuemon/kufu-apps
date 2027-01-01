@@ -368,4 +368,4 @@ Early Hints は、Workers でも `Link` header で出せる。
   - [context/codebase.md](../../context/codebase.md): `infra/` のディレクトリの境界
   - [context/tech-stack.md](../../context/tech-stack.md): root の script の `infra:plan` と `infra:apply`
   - [docs/design/DesignDoc.md](../design/DesignDoc.md): 「Terraform は別のリポジトリで管理する」の記述と、配信先の図
-  - [docs/PRD.md](../PRD.md): 配信先の図と、Pages と Terraform をまたぐ未決事項
+  - [docs/PRD.md](../PRD.md): 配信先の図と、Pages と Terraform をまたぐ未解決の論点
