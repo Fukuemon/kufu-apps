@@ -1,10 +1,10 @@
 name: Docs
 
 # 文書のチェック (CONTRIBUTING.md の「文書を直すとき」)。
-# branches は "**" で受けて job 側で絞る (on ではブランチ名を動的に解決できない)。
 on:
   push:
-    branches: ["**"]
+    # constraint: skipped のジョブは必須の check を成功として満たすため、push を develop 以外に広げて job の if で skip しない(出典: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)
+    branches: [develop]
   pull_request:
     branches: ["**"]
 
@@ -18,9 +18,6 @@ permissions:
 jobs:
   docs:
     runs-on: ubuntu-latest
-    if: >-
-      github.event_name == 'pull_request' ||
-      github.ref_name == github.event.repository.default_branch
     steps:
       # list-drift.mts が Git の履歴を全部読む
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

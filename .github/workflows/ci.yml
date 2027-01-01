@@ -7,7 +7,8 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
+    # constraint: skipped のジョブは必須の check を成功として満たすため、push を develop 以外に広げて job の if で skip しない(出典: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions)
+    branches: [develop]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -28,10 +29,8 @@ concurrency:
 permissions:
   contents: read
 
-# 全 job 共通の if: PR ブランチへの push は pull_request 側が拾う (二重実行の回避)。
 jobs:
   lint:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,7 +40,6 @@ jobs:
         run: pnpm check
 
   test:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -51,7 +49,6 @@ jobs:
         run: pnpm test
 
   typecheck:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -61,7 +58,6 @@ jobs:
         run: pnpm typecheck
 
   build:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -72,7 +68,6 @@ jobs:
 
   # knip と depcruise は、リポジトリの健全さのチェックとして 1 組で扱う（context/tech-stack.md の「ルートのコマンド」）。
   analyze:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -85,7 +80,6 @@ jobs:
 
   # infra/ の書式と構文を credential なしで検査する。
   infra:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -102,7 +96,6 @@ jobs:
   # playwright install --with-deps を省ける。版が @playwright/test と違えばブラウザが
   # 見つからず失敗するため、取り違えは黙って通らない。
   e2e:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
@@ -127,7 +120,6 @@ jobs:
   # ここで撮った baseline が正になる。Storybook 単位に job を分けて撮影を並列にする。
   # 各 job は自分の baseline とだけ比べるため、job 間に順序依存は生まれない。
   vrt-story-ui:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
@@ -161,7 +153,6 @@ jobs:
           if-no-files-found: ignore
 
   vrt-story-corporate:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
@@ -198,7 +189,6 @@ jobs:
   # ローカルは scripts/vrt-container.mjs が同じ image を起動する。
   # 差分が出たらジョブを失敗させる (D12)。
   vrt-route:
-    if: github.event_name != 'push' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
