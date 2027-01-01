@@ -11,7 +11,7 @@
   - ドメインは Terraform の変数 `site_domain` で渡す。`site_domain` が空の間は、独自ドメインのリソースを作らない。
 - 独自ドメインを取るまでは、Access のログインを付けた `workers.dev` の URL を確認用に使う。
   - 独自ドメインが決まるまでは、`wrangler.jsonc` の `workers_dev` と `preview_urls` を `true` にする。
-- 初回は Worker の箱（`cloudflare_worker`）だけを先に作る。Access を有効にしてから、deploy 用の token を登録して配信する。
+- 初回は Worker（`cloudflare_worker`）だけを先に作る。Access を有効にしてから、deploy 用の token を登録して配信する。
   - Cloudflare の画面で Access を先に有効にできないときは、deploy 用の token を登録せず、配信しない。オーナーに尋ね直す。
 
 ## 理由（Why）
@@ -21,7 +21,7 @@
 - Worker 単位の Access は、その Worker の `workers.dev`、custom domain、Preview の URL をまとめて保護する。後で custom domain を足しても、Access の設定を作り直さずに済む。
 - deploy 用の token が無い間、配信の workflow は何も配信しない。Access を有効にしてから token を登録する順序で、その前に公開の URL ができるのを防ぐ。
 
-## 捨てた案とトレードオフ
+## 検討した代替案
 
 - 開発環境を別 Worker にする案は採用しなかった。`env.develop` で別の Worker を作ると、管理対象が倍になるため。
 - `single-page-application` にする案は採用しなかった。存在しない URL に 200 で `index.html` を返す挙動は、静的サイトとして適切でないため。

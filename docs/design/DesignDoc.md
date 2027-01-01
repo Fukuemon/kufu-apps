@@ -79,7 +79,7 @@ Astro によるコーポレートサイト。
 静的な生成、内容の構成、最小限の island を担う。  
 app の中の Storybook で、section のコンポーネントをレビューする。
 
-- 持たないもの: デザイントークンとフォントの定義、複数の app で使う UI、本番の基盤の設定
+- 対象外: デザイントークンとフォントの定義、複数の app で使う UI、本番の基盤の設定
 - 設計: [コーポレートサイトの Design Doc](../../apps/corporate-site/DesignDoc.md)
 - 問い合わせフォームの設計: [問い合わせフォームの Design Doc](features/contact-form/DesignDoc.md)
 
@@ -89,7 +89,7 @@ app の中の Storybook で、section のコンポーネントをレビューす
 Storybook で共有のカタログを提供する。  
 ADR: [デザイントークンの持ち方](../adr/design-tokens-json-source.md)
 
-- 持たないもの: ページの section、業務の文言を持つコンポーネント、app のデータの形に依存するコンポーネント
+- 対象外: ページの section、業務の文言を持つコンポーネント、app のデータの形に依存するコンポーネント
 - 置いてよいものの規則は [context/codebase.md](../../context/codebase.md#app-の中の層) にある。
 
 ### e2e
@@ -99,7 +99,7 @@ route の VRT もここで撮る。
 テストのコードは `e2e/tests/` の層に置き、書き方の規則を oxlint の JS プラグインで掛ける。  
 ADR: [E2E をルートの e2e/ に置いたまま、workspace の package にする](../adr/e2e-workspace-at-root.md)
 
-- 持たないもの: 1 つのコンポーネントの中で閉じる操作の検証。Storybook の play が担う。
+- 対象外: 1 つのコンポーネントの中で閉じる操作の検証。Storybook の play が担う。
 - テストの種類ごとの責務は [context/testing.md](../../context/testing.md#test-types-and-guarantees) にある。
 
 ### apps/cms（候補）
@@ -133,7 +133,6 @@ React の app の標準の候補は [CMS の Design Doc](features/cms/DesignDoc.
 - コーポレートサイトの性能と SEO を最も優先する。
 - Astro で解決できるものを React の island にしない。
   - ADR: [corporate-site の island の方針](../adr/corporate-site-island-policy.md)
-- 基盤は Cloudflare の標準の機能で閉じ、独自のサーバーの運用を前提にしない。
 - Terraform のコードはリポジトリ直下の `infra/` に置き、本番への反映は手動起動の workflow と承認を通す。
   - ADR: [infra code を Kufu Monorepo に置き、Workers static assets で配信し、基盤を Terraform、deploy と runtime の設定を Wrangler で管理する](../adr/infra-monorepo-workers-terraform-wrangler.md)
 - AI エージェントは、Design Doc、ADR、package の境界を参照し、対象の外の実装を避ける。

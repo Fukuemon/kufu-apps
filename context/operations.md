@@ -67,7 +67,7 @@ Terraform と Wrangler で、同じリソースを両方から管理しない。
 別リポジトリ `kufu-infra` への外部依頼は行わず、このリポジトリ内の `infra/` と `apps/corporate-site/wrangler.jsonc` で完結させる。
 
 - Terraform（`infra/`）
-  - Worker の箱（`cloudflare_worker`）
+  - Worker のリソース（`cloudflare_worker`）
   - 独自ドメインの custom domain（`cloudflare_workers_custom_domain`、`site_domain` 指定時）
   - Terraform state 用の R2 バケット（`infra/bootstrap/`）
   - 将来の Rate Limiting ルール
@@ -123,4 +123,4 @@ ADR: [corporate-site の問い合わせの送信は Cloudflare Workers の Worke
   - 問い合わせフォームのセキュリティの規則は [問い合わせフォームの Design Doc](../docs/design/features/contact-form/DesignDoc.md#セキュリティの規則) にある。
 - 問い合わせフォームのように個人情報を扱うときは、扱いを feature の Design Doc に明記する。
   - 問い合わせフォームの内容の扱いは [codebase.md](codebase.md#state-ownership) にある。
-- CMS か API を入れるときは、認証、権限、公開の流れ、プレビューの環境を設計する。設計は [CMS の Design Doc](../docs/design/features/cms/DesignDoc.md) が持つ。
+- CMS か API を入れるときは、認証、権限、公開の流れ、プレビューの環境を設計する。設計は [CMS の Design Doc](../docs/design/features/cms/DesignDoc.md) にある。

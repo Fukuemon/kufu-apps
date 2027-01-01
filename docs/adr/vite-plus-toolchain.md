@@ -12,7 +12,7 @@
 - Astro 6.4.8 は `vite ^7.3.2` に、Astro 7.4.8 は `vite ^8.3.6` に依存する。このリポジトリは、Astro 6 のために `vite` を `^7` に固定している。
 - `@storybook/addon-vitest` 10.5.9 の peer は `vitest ^3.0.0 || ^4.0.0` で、Vitest 5 を含まない。buddy は 10.6.3 を使う。
 - `@astrojs/check` 0.9.12 の peer は `typescript ^5.0.0 || ^6.0.0` で、TypeScript 7 では `astro check` が動かない。
-- Turborepo の remote cache は無効で、workspace は 3 つである。手元では、キャッシュなしの `pnpm build` が 30 秒、`pnpm typecheck` が 10 秒で終わる。
+- Turborepo の remote cache は無効で、workspace は 3 つである。ローカル環境では、キャッシュなしの `pnpm build` が 30 秒、`pnpm typecheck` が 10 秒で終わる。
 - Vite+ の `vp dev` と `vp build` は、Astro を外から動かせない。
   - 出典: [fukuemon.dev の ADR-0003](https://github.com/Fukuemon/fukuemon.dev/blob/739871f460b490cc9e1361435d4382c739bdddc6/adr/0003-monorepo-and-vite-plus.md)
 

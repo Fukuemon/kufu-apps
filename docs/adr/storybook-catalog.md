@@ -58,7 +58,7 @@
 | section を React に書き直し、Storybook を 1 つにする                                                      | Storybook、テスト、a11y の確認が 1 通りになる。コミュニティ製の framework への依存がなくなる | Astro のコンポーネントを書き直す。[sections と層の構成を決めた ADR](corporate-site-fvsa-layers.md) を変える。画面の構成を変えない、という要求の範囲から外れる |
 | corporate-site の Storybook をやめ、画面は route の VRT と E2E で確認する                                 | Storybook が 1 つになる                                                                      | section を状態ごとに開ける場所がなくなる。section ごとの story の VRT がなくなる                                                                              |
 | カタログを Cloudflare Access で開ける人を絞って公開する                                                   | 作りかけの見た目を外に見せない                                                               | リポジトリが public なので、隠せるのは組み立てた結果だけである。設定が増える                                                                                  |
-| カタログを公開せず、CI で build だけを確認する                                                            | 公開の仕組みが要らない                                                                       | レビューする人が、手元で Storybook を起動することになる。要求の受け入れ条件を満たさない                                                                       |
+| カタログを公開せず、CI で build だけを確認する                                                            | 公開の仕組みが要らない                                                                       | レビューする人が、ローカル環境で Storybook を起動することになる。要求の受け入れ条件を満たさない                                                               |
 
 ## Consequences
 

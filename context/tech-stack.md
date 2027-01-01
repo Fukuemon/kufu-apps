@@ -18,7 +18,7 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
 npm のパッケージのバージョンは、各 package の `package.json` と `pnpm-lock.yaml` に書いてある。  
 pnpm のバージョンは、ルートの `package.json` の `packageManager` に書いてある。  
 Node.js のバージョンは、`mise.toml` に書いてある。  
-採否の判断は [docs/adr/](../docs/adr/) が持つ。
+採否の判断は [docs/adr/](../docs/adr/) にある。
 
 ツールごとの役割は次のとおり。
 
@@ -84,7 +84,7 @@ Node.js のバージョンは、`mise.toml` に書いてある。
 - `pnpm check:specs`: close した issue の spec が残っていないかを確認する。実行の時期は [conventions.md](conventions.md#チェックの実行点) にある。
 - `pnpm infra:check`: `infra/` の書式（`terraform fmt -check`）と構文（`terraform validate`）を credential なしで確認する。
 - `pnpm infra:init` / `pnpm infra:plan` / `pnpm infra:apply`: `infra/cloudflare/` に対して Terraform を実行する。
-- `pnpm infra:bootstrap:init` / `pnpm infra:bootstrap:apply`: 初回に手元で `infra/bootstrap/`（state 用の R2 バケット）を実行する。
+- `pnpm infra:bootstrap:init` / `pnpm infra:bootstrap:apply`: 初回にローカル環境で `infra/bootstrap/`（state 用の R2 バケット）を実行する。
 - 依存の追加: `pnpm --filter @kufu/<module> add <package>` を使う。
 
 テストのコマンドの使い分けは [testing.md](testing.md) にある。

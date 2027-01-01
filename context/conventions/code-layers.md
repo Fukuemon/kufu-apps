@@ -1,6 +1,6 @@
 ---
 type: context
-title: 層と置き場
+title: 層とディレクトリ
 description: corporate-site の層の置き場、組み立ての場所、層の責務と import してよい向き、lint の規則に渡す値
 status: draft
 governs:
@@ -11,7 +11,7 @@ governs:
 verified_commit: unverified
 ---
 
-# 層と置き場
+# 層とディレクトリ
 
 `apps/corporate-site/src/` は agent-harness のパッケージ fvsa の層で構成する。  
 `packages/ui` は対象にしない。  

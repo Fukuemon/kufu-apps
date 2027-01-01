@@ -14,14 +14,14 @@ verified_commit: 81f85da2744f320f44040307f1ec854f705f7c79
 
 # テスト
 
-feature ごとのテストの観点は、各 feature の Design Doc の Verification の節が持つ。  
+feature ごとのテストの観点は、各 feature の Design Doc の Verification の節にある。  
 corporate-site で E2E が担うジャーニーは [コーポレートサイトの Design Doc](../apps/corporate-site/DesignDoc.md#e2e-が担うジャーニー) にある。
 
 ## Test Types and Guarantees
 
 テストの種類ごとに、置き場と保証することは次のとおり。
 
-| 種類      | 置き場                                             | 保証すること                                               |
+| 種類      | 配置先                                             | 保証すること                                               |
 | --------- | -------------------------------------------------- | ---------------------------------------------------------- |
 | unit test | 各 app と package（Vitest）                        | ロジック、共有の UI                                        |
 | play      | 各コンポーネントの story（Storybook）              | 1 つのコンポーネントの中で閉じる操作                       |
@@ -48,7 +48,7 @@ E2E は、route をまたいだ到達を見る。
 VRT は、story と route の 2 系統で撮る。  
 ADR: [VRT の方針](../docs/adr/visual-regression-testing-policy.md)
 
-| 系統  | 撮る対象                                        | 撮る手段                         | baseline の置き場 | コマンド         |
+| 系統  | 撮る対象                                        | 撮る手段                         | baseline の保存先 | コマンド         |
 | ----- | ----------------------------------------------- | -------------------------------- | ----------------- | ---------------- |
 | story | Storybook の story（fixture は除く）            | `storycap-testrun` と `reg-cli`  | リポジトリ（Git） | `pnpm vrt:story` |
 | route | 4 つの route を desktop と mobile の 2 つの幅で | Playwright の `toHaveScreenshot` | リポジトリ（Git） | `pnpm vrt:route` |
@@ -101,7 +101,7 @@ Cloudflare Workers を伴う feature は、ローカルの E2E の実行環境�
   - アプリ固有のコンポーネントとページの単位のサンプルを、`packages/ui` の Storybook に載せない。
 - app の Storybook は、section の presentation のコンポーネントのレビューに使う。
   - story のファイルは `<Component>.stories.*` にする。
-- presentation のコンポーネントには、次の 2 つの story を必須にする。
+- presentation のコンポーネントには、次の story を必須にする。
   - 見た目の variant（props の変種か、markup の分岐による variant）のすべての組み合わせを args で並べる story
   - edge state（長い文、空のデータ、最小の構成）の story
 - section assembly の story は、ページの文脈で確認するために catalog に入れてよい。

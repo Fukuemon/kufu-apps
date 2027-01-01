@@ -18,13 +18,13 @@ ADR: [corporate-site の問い合わせの送信は Cloudflare Workers の Worke
 
 ## Scope
 
-持つものは次のとおり。
+対象は次のとおり。
 
 - フォームの React の island と、client の検証
 - 送信の endpoint `POST /api/contact` と、Workers の側の検証とセキュリティの判断
 - Resend によるメールの通知
 
-持たないものは次のとおり。
+対象外は次のとおり。
 
 - 問い合わせの内容の保存。アプリの側（Workers）で DB、ストレージ、ログに残さない。
   - 扱いの規則は [context/codebase.md](../../../../context/codebase.md#state-ownership) にある。
